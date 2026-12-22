@@ -8,6 +8,25 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+  /* Animation styles */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  }
+
+  .fade-in.animated {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Staggered animation delays */
+  [data-delay="0"] { transition-delay: 0ms; }
+  [data-delay="1"] { transition-delay: 60ms; }
+  [data-delay="2"] { transition-delay: 120ms; }
+  [data-delay="3"] { transition-delay: 180ms; }
+  [data-delay="4"] { transition-delay: 240ms; }
+
   :root{
     --paper:#ECE7DA;          /* case-study frame ground */
     --paper-line:#C9C2B0;     /* frame hairlines */
@@ -361,14 +380,16 @@
   }
   .results .src em{font-style:normal;color:var(--oxblood)}
 
-  /* entrance: one calm settle, not per-section */
+  /* entrance: staggered animations */
   @media (prefers-reduced-motion:no-preference){
-    .board,.case-head,.results{animation:rise .7s cubic-bezier(.16,1,.3,1) both}
-    .board{animation-delay:.08s}
-    .results{animation-delay:.16s}
-    @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+    .fade-in{opacity:0;transform:translateY(20px)}
+    .fade-in.animated{opacity:1;transform:none}
+
+    .bottle .sheen{animation:sweep 5.2s ease-in-out .8s 1 both}
+    @keyframes sweep{0%{left:-60%}55%{left:130%}100%{left:130%}}
   }
   @media (prefers-reduced-motion:reduce){
+    .fade-in{opacity:1;transform:none;transition:none}
     .bottle .sheen{animation:none;left:130%}
   }
 
@@ -395,23 +416,23 @@
 
 <div class="wrap">
 
-  <header class="case-head">
+  <header class="case-head fade-in" data-delay="0">
     <h1>Mobile PDP — <em>CRO Case Study</em></h1>
     <p>Concept redesign · D2C skincare · India</p>
   </header>
-  <p class="case-sub">A product page rebuilt around one question: what does a thumb need to see before it commits? Every decision inside the device is annotated with the metric it was designed to move.</p>
+  <p class="case-sub fade-in" data-delay="1">A product page rebuilt around one question: what does a thumb need to see before it commits? Every decision inside the device is annotated with the metric it was designed to move.</p>
 
   <main class="board">
 
     <!-- left annotations -->
     <div class="col col-left">
-      <article class="note">
+      <article class="note fade-in" data-delay="1">
         <span class="num">01</span>
         <h2>Sticky ATC bar, thumb-zone pinned</h2>
         <p>Price, bundle price and the CTA travel with the scroll, with COD and delivery microcopy one glance away. <strong>Intent: checkout initiation, target +90%.</strong></p>
         <i class="dot" aria-hidden="true"></i>
       </article>
-      <article class="note">
+      <article class="note fade-in" data-delay="2">
         <span class="num">02</span>
         <h2>Proof before persuasion</h2>
         <p>A dated delivery promise, ingredient proof and the review summary sit above the fold-line — evidence arrives before marketing copy. <strong>Intent: PDP CVR, benchmark +23%.</strong></p>
@@ -420,7 +441,7 @@
     </div>
 
     <!-- phone -->
-    <div class="phone" role="img" aria-label="Mobile product page for Kumkumadi Radiance Face Oil by Vana Botanics, showing price, bundle offer, delivery promise, reviews and an add-to-cart bar">
+    <div class="phone fade-in" data-delay="0" role="img" aria-label="Mobile product page for Kumkumadi Radiance Face Oil by Vana Botanics, showing price, bundle offer, delivery promise, reviews and an add-to-cart bar">
       <div class="notch" aria-hidden="true"></div>
       <div class="screen">
 

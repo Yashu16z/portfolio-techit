@@ -505,9 +505,48 @@
     .chart-panel { padding: 1.1rem 0.9rem 1rem; }
   }
 
+  /* ============ Entrance Animations ============ */
+  @keyframes fade-in-up {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes scale-in {
+    from { opacity: 0; transform: scale(0.96); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+
+  .animate-in {
+    animation: fade-in-up var(--motion-150, 300ms) ease-out forwards;
+    opacity: 0;
+  }
+  .animate-in.fade { animation-name: fade-in; }
+  .animate-in.scale { animation-name: scale-in; }
+
+  /* Stagger delays — 50ms per item */
+  .stagger-1  { animation-delay: 50ms; }
+  .stagger-2  { animation-delay: 100ms; }
+  .stagger-3  { animation-delay: 150ms; }
+  .stagger-4  { animation-delay: 200ms; }
+  .stagger-5  { animation-delay: 250ms; }
+  .stagger-6  { animation-delay: 300ms; }
+  .stagger-7  { animation-delay: 350ms; }
+  .stagger-8  { animation-delay: 400ms; }
+  .stagger-9  { animation-delay: 450ms; }
+  .stagger-10 { animation-delay: 500ms; }
+  .stagger-11 { animation-delay: 550ms; }
+  .stagger-12 { animation-delay: 600ms; }
+  .stagger-13 { animation-delay: 650ms; }
+  .stagger-14 { animation-delay: 700ms; }
+  .stagger-15 { animation-delay: 750ms; }
+
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    * { transition: none !important; }
+    * { transition: none !important; animation: none !important; }
+    .animate-in { opacity: 1; }
   }
 
   @media print {
@@ -521,9 +560,9 @@
 <!-- ==================== MASTHEAD ==================== -->
 <header class="masthead">
   <div class="wrap masthead-row">
-    <span class="exp-id num">EXP-2025-0142<span class="sep">/</span>PDP-BUNDLE-PLACEMENT<span class="sep">/</span>SHOPIFY&nbsp;OH-2.0</span>
-    <span class="store">Northbound Grooming Co. &mdash; men&rsquo;s grooming, D2C</span>
-    <span class="status">Final report &middot; Concluded</span>
+    <span class="exp-id num animate-in stagger-1">EXP-2025-0142<span class="sep">/</span>PDP-BUNDLE-PLACEMENT<span class="sep">/</span>SHOPIFY&nbsp;OH-2.0</span>
+    <span class="store animate-in stagger-2">Northbound Grooming Co. &mdash; men&rsquo;s grooming, D2C</span>
+    <span class="status animate-in stagger-3">Final report &middot; Concluded</span>
   </div>
 </header>
 
@@ -535,9 +574,9 @@
       <span class="stamp-sub">Decision &middot; 21 Nov 2025</span>
     </div>
     <div class="verdict-copy">
-      <h1>Move the bundle offer above the fold on the PDP. It converts. Ship it to 100% of traffic.</h1>
-      <p>Variant B beat control on the primary metric with <strong>+8.4% relative add-to-cart lift at 96.2% confidence</strong>. No guardrail was breached beyond its pre-registered tolerance. Nothing ships on vibes &mdash; this ships on 22,480 sessions.</p>
-      <p class="kpi-line num">PRIMARY +8.4% <b>&nbsp;&#183;&nbsp;</b> 96.2% CONF <b>&nbsp;&#183;&nbsp;</b> 14 DAYS <b>&nbsp;&#183;&nbsp;</b> 11,240 / ARM <b>&nbsp;&#183;&nbsp;</b> GUARDRAIL AOV &minus;1.2% (within tolerance)</p>
+      <h1 class="animate-in">Move the bundle offer above the fold on the PDP. It converts. Ship it to 100% of traffic.</h1>
+      <p class="animate-in stagger-1">Variant B beat control on the primary metric with <strong>+8.4% relative add-to-cart lift at 96.2% confidence</strong>. No guardrail was breached beyond its pre-registered tolerance. Nothing ships on vibes &mdash; this ships on 22,480 sessions.</p>
+      <p class="kpi-line num animate-in stagger-2">PRIMARY +8.4% <b>&nbsp;&#183;&nbsp;</b> 96.2% CONF <b>&nbsp;&#183;&nbsp;</b> 14 DAYS <b>&nbsp;&#183;&nbsp;</b> 11,240 / ARM <b>&nbsp;&#183;&nbsp;</b> GUARDRAIL AOV &minus;1.2% (within tolerance)</p>
     </div>
   </div>
 </div>
@@ -547,10 +586,10 @@
   <!-- ==================== HYPOTHESIS ==================== -->
   <section aria-labelledby="h-hypothesis">
     <div class="wrap">
-      <h2 id="h-hypothesis">What we tested, and why we expected it to work
+      <h2 id="h-hypothesis" class="animate-in">What we tested, and why we expected it to work
         <span class="h2-note">Registered before the first session ran. No post-hoc edits to the hypothesis or the metric.</span>
       </h2>
-      <div class="hypothesis">
+      <div class="hypothesis animate-in stagger-1">
         <p class="sentence">
           <span class="slot">Because</span>heatmaps and exit surveys showed 61% of PDP sessions never scrolled past product details, and the &ldquo;Complete the kit&rdquo; bundle sat below that line,
           <span class="slot">we believe</span>moving the bundle offer above the fold on mobile and desktop PDPs
@@ -570,12 +609,12 @@
   <!-- ==================== VARIANTS ==================== -->
   <section aria-labelledby="h-variants">
     <div class="wrap">
-      <h2 id="h-variants">The two PDPs
+      <h2 id="h-variants" class="animate-in">The two PDPs
         <span class="h2-note">One change each. Same product, same price, same copy &mdash; only the bundle&rsquo;s position moved.</span>
       </h2>
       <div class="variants">
 
-        <div class="variant-card">
+        <div class="variant-card animate-in stagger-1">
           <div class="variant-head">
             <h3>Variant A &mdash; Control</h3>
             <span class="tag">50% of traffic</span>
@@ -612,7 +651,7 @@
           <p class="desc"><b>Bundle block sits below add-to-cart</b>, after the description. Session recordings showed most shoppers add the hero SKU and leave; the bundle was never seen, let alone considered.</p>
         </div>
 
-        <div class="variant-card winner">
+        <div class="variant-card winner animate-in stagger-2">
           <div class="variant-head">
             <h3>Variant B &mdash; Bundle above the fold</h3>
             <span class="tag">Winner &middot; 50% of traffic</span>
@@ -660,10 +699,10 @@
   <!-- ==================== RESULTS TABLE ==================== -->
   <section aria-labelledby="h-results">
     <div class="wrap">
-      <h2 id="h-results">Results
+      <h2 id="h-results" class="animate-in">Results
         <span class="h2-note">14 days, 18 Oct &ndash; 31 Oct 2025. Two-sided tests; 95% threshold per the pre-registered success rule.</span>
       </h2>
-      <div class="table-scroll">
+      <div class="table-scroll animate-in stagger-1">
         <table class="results">
           <caption>Counts are raw events over assigned sessions. Relative lift is (B &minus; A) &divide; A. Confidence is two-sided, computed from the pooled standard error; a result counts only at &ge;95%. Guardrails monitor for harm &mdash; they are checked against tolerance, not significance.</caption>
           <thead>
@@ -734,10 +773,10 @@
   <!-- ==================== LIFT CHART ==================== -->
   <section aria-labelledby="h-chart">
     <div class="wrap">
-      <h2 id="h-chart">The primary result, drawn honestly
+      <h2 id="h-chart" class="animate-in">The primary result, drawn honestly
         <span class="h2-note">Daily relative lift in add-to-cart rate, Variant B vs A, with the running 95% confidence band.</span>
       </h2>
-      <div class="chart-panel">
+      <div class="chart-panel animate-in stagger-1">
         <div class="legend" aria-hidden="true">
           <span><span class="swatch ci"></span> Running 95% CI</span>
           <span><span class="swatch line"></span> Significance threshold (+5.0% MDE floor)</span>
@@ -803,10 +842,10 @@
   <!-- ==================== WHAT'S NEXT ==================== -->
   <section aria-labelledby="h-next">
     <div class="wrap">
-      <h2 id="h-next">What&rsquo;s next
-        <span class="h2-note">Variant B goes to 100% on 22 Nov 2025. Two follow-ups queued; one sibling idea died in review, with numbers.</span>
+      <h2 id="h-next" class="animate-in">What&rsquo;s next
+        <span class="h2-note">Variant B goes to 100% on 22 Nov 2025. Two-dessus queued; one sibling idea died in review, with numbers.</span>
       </h2>
-      <div class="next-grid">
+      <div class="next-grid animate-in stagger-1">
         <div class="next-col">
           <h3>Queued follow-ups</h3>
           <ul>

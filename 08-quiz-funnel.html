@@ -251,6 +251,82 @@
     display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
   }
 
+  /* ---------- entrance animations ---------- */
+  @keyframes fadeUp{
+    from{opacity:0;transform:translateY(1.2rem)}
+    to{opacity:1;transform:none}
+  }
+  @keyframes fadeIn{
+    from{opacity:0}
+    to{opacity:1}
+  }
+  @keyframes barGrow{
+    from{width:0}
+    to{width:var(--bar-width,100%)}
+  }
+
+  .animate-in{
+    animation:fadeUp .6s cubic-bezier(.2,.8,.2,1) both;
+    will-change:transform,opacity;
+  }
+  .animate-in-fast{animation-duration:.4s}
+
+  /* stagger delays for step cards (75ms each) */
+  .steps > li:nth-child(1) .stepcol{animation-delay:0ms}
+  .steps > li:nth-child(2) .stepcol{animation-delay:75ms}
+  .steps > li:nth-child(3) .stepcol{animation-delay:150ms}
+
+  /* question block inside each phone */
+  .screen-body > *:nth-child(1){animation-delay:calc(var(--step-delay,0ms) + 0ms)}
+  .screen-body > *:nth-child(2){animation-delay:calc(var(--step-delay,0ms) + 75ms)}
+  .screen-body > *:nth-child(3){animation-delay:calc(var(--step-delay,0ms) + 150ms)}
+  .screen-body > *:nth-child(4){animation-delay:calc(var(--step-delay,0ms) + 225ms)}
+  .screen-body > *:nth-child(5){animation-delay:calc(var(--step-delay,0ms) + 300ms)}
+  .screen-body > *:nth-child(6){animation-delay:calc(var(--step-delay,0ms) + 375ms)}
+  .screen-body > *:nth-child(7){animation-delay:calc(var(--step-delay,0ms) + 450ms)}
+  .screen-body > *:nth-child(8){animation-delay:calc(var(--step-delay,0ms) + 525ms)}
+  .screen-body > *:nth-child(9){animation-delay:calc(var(--step-delay,0ms) + 600ms)}
+  .screen-body > *:nth-child(10){animation-delay:calc(var(--step-delay,0ms) + 675ms)}
+
+  /* answer options stagger */
+  .options .option:nth-child(1){animation-delay:calc(var(--step-delay,0ms) + 225ms)}
+  .options .option:nth-child(2){animation-delay:calc(var(--step-delay,0ms) + 300ms)}
+  .options .option:nth-child(3){animation-delay:calc(var(--step-delay,0ms) + 375ms)}
+  .options .option:nth-child(4){animation-delay:calc(var(--step-delay,0ms) + 450ms)}
+  .options .option:nth-child(5){animation-delay:calc(var(--step-delay,0ms) + 525ms)}
+  .options .option:nth-child(6){animation-delay:calc(var(--step-delay,0ms) + 600ms)}
+
+  /* progress bar animation */
+  .bar i{
+    animation:barGrow .8s cubic-bezier(.2,.8,.2,1) both;
+    animation-delay:calc(var(--step-delay,0ms) + 150ms);
+    transform-origin:left center;
+  }
+
+  /* annotation & metrics stagger */
+  .annot-grid li:nth-child(1){animation-delay:0ms}
+  .annot-grid li:nth-child(2){animation-delay:100ms}
+  .annot-grid li:nth-child(3){animation-delay:200ms}
+  .metrics-row > div:nth-child(1){animation-delay:0ms}
+  .metrics-row > div:nth-child(2){animation-delay:100ms}
+  .metrics-row > div:nth-child(3){animation-delay:200ms}
+
+  /* reduced motion */
+  @media (prefers-reduced-motion:reduce){
+    .animate-in,.animate-in-fast,
+    .steps > li .stepcol,
+    .screen-body > *,
+    .options .option,
+    .bar i,
+    .annot-grid li,
+    .metrics-row > div{
+      animation:none !important;
+      opacity:1 !important;
+      transform:none !important;
+    }
+    .bar i{width:var(--bar-width,100%)}
+  }
+
   /* ---------- responsive ---------- */
   @media (max-width:60rem){
     .steps,.annot-grid,.metrics-row{grid-template-columns:1fr}
@@ -262,7 +338,7 @@
 <body>
 <div class="wrap">
 
-  <header class="masthead">
+  <header class="masthead animate-in" style="--step-delay: 0ms">
     <div class="brandline">
       <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 1c1.8 4.4 3.2 5.8 7.6 7.6-4.4 1.8-5.8 3.2-7.6 7.6-1.8-4.4-3.2-5.8-7.6-7.6C7.8 6.8 9.2 5.4 11 1Z" fill="#e8623d"/><path d="M17.5 13.5c.9 2.2 1.6 2.9 3.8 3.8-2.2.9-2.9 1.6-3.8 3.8-.9-2.2-1.6-2.9-3.8-3.8 2.2-.9 2.9-1.6 3.8-3.8Z" fill="#3d1230"/></svg>
       Quiz funnel concept &middot; D2C skincare
@@ -273,7 +349,7 @@
   </header>
 
   <main>
-    <ol class="steps" aria-label="The three quiz screens">
+    <ol class="steps" aria-label="The three quiz screens" style="--step-delay: 0ms">
 
       <!-- STEP 1 -->
       <li class="stepcol">

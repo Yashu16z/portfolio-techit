@@ -613,6 +613,97 @@ details.form-section:not([open]) .form-section-header {
 }
 
 /* ============================================================
+   Entrance animations (transform/opacity only, 50ms stagger)
+   ============================================================ */
+@keyframes entrance {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header,
+  .funnel-stage,
+  .checkout-frame,
+  .annotations,
+  .results-strip,
+  .annotation,
+  .form-section,
+  .express-pay,
+  .summary-card {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.header {
+  animation: entrance 500ms ease-out forwards;
+  opacity: 0;
+}
+
+.funnel-stage {
+  animation: entrance 500ms ease-out forwards;
+  opacity: 0;
+}
+.funnel-stage:nth-child(1)  { animation-delay: 0ms; }
+.funnel-stage:nth-child(2)  { animation-delay: 50ms; }
+.funnel-stage:nth-child(3)  { animation-delay: 100ms; }
+.funnel-stage:nth-child(4)  { animation-delay: 150ms; }
+.funnel-stage:nth-child(5)  { animation-delay: 200ms; }
+
+.checkout-frame {
+  animation: entrance 500ms ease-out forwards;
+  animation-delay: 250ms;
+  opacity: 0;
+}
+
+.express-pay {
+  animation: entrance 400ms ease-out forwards;
+  animation-delay: 300ms;
+  opacity: 0;
+}
+
+.form-section {
+  animation: entrance 400ms ease-out forwards;
+  opacity: 0;
+}
+.form-section:nth-of-type(1) { animation-delay: 350ms; }
+.form-section:nth-of-type(2) { animation-delay: 400ms; }
+.form-section:nth-of-type(3) { animation-delay: 450ms; }
+
+.summary-card {
+  animation: entrance 400ms ease-out forwards;
+  animation-delay: 500ms;
+  opacity: 0;
+}
+
+.annotations {
+  animation: entrance 500ms ease-out forwards;
+  animation-delay: 550ms;
+  opacity: 0;
+}
+
+.annotation {
+  animation: entrance 400ms ease-out forwards;
+  opacity: 0;
+}
+.annotation:nth-child(1) { animation-delay: 600ms; }
+.annotation:nth-child(2) { animation-delay: 650ms; }
+.annotation:nth-child(3) { animation-delay: 700ms; }
+
+.results-strip {
+  animation: entrance 500ms ease-out forwards;
+  animation-delay: 750ms;
+  opacity: 0;
+}
+
+/* ============================================================
    Focus states, a11y
    ============================================================ */
 button:focus-visible,

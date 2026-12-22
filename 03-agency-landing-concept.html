@@ -377,6 +377,66 @@
   .js .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s cubic-bezier(.16,1,.3,1)}
   .js .reveal.on{opacity:1;transform:none}
 
+  /* staggered animations */
+  .js .reveal.stagger-delay{transition-delay:50ms}
+  .js .reveal.stagger-delay:nth-child(2){transition-delay:100ms}
+  .js .reveal.stagger-delay:nth-child(3){transition-delay:150ms}
+  .js .reveal.stagger-delay:nth-child(4){transition-delay:200ms}
+  .js .reveal.stagger-delay:nth-child(5){transition-delay:250ms}
+  .js .reveal.stagger-delay:nth-child(6){transition-delay:300ms}
+
+  /* hero staggered children */
+  .hero h1,
+  .hero .sub,
+  .hero .cta-row{transition-delay:0ms}
+  .hero h1{transition-delay:50ms}
+  .hero .sub{transition-delay:100ms}
+  .hero .cta-row{transition-delay:150ms}
+  .hero .cta-row .btn{transition-delay:200ms}
+  .hero .cta-row .cta-note{transition-delay:250ms}
+
+  /* ledger staggered items */
+  .ledger-head{transition-delay:0ms}
+  .ledger-head span:nth-child(1){transition-delay:50ms}
+  .ledger-head span:nth-child(2){transition-delay:100ms}
+  .ledger ul li{transition-delay:0ms}
+  .ledger ul li:nth-child(1){transition-delay:150ms}
+  .ledger ul li:nth-child(2){transition-delay:200ms}
+  .ledger ul li:nth-child(3){transition-delay:250ms}
+  .ledger-foot{transition-delay:300ms}
+
+  /* results staggered children */
+  .reveal.stagger-results > h2{transition-delay:0ms}
+  .feature > article:nth-child(1){transition-delay:50ms}
+  .feature > article:nth-child(2){transition-delay:100ms}
+  .small-stats > article:nth-child(1){transition-delay:150ms}
+  .small-stats > article:nth-child(2){transition-delay:200ms}
+  .wall ul li:nth-child(n+1){transition-delay:0ms}
+  .wall ul li:nth-child(1){transition-delay:250ms}
+  .wall ul li:nth-child(2){transition-delay:300ms}
+  .wall ul li:nth-child(3){transition-delay:350ms}
+  .wall ul li:nth-child(4){transition-delay:400ms}
+  .wall ul li:nth-child(5){transition-delay:450ms}
+  .wall ul li:nth-child(6){transition-delay:500ms}
+
+  /* steps staggered items */
+  .steps li{transition-delay:0ms}
+  .steps li:nth-child(1){transition-delay:50ms}
+  .steps li:nth-child(2){transition-delay:100ms}
+  .steps li:nth-child(3){transition-delay:150ms}
+
+  /* final CTA staggered */
+  .final h2,
+  .final .btn{transition-delay:0ms}
+  .final h2{transition-delay:50ms}
+  .final .btn{transition-delay:100ms}
+  .final .foot-note{transition-delay:150ms}
+
+  /* footer staggered */
+  footer.site span{transition-delay:0ms}
+  footer.site span:nth-child(1){transition-delay:50ms}
+  footer.site span:nth-child(2){transition-delay:100ms}
+
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     *,*::before,*::after{transition:none!important;animation:none!important}

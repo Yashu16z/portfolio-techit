@@ -263,10 +263,89 @@
     .rev-meta .big{font-size:24px}
     .legend{margin-left:0;width:100%}
   }
+  /* Animation tokens */
+  :root {
+    --motion-100: 100ms;
+    --motion-150: 150ms;
+    --motion-200: 200ms;
+    --motion-300: 300ms;
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  }
+
+  @keyframes fadeInUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .kpis .kpi { opacity: 0; transform: translateY(20px); animation: fadeInUp var(--motion-300) var(--ease-out) forwards; }
+  .kpis .kpi:nth-child(1) { animation-delay: 0.15s; }
+  .kpis .kpi:nth-child(2) { animation-delay: 0.25s; }
+  .kpis .kpi:nth-child(3) { animation-delay: 0.35s; }
+  .kpis .kpi:nth-child(4) { animation-delay: 0.45s; }
+
+  .panel { opacity: 0; transform: translateY(20px); animation: fadeInUp var(--motion-300) var(--ease-out) forwards; }
+  .panel-head h2 { opacity: 0; transform: translateY(-10px); animation: fadeInUp var(--motion-200) var(--ease-out) 0.15s forwards; }
+
+  #rev-chart { opacity: 0; transform: translateY(30px); animation: fadeInUp var(--motion-300) var(--ease-out) 0.15s forwards; }
+
+  .tbl-wrap table tbody tr { opacity: 0; transform: translateY(10px); animation: fadeInUp var(--motion-150) var(--ease-out) forwards; }
+  .tbl-wrap table tbody tr:nth-child(1) { animation-delay: 0.25s; }
+  .tbl-wrap table tbody tr:nth-child(2) { animation-delay: 0.30s; }
+  .tbl-wrap table tbody tr:nth-child(3) { animation-delay: 0.35s; }
+  .tbl-wrap table tbody tr:nth-child(4) { animation-delay: 0.40s; }
+  .tbl-wrap table tbody tr:nth-child(5) { animation-delay: 0.45s; }
+  .tbl-wrap table tbody tr:nth-child(6) { animation-delay: 0.50s; }
+  .tbl-wrap table tbody tr:nth-child(7) { animation-delay: 0.55s; }
+
   @media (prefers-reduced-motion:reduce){
-    *,*::before,*::after{animation:none!important;transition:none!important}
+    * { opacity: 1 !important; transform: none !important; animation: none !important }
     .fstage .fbar i{transform:scaleY(1)!important}
   }
+
+  /* ---------- entrance animations ---------- */
+  /* sidebar */
+  .wordmark { opacity: 0; transform: translateY(-12px); animation: fadeInUp var(--motion-200) var(--ease-out) forwards; }
+  .nav a { opacity: 0; transform: translateX(-16px); animation: fadeInUp var(--motion-200) var(--ease-out) forwards; }
+  .nav a:nth-child(1) { animation-delay: 0.10s; }
+  .nav a:nth-child(2) { animation-delay: 0.15s; }
+  .nav a:nth-child(3) { animation-delay: 0.20s; }
+  .nav a:nth-child(4) { animation-delay: 0.25s; }
+  .nav a:nth-child(5) { animation-delay: 0.30s; }
+  .nav a:nth-child(6) { animation-delay: 0.35s; }
+  .perf-card { opacity: 0; transform: translateY(16px); animation: fadeInUp var(--motion-250) var(--ease-out) 0.40s forwards; }
+  .side-tag { opacity: 0; transform: translateY(12px); animation: fadeInUp var(--motion-200) var(--ease-out) 0.50s forwards; }
+
+  /* topbar */
+  .topbar h1 { opacity: 0; transform: translateY(-10px); animation: fadeInUp var(--motion-200) var(--ease-out) 0.05s forwards; }
+  .store-sub { opacity: 0; transform: translateY(-8px); animation: fadeInUp var(--motion-150) var(--ease-out) 0.10s forwards; }
+  .sync { opacity: 0; transform: translateY(-8px); animation: fadeInUp var(--motion-150) var(--ease-out) 0.15s forwards; }
+  .seg button { opacity: 0; transform: translateY(-8px); animation: fadeInUp var(--motion-150) var(--ease-out) forwards; }
+  .seg button:first-child { animation-delay: 0.20s; }
+  .seg button:last-child { animation-delay: 0.25s; }
+  .btn-ghost { opacity: 0; transform: translateY(-8px); animation: fadeInUp var(--motion-150) var(--ease-out) 0.30s forwards; }
+
+  /* panel content - funnel */
+  .fstage { opacity: 0; transform: translateY(16px); animation: fadeInUp var(--motion-200) var(--ease-out) forwards; }
+  .fstage:nth-child(1) { animation-delay: 0.20s; }
+  .fstage:nth-child(3) { animation-delay: 0.27s; }
+  .fstage:nth-child(5) { animation-delay: 0.34s; }
+  .fstage:nth-child(7) { animation-delay: 0.41s; }
+  .fconn { opacity: 0; transform: scaleY(0.8); animation: fadeInUp var(--motion-200) var(--ease-out) forwards; }
+  .fconn:nth-of-type(1) { animation-delay: 0.23s; }
+  .fconn:nth-of-type(2) { animation-delay: 0.30s; }
+  .fconn:nth-of-type(3) { animation-delay: 0.37s; }
+  .funnel-note { opacity: 0; transform: translateY(12px); animation: fadeInUp var(--motion-200) var(--ease-out) 0.50s forwards; }
+
+  /* panel content - note card */
+  .note-body { opacity: 0; transform: translateY(16px); animation: fadeInUp var(--motion-250) var(--ease-out) 0.25s forwards; }
+  .note-foot { opacity: 0; transform: translateY(12px); animation: fadeInUp var(--motion-200) var(--ease-out) 0.40s forwards; }
+
+  /* footer */
+  .foot { opacity: 0; transform: translateY(16px); animation: fadeInUp var(--motion-250) var(--ease-out) 0.60s forwards; }
+  .foot > span { opacity: 0; transform: translateY(8px); animation: fadeInUp var(--motion-150) var(--ease-out) forwards; }
+  .foot > span:nth-child(1) { animation-delay: 0.65s; }
+  .foot > span:nth-child(2) { animation-delay: 0.70s; }
+  .foot > span:nth-child(3) { animation-delay: 0.75s; }
 </style>
 </head>
 <body>

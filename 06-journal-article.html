@@ -221,7 +221,30 @@
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     *{transition:none!important}
+    *{animation:none!important}
   }
+
+  /* ---------- entrance animations ---------- */
+  @keyframes fade-up{
+    from{opacity:0;transform:translateY(16px)}
+    to{opacity:1;transform:translateY(0)}
+  }
+  .animate-in{animation:fade-up .6s cubic-bezier(.2,.8,.2,1) both}
+  .article-head .kicker{--d:0}
+  .article-head h1{--d:1}
+  .article-head .standfirst{--d:2}
+  .article-head .meta-row{--d:3}
+  .article-body > .lede{--d:4}
+  .article-body > h2{--d:calc(5 + var(--idx,0))}
+  .article-body > p:not(.lede){--d:calc(6 + var(--pidx,0))}
+  .article-body > figure{--d:calc(6 + var(--fidx,0))}
+  .article-body > blockquote.pull{--d:calc(6 + var(--bidx,0))}
+  .article-body > .checklist{--d:calc(6 + var(--cidx,0))}
+  .article-body > .end-cta{--d:calc(6 + var(--eidx,0))}
+  .byline{--d:calc(6 + var(--byline-idx,0))}
+  .related{--d:calc(6 + var(--rel-idx,0))}
+  .site-footer{--d:calc(6 + var(--foot-idx,0))}
+  [style*="--d:"]{animation-delay:calc(var(--d) * 75ms)}
 </style>
 </head>
 <body>
@@ -239,21 +262,21 @@
 <main class="wrap">
   <article>
     <header class="article-head">
-      <p class="kicker">CRO teardowns · Mobile PDP</p>
-      <h1>The anatomy of a high-converting mobile PDP</h1>
-      <p class="standfirst">Most mobile product pages lose the sale in the last 200 pixels of the screen and the first 200 pixels of the copy. Five fixes account for most of the lift we find in audits — and none of them need a redesign.</p>
-      <p class="meta-row"><span>November 14, 2025</span><span>9 min read</span><span>By Theo Marchetti</span></p>
+      <p class="kicker animate-in" style="--d:0">CRO teardowns · Mobile PDP</p>
+      <h1 class="animate-in" style="--d:1">The anatomy of a high-converting mobile PDP</h1>
+      <p class="standfirst animate-in" style="--d:2">Most mobile product pages lose the sale in the last 200 pixels of the screen and the first 200 pixels of the copy. Five fixes account for most of the lift we find in audits — and none of them need a redesign.</p>
+      <p class="meta-row animate-in" style="--d:3"><span>November 14, 2025</span><span>9 min read</span><span>By Theo Marchetti</span></p>
     </header>
 
     <div class="article-body">
-      <p class="lede">A mobile product page is not a small desktop page. It is a different machine, and most stores run the desktop one anyway. Across the last dozen PDP audits we ran on D2C brands between $2M and $40M in revenue, the same five failures showed up almost every time. Fix them in order and the median mobile conversion rate moves from 0.9% to the 1.6–2.4% band their traffic quality actually supports.</p>
+      <p class="lede animate-in" style="--d:4">A mobile product page is not a small desktop page. It is a different machine, and most stores run the desktop one anyway. Across the last dozen PDP audits we ran on D2C brands between $2M and $40M in revenue, the same five failures showed up almost every time. Fix them in order and the median mobile conversion rate moves from 0.9% to the 1.6–2.4% band their traffic quality actually supports.</p>
 
-      <h2 id="sticky-add-to-cart"><span class="h2no">01</span>Sticky add-to-cart, or: stop making people scroll</h2>
-      <p>A shopper reads your reviews at 60% scroll depth. The natural add-to-cart button died at 22%. So what do they do — scroll back up, or leave? They leave. The sticky bar exists to close that gap.</p>
-      <p>The rules are unglamorous. The sticky bar appears after the natural button scrolls out of view — never before, or it covers your own price. It sits in the bottom third of the screen, where the thumb already rests. It is at least 56px tall. And it never covers the delivery promise, because that promise is doing quiet work on the decision.</p>
-      <p>A DTC skincare brand we tested in early 2025 added a sticky bar with variant selection inside it and moved mobile conversion from 1.1% to 1.2% in three weeks. That is +9.4% relative on their biggest traffic source. One bar. Two weeks of build.</p>
+      <h2 id="sticky-add-to-cart" class="animate-in" style="--d:5"><span class="h2no">01</span>Sticky add-to-cart, or: stop making people scroll</h2>
+      <p class="animate-in" style="--d:6">A shopper reads your reviews at 60% scroll depth. The natural add-to-cart button died at 22%. So what do they do — scroll back up, or leave? They leave. The sticky bar exists to close that gap.</p>
+      <p class="animate-in" style="--d:7">The rules are unglamorous. The sticky bar appears after the natural button scrolls out of view — never before, or it covers your own price. It sits in the bottom third of the screen, where the thumb already rests. It is at least 56px tall. And it never covers the delivery promise, because that promise is doing quiet work on the decision.</p>
+      <p class="animate-in" style="--d:8">A DTC skincare brand we tested in early 2025 added a sticky bar with variant selection inside it and moved mobile conversion from 1.1% to 1.2% in three weeks. That is +9.4% relative on their biggest traffic source. One bar. Two weeks of build.</p>
 
-      <figure>
+      <figure class="animate-in" style="--d:9">
         <svg viewBox="0 0 560 540" role="img" aria-labelledby="fig-title fig-desc" xmlns="http://www.w3.org/2000/svg">
           <title id="fig-title">Thumb-zone map of a mobile product detail page</title>
           <desc id="fig-desc">A wireframe of a phone showing a product page. A dashed arc marks the one-handed thumb reach zone across the bottom of the screen. The sticky add-to-cart bar sits inside the reach zone; the gallery and natural add-to-cart button sit above the fold line, outside it.</desc>
@@ -333,24 +356,24 @@
         <figcaption><span class="fno">Fig. 01</span> — The thumb-zone map. On a 390×844 screen held in one hand, the bottom third is the only place your CTA is guaranteed to be reachable. Everything above the fold is on borrowed time. (Schematic, not a screenshot.)</figcaption>
       </figure>
 
-      <h2 id="bundle-framing"><span class="h2no">02</span>Bundle framing: the AOV lever nobody pulls</h2>
-      <p>Conversion rate gets the attention. Average order value pays the bills. A well-built bundle moves AOV 15–30% on stores with any catalog depth at all, and it does it without touching a single ad account.</p>
-      <p>The rules: two or three SKUs, not five. The bundle is the default selection, pre-ticked. The saving is stated as both a percent and a dollar amount — "$31.50 ($13.50 off)" beats "Save 15%". And the anchor price sits directly above the bundle price, never buried in a comparison table.</p>
-      <p>A DTC supplement brand restructured its PDP around a three-step pack — one month, two months, three months — with the two-month option pre-selected. AOV went from $54 to $68. Conversion barely moved, which is the point: the bundle sells to people already convinced.</p>
+      <h2 id="bundle-framing" class="animate-in" style="--d:10"><span class="h2no">02</span>Bundle framing: the AOV lever nobody pulls</h2>
+      <p class="animate-in" style="--d:11">Conversion rate gets the attention. Average order value pays the bills. A well-built bundle moves AOV 15–30% on stores with any catalog depth at all, and it does it without touching a single ad account.</p>
+      <p class="animate-in" style="--d:12">The rules: two or three SKUs, not five. The bundle is the default selection, pre-ticked. The saving is stated as both a percent and a dollar amount — "$31.50 ($13.50 off)" beats "Save 15%". And the anchor price sits directly above the bundle price, never buried in a comparison table.</p>
+      <p class="animate-in" style="--d:13">A DTC supplement brand restructured its PDP around a three-step pack — one month, two months, three months — with the two-month option pre-selected. AOV went from $54 to $68. Conversion barely moved, which is the point: the bundle sells to people already convinced.</p>
 
-      <h2 id="proof-placement"><span class="h2no">03</span>Proof placement: above the fold or not at all</h2>
-      <p>Social proof that requires a scroll is social proof you did not place. The first screenful should carry the star rating, the review count, and one short review quote next to the title. Not a carousel. Not a "verified by" badge wall. Three elements, one glance.</p>
-      <p>Below 25 reviews, stop paying for cold traffic and fix the product experience first. Below 25 reviews on the PDP, every ad dollar is buying hesitation. We have said this in four audits now; three of the four brands finally listened.</p>
+      <h2 id="proof-placement" class="animate-in" style="--d:14"><span class="h2no">03</span>Proof placement: above the fold or not at all</h2>
+      <p class="animate-in" style="--d:15">Social proof that requires a scroll is social proof you did not place. The first screenful should carry the star rating, the review count, and one short review quote next to the title. Not a carousel. Not a "verified by" badge wall. Three elements, one glance.</p>
+      <p class="animate-in" style="--d:16">Below 25 reviews, stop paying for cold traffic and fix the product experience first. Below 25 reviews on the PDP, every ad dollar is buying hesitation. We have said this in four audits now; three of the four brands finally listened.</p>
 
-      <h2 id="delivery-promises"><span class="h2no">04</span>Delivery promises: dates beat discounts</h2>
-      <p>"Free shipping over $35" is a policy. "Arrives Tuesday, October 14" is a promise. Shoppers convert on promises. Put a specific delivery date — computed live, not hardcoded — above the add-to-cart button, and show the shipping cost before checkout, not after.</p>
-      <p>A supplement store changed one line, from "Free shipping on orders over $35" to "Order today, ships tomorrow — delivery Wed–Thu", and mobile conversion rose 6.8% relative over six weeks. The copy change took eleven minutes. The engineering, two days. That ratio is normal and worth paying for.</p>
+      <h2 id="delivery-promises" class="animate-in" style="--d:17"><span class="h2no">04</span>Delivery promises: dates beat discounts</h2>
+      <p class="animate-in" style="--d:18">"Free shipping over $35" is a policy. "Arrives Tuesday, October 14" is a promise. Shoppers convert on promises. Put a specific delivery date — computed live, not hardcoded — above the add-to-cart button, and show the shipping cost before checkout, not after.</p>
+      <p class="animate-in" style="--d:19">A supplement store changed one line, from "Free shipping on orders over $35" to "Order today, ships tomorrow — delivery Wed–Thu", and mobile conversion rose 6.8% relative over six weeks. The copy change took eleven minutes. The engineering, two days. That ratio is normal and worth paying for.</p>
 
-      <h2 id="review-density"><span class="h2no">05</span>Review density: the first screenful is the whole game</h2>
-      <p>Review count is a trust signal; review density is a comprehension signal. A shopper should see three to five reviews — with photos where the category allows it — within the first two scrolls. Below that, you are asking for trust on faith.</p>
-      <p>Two anti-patterns kill the section: reviews behind a "Load more" button, which reads as hiding, and a 4.9 average from twelve reviews presented like it came from twelve thousand. Show the count honestly. Small honest numbers out-convert big suspicious ones every time we have tested.</p>
+      <h2 id="review-density" class="animate-in" style="--d:20"><span class="h2no">05</span>Review density: the first screenful is the whole game</h2>
+      <p class="animate-in" style="--d:21">Review count is a trust signal; review density is a comprehension signal. A shopper should see three to five reviews — with photos where the category allows it — within the first two scrolls. Below that, you are asking for trust on faith.</p>
+      <p class="animate-in" style="--d:22">Two anti-patterns kill the section: reviews behind a "Load more" button, which reads as hiding, and a 4.9 average from twelve reviews presented like it came from twelve thousand. Show the count honestly. Small honest numbers out-convert big suspicious ones every time we have tested.</p>
 
-      <blockquote class="pull">
+      <blockquote class="pull animate-in" style="--d:23">
         <p>Nobody buys from a page that argues with the shopper. Every element above should answer the question they are asking right now — not the question your brand team wishes they were asking.</p>
       </blockquote>
 

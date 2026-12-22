@@ -8,6 +8,75 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Libre+Franklin:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
 <style>
+  /* Entrance animations for retention cohorts page */
+  @keyframes slideUpFade {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* Header and KPIs - immediate fade in */
+  header {
+    animation: fadeIn 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+
+  .strip > div {
+    animation: fadeIn 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+
+  /* Cohort grid - staggered table rows */
+  .cohorts tbody tr {
+    opacity: 0;
+    animation: slideUpFade 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+
+  .cohorts tbody tr:nth-child(1) { animation-delay: 0.05s; }
+  .cohorts tbody tr:nth-child(2) { animation-delay: 0.1s; }
+
+  /* Staggered 50ms per row as requested */
+  .cohorts tbody tr:nth-child(3) { animation-delay: 0.15s; }
+  .cohorts tbody tr:nth-child(4) { animation-delay: 0.2s; }
+
+  .cohorts tbody tr:nth-child(5) { animation-delay: 0.25s; }
+
+  .cohorts tbody tr:nth-child(6) { animation-delay: 0.3s; }
+
+  /* Trend chart elements - fade in with slight delay */
+  .trend-fig svg * {
+    animation: fadeIn 0.4s cubic-bezier(0.4, 0, 0.2, 1) 0.5s forwards;
+  }
+
+  /* Risk table rows - staggered */
+  .risk tbody tr {
+    opacity: 0;
+    animation: slideUpFade 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+
+  .risk tbody tr:nth-child(1) { animation-delay: 0.05s; }
+  .risk tbody tr:nth-child(2) { animation-delay: 0.1s; }
+
+  /* Callout section - delayed fade in */
+  .callout {
+    animation: fadeIn 0.5s cubic-bezier(0.4, 0, 0.2, 1) 0.6s forwards;
+  }
+
+  /* Reduced motion support */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
   /* Cold slate review room. Lime is rationed: cohort-health verdicts only. */
   :root{
     --bg:#181C22;

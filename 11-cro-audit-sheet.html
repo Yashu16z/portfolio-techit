@@ -33,6 +33,9 @@
     --accent:#1C4E7E;               /* blue-pencil accent: quick wins, links */
     --mono:"IBM Plex Mono",ui-monospace,monospace;
     --sans:"Public Sans",system-ui,sans-serif;
+    /* motion tokens */
+    --motion-150:cubic-bezier(.2,.8,.2,1);
+    --motion-200:cubic-bezier(.05,.7,.1,1);
   }
 
   *{box-sizing:border-box;margin:0;padding:0}
@@ -50,6 +53,73 @@
   }
 
   ::selection{background:var(--ink);color:var(--paper)}
+
+  /* motion: entrance animations */
+  @keyframes fade-in-up{
+    from{opacity:0;transform:translateY(12px)}
+    to{opacity:1;transform:translateY(0)}
+  }
+  @keyframes fade-in{
+    from{opacity:0}
+    to{opacity:1}
+  }
+
+  .anim{opacity:0;animation:fade-in-up var(--motion-200) forwards}
+  .anim-fade{opacity:0;animation:fade-in var(--motion-150) forwards}
+  @media (prefers-reduced-motion:reduce){
+    .anim,.anim-fade{opacity:1;animation:none}
+  }
+
+  /* stagger delays */
+  .sec-head{opacity:0;animation:fade-in-up var(--motion-200) forwards}
+  .sec:nth-child(1) .sec-head{animation-delay:0ms}
+  .sec:nth-child(2) .sec-head{animation-delay:50ms}
+  .sec:nth-child(3) .sec-head{animation-delay:100ms}
+  .sec:nth-child(4) .sec-head{animation-delay:150ms}
+
+  .f-index li{opacity:0;animation:fade-in-up var(--motion-150) forwards}
+  .f-index li:nth-child(1){animation-delay:0ms}
+  .f-index li:nth-child(2){animation-delay:50ms}
+  .f-index li:nth-child(3){animation-delay:100ms}
+  .f-index li:nth-child(4){animation-delay:150ms}
+  .f-index li:nth-child(5){animation-delay:200ms}
+  .f-index li:nth-child(6){animation-delay:250ms}
+  .f-index li:nth-child(7){animation-delay:300ms}
+
+  tbody tr{opacity:0;animation:fade-in-up var(--motion-150) forwards}
+  tbody tr:nth-child(1){animation-delay:0ms}
+  tbody tr:nth-child(2){animation-delay:50ms}
+  tbody tr:nth-child(3){animation-delay:100ms}
+  tbody tr:nth-child(4){animation-delay:150ms}
+  tbody tr:nth-child(5){animation-delay:200ms}
+  tbody tr:nth-child(6){animation-delay:250ms}
+  tbody tr:nth-child(7){animation-delay:300ms}
+
+  .qw{opacity:0;animation:fade-in-up var(--motion-200) forwards}
+  .qw:nth-child(1){animation-delay:0ms}
+  .qw:nth-child(2){animation-delay:50ms}
+  .qw:nth-child(3){animation-delay:100ms}
+
+  .seq li{opacity:0;animation:fade-in var(--motion-150) forwards}
+  .seq li:nth-child(1){animation-delay:0ms}
+  .seq li:nth-child(2){animation-delay:50ms}
+  .seq li:nth-child(3){animation-delay:100ms}
+  .seq li:nth-child(4){animation-delay:150ms}
+
+  .plate{opacity:0;animation:fade-in-up var(--motion-200) forwards;animation-delay:0ms}
+
+  .legend{opacity:0;animation:fade-in-up var(--motion-150) forwards;animation-delay:350ms}
+
+  .close-note{opacity:0;animation:fade-in-up var(--motion-200) forwards;animation-delay:0ms}
+  .next{opacity:0;animation:fade-in-up var(--motion-200) forwards;animation-delay:50ms}
+
+  .foot{opacity:0;animation:fade-in var(--motion-150) forwards;animation-delay:100ms}
+
+  @media (prefers-reduced-motion:reduce){
+    .sec-head,.f-index li,tbody tr,.qw,.seq li,.plate,.legend,.close-note,.next,.foot{
+      opacity:1;animation:none
+    }
+  }
 
   /* the sheet itself */
   .sheet{
