@@ -359,8 +359,8 @@ section.spec header .ref {
 .contrast {
   font-family: var(--font-mono);
   font-size: .8em;
-  white-space: nowrap;
 }
+@media (max-width: 480px) { .contrast { white-space: normal; } }
 .contrast .pass { color: var(--color-success); font-weight: 500; }
 .contrast .fail { color: var(--color-danger); }
 
