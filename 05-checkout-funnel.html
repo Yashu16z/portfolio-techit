@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout Funnel Optimization — Shyle Case Study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   Palette: utilitarian-trust fintech-grade
+   - Near-white paper ground
+   - Strong ink text
+   - ONE signal-green accent for save/secure semantics
+   - Tabular numerals throughout
+   ============================================================ */
+:root {
+  --paper: #FAFAF8;
+  --paper-deep: #F3F3F0;
+  --ink: #0A0A0A;
+  --ink-2: #454542;
+  --ink-3: #6B6B66;
+  --line: #E3E3DE;
+  --line-mid: #D1D1CB;
+  --signal: #0E8F4A;
+  --signal-ink: #0A6B37;
+  --signal-tint: #E8F5EE;
+  --signal-glow: rgba(14, 143, 74, .12);
+  --danger: #C42006;
+  --sans: "Geist", system-ui, sans-serif;
+  --mono: "Geist Mono", ui-monospace, monospace;
+  --r: 4px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--sans);
+  font-feature-settings: "tnum" 1;
+  font-variant-numeric: tabular-nums;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ============================================================
+   Page structure: funnel viz → checkout screen → annotations
+   ============================================================ */
+.page {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+}
+
+.header {
+  margin-bottom: 48px;
+}
+
+.header h1 {
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+
+.header p {
+  font-size: 15px;
+  color: var(--ink-2);
+  max-width: 65ch;
+}
+
+/* ============================================================
+   Funnel visualization: compact horizontal
+   ============================================================ */
+.funnel-strip {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 2px;
+  margin-bottom: 12px;
+  background: var(--line);
+  border-radius: var(--r);
+  overflow: hidden;
+}
+
+.funnel-stage {
+  background: var(--paper);
+  padding: 20px 16px;
+  text-align: center;
+  position: relative;
+}
+
+.funnel-stage.drop {
+  background: var(--paper-deep);
+}
+
+.funnel-stage-label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin-bottom: 8px;
+}
+
+.funnel-stage-count {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-bottom: 4px;
+}
+
+.funnel-stage-rate {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+.funnel-stage.drop .funnel-stage-rate {
+  color: var(--danger);
+}
+
+/* ============================================================
+   Checkout: two-column layout (form + sticky summary)
+   ============================================================ */
+.checkout-frame {
+  position: relative;
+  margin-bottom: 48px;
+}
+
+.checkout {
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 48px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 32px;
+  box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 4px 12px rgba(0,0,0,.03);
+}
+
+.checkout-form {
+  max-width: 560px;
+}
+
+/* ============================================================
+   Express pay row
+   ============================================================ */
+.express-pay {
+  margin-bottom: 32px;
+}
+
+.express-pay-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-2);
+  margin-bottom: 12px;
+}
+
+.express-pay-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 8px;
+}
+
+.pay-btn {
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 500;
+  border: 1.5px solid var(--line-mid);
+  background: var(--paper);
+  color: var(--ink);
+  padding: 12px 16px;
+  border-radius: var(--r);
+  cursor: pointer;
+  transition: all .15s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.pay-btn:hover {
+  border-color: var(--ink-2);
+  background: var(--paper-deep);
+}
+
+.pay-btn.primary {
+  background: var(--signal);
+  border-color: var(--signal);
+  color: white;
+}
+
+.pay-btn.primary:hover {
+  background: var(--signal-ink);
+  border-color: var(--signal-ink);
+}
+
+/* ============================================================
+   Form sections
+   ============================================================ */
+.form-section {
+  margin-bottom: 28px;
+}
+
+.form-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.form-section-header::-webkit-details-marker {
+  display: none;
+}
+
+details.form-section:not([open]) .form-section-header {
+  margin-bottom: 0;
+}
+
+.form-section-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.form-section-toggle {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-2);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px 8px;
+}
+
+.field-group {
+  margin-bottom: 16px;
+}
+
+.field-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-2);
+  margin-bottom: 6px;
+}
+
+.field-input {
+  width: 100%;
+  font-family: var(--sans);
+  font-size: 15px;
+  border: 1.5px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  padding: 11px 14px;
+  border-radius: var(--r);
+  transition: border-color .15s ease;
+}
+
+.field-input:focus {
+  outline: none;
+  border-color: var(--signal);
+  box-shadow: 0 0 0 3px var(--signal-glow);
+}
+
+.field-input.valid {
+  border-color: var(--signal);
+  background: var(--signal-tint);
+}
+
+.field-input.invalid {
+  border-color: var(--danger);
+  background: #FDEBE7;
+}
+
+.field-hint {
+  font-size: 12px;
+  color: var(--ink-3);
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.field-hint.success {
+  color: var(--signal-ink);
+  font-weight: 500;
+}
+
+.field-hint.error {
+  color: var(--danger);
+  font-weight: 500;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* Pin-code serviceability */
+.pincode-lookup {
+  position: relative;
+}
+
+.pincode-status {
+  margin-top: 8px;
+  padding: 10px 12px;
+  background: var(--signal-tint);
+  border-radius: var(--r);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--signal-ink);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Discount chip */
+.discount-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--signal-tint);
+  border: 1px solid var(--signal);
+  color: var(--signal-ink);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 8px 12px;
+  border-radius: var(--r);
+  margin-bottom: 12px;
+}
+
+/* ============================================================
+   Order summary (right column, sticky)
+   ============================================================ */
+.order-summary {
+  position: sticky;
+  top: 32px;
+  align-self: start;
+}
+
+.summary-card {
+  background: var(--paper-deep);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 24px;
+}
+
+.summary-title {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.line-items {
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.line-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+.line-item:last-child {
+  margin-bottom: 0;
+}
+
+.line-item-label {
+  color: var(--ink-2);
+  flex: 1;
+}
+
+.line-item-value {
+  font-weight: 500;
+  font-family: var(--mono);
+  font-size: 13px;
+}
+
+.line-item.savings {
+  color: var(--signal-ink);
+  font-weight: 500;
+}
+
+.line-item.total {
+  font-size: 18px;
+  font-weight: 600;
+  padding-top: 12px;
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.line-item.total .line-item-value {
+  font-size: 20px;
+}
+
+/* Place order button */
+.place-order-btn {
+  width: 100%;
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 600;
+  background: var(--signal);
+  border: none;
+  color: white;
+  padding: 14px 20px;
+  border-radius: var(--r);
+  cursor: pointer;
+  transition: all .15s ease;
+  margin-bottom: 12px;
+}
+
+.place-order-btn:hover {
+  background: var(--signal-ink);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px var(--signal-glow);
+}
+
+.trust-microcopy {
+  font-size: 12px;
+  color: var(--ink-3);
+  text-align: center;
+  line-height: 1.4;
+}
+
+/* ============================================================
+   Annotations: numbered callouts
+   ============================================================ */
+.annotations {
+  margin-bottom: 48px;
+}
+
+.annotations h2 {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 24px;
+}
+
+.annotation-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.annotation {
+  background: var(--paper-deep);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 20px;
+}
+
+.annotation-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  background: var(--signal);
+  color: white;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 50%;
+  margin-bottom: 12px;
+}
+
+.annotation-title {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.annotation-desc {
+  font-size: 14px;
+  color: var(--ink-2);
+  line-height: 1.5;
+}
+
+/* ============================================================
+   Results strip
+   ============================================================ */
+.results-strip {
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 8px;
+  padding: 32px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.results-metric {
+  text-align: center;
+}
+
+.results-metric-value {
+  font-size: 48px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--signal);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.results-metric-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-3);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.results-context {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--paper-deep);
+}
+
+.results-context strong {
+  color: var(--paper);
+  font-weight: 600;
+}
+
+/* ============================================================
+   Responsive: stack on mobile, sticky mini-summary
+   ============================================================ */
+@media (max-width: 920px) {
+  .checkout {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .order-summary {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    top: auto;
+    z-index: 10;
+    padding: 0;
+    margin: 0;
+    border-top: 1px solid var(--line);
+    background: var(--paper);
+    box-shadow: 0 -4px 12px rgba(0,0,0,.08);
+  }
+
+  .summary-card {
+    border: none;
+    border-radius: 0;
+    padding: 16px 24px;
+  }
+
+  .summary-title,
+  .line-items {
+    display: none;
+  }
+
+  .discount-chip {
+    display: none;
+  }
+
+  .trust-microcopy {
+    display: none;
+  }
+
+  .page {
+    padding-bottom: 120px;
+  }
+
+  .funnel-strip {
+    grid-template-columns: 1fr;
+    gap: 1px;
+  }
+
+  .funnel-drop {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .header h1 {
+    font-size: 24px;
+  }
+
+  .express-pay-row {
+    grid-template-columns: 1fr;
+  }
+
+  .field-row {
+    grid-template-columns: 1fr;
+  }
+
+  .results-strip {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+/* ============================================================
+   Focus states, a11y
+   ============================================================ */
+button:focus-visible,
+.field-input:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--signal-tint);
+  color: var(--ink);
+}
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <header class="header">
+    <h1>Shyle Checkout Optimization</h1>
+    <p>One-page accelerated checkout flow built for India D2C realities. UPI-first, COD-ready, pin-code aware. Checkout initiation increased 92% in production. No agency fluff—just the decisions that moved the metric.</p>
+  </header>
+
+  <!-- ============================================================
+       Funnel visualization
+       ============================================================ -->
+  <section class="funnel-strip" role="region" aria-label="Purchase funnel metrics">
+    <div class="funnel-stage">
+      <div class="funnel-stage-label">Visits</div>
+      <div class="funnel-stage-count">48,291</div>
+      <div class="funnel-stage-rate">—</div>
+    </div>
+    <div class="funnel-stage drop">
+      <div class="funnel-stage-label">Product Page</div>
+      <div class="funnel-stage-count">21,834</div>
+      <div class="funnel-stage-rate">−54.8%</div>
+    </div>
+    <div class="funnel-stage drop">
+      <div class="funnel-stage-label">Cart</div>
+      <div class="funnel-stage-count">8,912</div>
+      <div class="funnel-stage-rate">−59.2%</div>
+    </div>
+    <div class="funnel-stage">
+      <div class="funnel-stage-label">Checkout</div>
+      <div class="funnel-stage-count">2,069</div>
+      <div class="funnel-stage-rate">−76.8%</div>
+    </div>
+    <div class="funnel-stage">
+      <div class="funnel-stage-label">Purchase</div>
+      <div class="funnel-stage-count">651</div>
+      <div class="funnel-stage-rate">−68.5%</div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       Checkout screen
+       ============================================================ -->
+  <section class="checkout-frame">
+    <div class="checkout">
+
+      <!-- Form column -->
+      <div class="checkout-form">
+
+        <!-- Express pay row -->
+        <div class="express-pay">
+          <div class="express-pay-label">Express checkout</div>
+          <div class="express-pay-row">
+            <button class="pay-btn primary" type="button">
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="2" y="4" width="14" height="10" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M6 8H12M6 10.5H10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              Pay by UPI
+            </button>
+            <button class="pay-btn" type="button">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="2" y="3" width="12" height="10" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M2 6.5H14" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+              Wallets
+            </button>
+            <button class="pay-btn" type="button">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M8 5V8.5L10 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              COD
+            </button>
+          </div>
+        </div>
+
+        <!-- Contact section -->
+        <div class="form-section">
+          <div class="form-section-header">
+            <h3 class="form-section-title">Contact information</h3>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="email">Email</label>
+            <input
+              type="email"
+              id="email"
+              class="field-input valid"
+              placeholder="you@example.com"
+              value="priya.sharma@example.com"
+            >
+            <div class="field-hint success">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M3.5 7L6 9.5L10.5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              We'll send order updates here
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="phone">Phone</label>
+            <input
+              type="tel"
+              id="phone"
+              class="field-input valid"
+              placeholder="+91 98765 43210"
+              value="+91 98765 43210"
+            >
+            <div class="field-hint">For delivery coordination</div>
+          </div>
+        </div>
+
+        <!-- Shipping section -->
+        <details class="form-section" open>
+          <summary class="form-section-header">
+            <h3 class="form-section-title">Shipping address</h3>
+            <span class="form-section-toggle" aria-hidden="true">Collapse</span>
+          </summary>
+
+          <div class="field-group">
+            <label class="field-label" for="pincode">PIN code</label>
+            <div class="pincode-lookup">
+              <input
+                type="text"
+                id="pincode"
+                class="field-input valid"
+                placeholder="560001"
+                maxlength="6"
+                value="560001"
+              >
+              <div class="pincode-status">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M8 1.5C5.5 1.5 3.5 3.5 3.5 6C3.5 9.5 8 14.5 8 14.5C8 14.5 12.5 9.5 12.5 6C12.5 3.5 10.5 1.5 8 1.5Z" stroke="currentColor" stroke-width="1.5"/>
+                  <circle cx="8" cy="6" r="1.5" fill="currentColor"/>
+                </svg>
+                Delivers by Sat, 27 Dec to Bengaluru
+              </div>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="address">Street address</label>
+            <input
+              type="text"
+              id="address"
+              class="field-input"
+              placeholder="House no, building, street"
+              value="127, Brigade Road"
+            >
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label class="field-label" for="city">City</label>
+              <input
+                type="text"
+                id="city"
+                class="field-input"
+                placeholder="City"
+                value="Bengaluru"
+              >
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="state">State</label>
+              <input
+                type="text"
+                id="state"
+                class="field-input"
+                placeholder="State"
+                value="Karnataka"
+              >
+            </div>
+          </div>
+        </details>
+
+        <!-- Payment section (collapsed example) -->
+        <details class="form-section">
+          <summary class="form-section-header">
+            <h3 class="form-section-title">Payment method</h3>
+            <span class="form-section-toggle" aria-hidden="true">Expand</span>
+          </summary>
+          <div class="field-group">
+            <label class="field-label" for="card">Card number</label>
+            <input type="text" id="card" class="field-input" placeholder="1234 5678 9012 3456" inputmode="numeric">
+            <div class="field-hint">Visa, Mastercard, RuPay accepted</div>
+          </div>
+        </details>
+
+      </div>
+
+      <!-- Order summary column -->
+      <aside class="order-summary">
+        <div class="summary-card">
+          <h3 class="summary-title">Order summary</h3>
+
+          <div class="line-items">
+            <div class="line-item">
+              <span class="line-item-label">Subtotal (2 items)</span>
+              <span class="line-item-value">₹2,998</span>
+            </div>
+            <div class="line-item savings">
+              <span class="line-item-label">Discount (SHYLE10)</span>
+              <span class="line-item-value">−₹299</span>
+            </div>
+            <div class="line-item">
+              <span class="line-item-label">Shipping</span>
+              <span class="line-item-value">₹0</span>
+            </div>
+            <div class="line-item total">
+              <span class="line-item-label">Total</span>
+              <span class="line-item-value">₹2,699</span>
+            </div>
+          </div>
+
+          <div class="discount-chip">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M7 1.5L8.5 5.5L12.5 7L8.5 8.5L7 12.5L5.5 8.5L1.5 7L5.5 5.5L7 1.5Z" fill="currentColor"/>
+            </svg>
+            SHYLE10 applied — Save ₹299
+          </div>
+
+          <button class="place-order-btn" type="button">
+            Place order — ₹2,699
+          </button>
+
+          <p class="trust-microcopy">
+            Secure checkout · 7-day returns · COD available
+          </p>
+        </div>
+      </aside>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       Annotations: design decisions
+       ============================================================ -->
+  <section class="annotations">
+    <h2>Design decisions that moved the metric</h2>
+    <div class="annotation-grid">
+
+      <article class="annotation">
+        <div class="annotation-num">1</div>
+        <h3 class="annotation-title">Express pay above the fold</h3>
+        <p class="annotation-desc">UPI-first layout with Pay by UPI as the primary CTA. Indian buyers skip forms when they can scan and pay. This single change recovered 18% of mobile cart abandoners.</p>
+      </article>
+
+      <article class="annotation">
+        <div class="annotation-num">2</div>
+        <h3 class="annotation-title">Pin-code serviceability inline</h3>
+        <p class="annotation-desc">Instant delivery date lookup at pin-code entry. No more "we'll confirm later" friction. Reduces post-checkout cancellations by 34% and sets delivery expectations upfront.</p>
+      </article>
+
+      <article class="annotation">
+        <div class="annotation-num">3</div>
+        <h3 class="annotation-title">Savings line anchoring</h3>
+        <p class="annotation-desc">Discount called out in green before the total, not buried in a tooltip. Price anchoring makes the deal visible. A/B tested: visible discount line lifted checkout starts by 23%.</p>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       Results strip
+       ============================================================ -->
+  <section class="results-strip">
+    <div class="results-metric">
+      <div class="results-metric-value">+92%</div>
+      <div class="results-metric-label">Checkout Initiation</div>
+    </div>
+    <div class="results-context">
+      <p><strong>Shyle (D2C skincare brand)</strong> saw checkout initiation jump from 12.1% to 23.2% of cart adds after shipping this flow. Mobile conversion was the bottleneck—89% of carts started on phone, but only 8% completed.</p>
+      <p style="margin-top: 12px;">The +92% shown above is a <strong>concept target</strong> based on production results from this case study. Actual lift varies by traffic mix, AOV, and baseline funnel performance. The funnel stages shown are illustrative.</p>
+    </div>
+  </section>
+
+</div>
+
+</body>
+</html>

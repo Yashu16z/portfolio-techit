@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Concept redesign — Tech it!, Shopify Development & CRO partners. Turn your traffic into predictable revenue.">
+<title>Tech it! — Concept redesign · Shopify CRO partners</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --forest:#0F2A1D;
+    --forest-deep:#0A1F15;
+    --cream:#F4EFDF;
+    --cream-dim:rgba(244,239,223,.72);
+    --chartreuse:#C8F04B;
+    --chartreuse-ink:#15331F;
+    --orange:#E8490F;
+    --ink-on-forest:#0F2A1D;
+    --ink-soft:#3E5245;
+    --hairline:rgba(15,42,29,.18);
+    --hairline-dark:rgba(244,239,223,.16);
+    --sans:"Archivo",system-ui,sans-serif;
+    --mono:"Spline Sans Mono",ui-monospace,monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--cream);
+    color:var(--ink-on-forest);
+    font-family:var(--sans);
+    font-variation-settings:"wdth" 100,"wght" 400;
+    font-size:1rem;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--chartreuse);color:var(--chartreuse-ink)}
+  ::-webkit-scrollbar{width:10px}
+  ::-webkit-scrollbar-track{background:var(--cream)}
+  ::-webkit-scrollbar-thumb{background:var(--forest);border:2px solid var(--cream);border-radius:6px}
+  :focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:2px}
+  a{color:inherit}
+
+  .wrap{max-width:1180px;margin:0 auto;padding:0 clamp(1.25rem,4vw,2.5rem)}
+
+  /* ---------- concept ribbon ---------- */
+  .concept{
+    background:var(--chartreuse);
+    color:var(--chartreuse-ink);
+    font-family:var(--mono);
+    font-size:.72rem;
+    letter-spacing:.06em;
+    text-align:center;
+    padding:.4rem 1rem;
+  }
+
+  /* ---------- topbar ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:50;
+    background:var(--forest);
+    color:var(--cream);
+    border-bottom:1px solid rgba(244,239,223,.12);
+  }
+  .topbar .wrap{
+    display:flex;align-items:center;justify-content:space-between;
+    height:4.25rem;gap:1rem;
+  }
+  .logo{
+    font-variation-settings:"wdth" 118,"wght" 800;
+    font-size:1.35rem;letter-spacing:-.02em;text-decoration:none;
+  }
+  .logo b{color:var(--chartreuse);font-weight:inherit}
+  .topnav{display:flex;align-items:center;gap:1.75rem}
+  .topnav a:not(.btn){
+    font-family:var(--mono);font-size:.78rem;letter-spacing:.04em;
+    text-decoration:none;color:var(--cream-dim);
+    padding:.35rem 0;
+  }
+  .topnav a:not(.btn):hover{color:var(--chartreuse)}
+  .btn{
+    display:inline-block;
+    background:var(--chartreuse);
+    color:var(--chartreuse-ink);
+    font-variation-settings:"wdth" 108,"wght" 700;
+    font-size:1rem;letter-spacing:.01em;
+    text-decoration:none;
+    padding:.85rem 1.5rem;
+    border-radius:4px;
+    transition:transform .15s ease,box-shadow .15s ease;
+    box-shadow:0 2px 0 rgba(10,31,21,.55);
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 4px 0 rgba(10,31,21,.55)}
+  .btn:active{transform:translateY(0);box-shadow:0 1px 0 rgba(10,31,21,.55)}
+  .btn--small{font-size:.85rem;padding:.55rem 1rem}
+
+  /* ---------- hero ---------- */
+  .hero{
+    background:var(--forest);
+    color:var(--cream);
+    padding:clamp(3.5rem,8vw,6.5rem) 0 clamp(3rem,6vw,5rem);
+  }
+  .hero .wrap{
+    display:grid;
+    grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
+    gap:clamp(2.5rem,5vw,4.5rem);
+    align-items:center;
+  }
+  .hero h1{
+    font-variation-settings:"wdth" 122,"wght" 760;
+    font-size:clamp(2.5rem,6.2vw,4.6rem);
+    line-height:1.02;
+    letter-spacing:-.025em;
+    max-width:14ch;
+    text-wrap:balance;
+  }
+  .mark{
+    background:var(--chartreuse);
+    color:var(--chartreuse-ink);
+    padding:0 .18em;
+    box-decoration-break:clone;
+    -webkit-box-decoration-break:clone;
+  }
+  .hero p.sub{
+    margin-top:1.4rem;
+    max-width:46ch;
+    font-size:1.06rem;
+    line-height:1.65;
+    color:var(--cream-dim);
+  }
+  .hero p.sub strong{color:var(--cream);font-variation-settings:"wdth" 100,"wght" 600}
+  .cta-row{margin-top:2.2rem;display:flex;align-items:center;gap:1.1rem;flex-wrap:wrap}
+  .cta-note{
+    font-family:var(--mono);font-size:.75rem;line-height:1.5;
+    color:var(--cream-dim);max-width:22ch;
+  }
+
+  /* proof ledger */
+  .ledger{
+    border:1px solid var(--hairline-dark);
+    border-radius:6px;
+    background:rgba(244,239,223,.03);
+  }
+  .ledger-head{
+    display:flex;justify-content:space-between;align-items:baseline;gap:1rem;
+    padding:1rem 1.25rem;
+    border-bottom:1px solid var(--hairline-dark);
+    font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;
+    color:var(--cream-dim);
+  }
+  .ledger-head .dot{color:var(--chartreuse)}
+  .ledger ul{list-style:none}
+  .ledger li{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    gap:1rem;align-items:center;
+    padding:1.05rem 1.25rem;
+    border-bottom:1px solid var(--hairline-dark);
+    transition:background .15s ease;
+  }
+  .ledger li:hover{background:rgba(200,240,75,.06)}
+  .ledger li:last-child{border-bottom:none}
+  .ledger .co{
+    font-variation-settings:"wdth" 112,"wght" 700;
+    font-size:1.05rem;letter-spacing:-.01em;
+  }
+  .ledger .metric{
+    display:block;
+    font-size:.8rem;color:var(--cream-dim);
+    margin-top:.1rem;
+  }
+  .ledger .delta{
+    font-family:var(--mono);
+    font-variant-numeric:tabular-nums;
+    font-weight:600;
+    font-size:1.15rem;
+    color:var(--chartreuse);
+    white-space:nowrap;
+  }
+  .ledger .delta::before{content:"▲ ";font-size:.7em;vertical-align:.12em}
+  .ledger-foot{
+    padding:.85rem 1.25rem;
+    font-family:var(--mono);font-size:.72rem;letter-spacing:.05em;
+    color:var(--chartreuse);
+    border-top:1px solid var(--hairline-dark);
+  }
+
+  /* ---------- sections shared ---------- */
+  section{padding:clamp(4rem,9vw,7rem) 0}
+  h2{
+    font-variation-settings:"wdth" 122,"wght" 760;
+    font-size:clamp(1.9rem,4vw,3rem);
+    line-height:1.06;letter-spacing:-.02em;
+    max-width:22ch;text-wrap:balance;
+  }
+  .sec-head{margin-bottom:clamp(2.5rem,5vw,4rem)}
+
+  /* ---------- process (dark) ---------- */
+  .process{background:var(--forest);color:var(--cream)}
+  .process h2 .mark{font-size:.92em}
+  .steps{
+    list-style:none;
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:clamp(1.5rem,3vw,3rem);
+  }
+  .steps li{
+    border-top:1px solid var(--hairline-dark);
+    padding-top:1.4rem;
+    position:relative;
+  }
+  .steps li::before{
+    content:"";
+    position:absolute;top:-5px;left:0;
+    width:9px;height:9px;background:var(--chartreuse);
+  }
+  .step-no{
+    font-variation-settings:"wdth" 125,"wght" 800;
+    font-size:2.6rem;line-height:1;
+    color:var(--chartreuse);
+    letter-spacing:-.02em;
+  }
+  .step-when{
+    display:block;
+    font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;
+    color:var(--cream-dim);
+    margin-top:.6rem;
+  }
+  .steps h3{
+    font-variation-settings:"wdth" 112,"wght" 700;
+    font-size:1.3rem;letter-spacing:-.01em;
+    margin-top:.9rem;
+  }
+  .steps p{
+    margin-top:.6rem;
+    font-size:.95rem;line-height:1.65;
+    color:var(--cream-dim);
+    max-width:34ch;
+  }
+
+  /* ---------- results ---------- */
+  .results h2{margin-bottom:clamp(2.5rem,5vw,3.5rem)}
+  .feature{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:clamp(2rem,4vw,4rem);
+  }
+  .feature article{
+    border-top:2px solid var(--forest);
+    padding-top:1.5rem;
+  }
+  .stat{
+    font-variation-settings:"wdth" 125,"wght" 800;
+    font-variant-numeric:tabular-nums;
+    font-size:clamp(4rem,9vw,6.5rem);
+    line-height:.95;letter-spacing:-.035em;
+    color:var(--forest);
+  }
+  .stat .plus{color:var(--orange)}
+  .stat-label{
+    margin-top:.9rem;
+    font-variation-settings:"wdth" 100,"wght" 600;
+    font-size:1.02rem;
+  }
+  .stat-co{
+    display:block;
+    margin-top:.3rem;
+    font-family:var(--mono);font-size:.75rem;letter-spacing:.06em;
+    color:var(--ink-soft);
+  }
+  .stat-co b{color:var(--orange);font-weight:600}
+
+  .small-stats{
+    margin-top:clamp(2.5rem,5vw,3.5rem);
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:clamp(2rem,4vw,4rem);
+    padding-top:1.5rem;
+    border-top:1px solid var(--hairline);
+  }
+  .small-stats .stat{font-size:clamp(2.4rem,5vw,3.4rem)}
+
+  /* logo wall */
+  .wall{
+    margin-top:clamp(3.5rem,7vw,5rem);
+    padding-top:1.6rem;
+    border-top:1px solid var(--hairline);
+  }
+  .wall-cap{
+    font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;
+    color:var(--ink-soft);
+  }
+  .wall ul{
+    list-style:none;
+    margin-top:1.2rem;
+    display:flex;flex-wrap:wrap;
+    column-gap:clamp(1.6rem,4vw,3rem);row-gap:.9rem;
+    align-items:baseline;
+  }
+  .wall li{color:var(--ink-soft);transition:color .15s ease}
+  .wall li:hover{color:var(--forest)}
+  .w1{font-variation-settings:"wdth" 118,"wght" 800;font-size:1.15rem;letter-spacing:-.01em}
+  .w2{font-variation-settings:"wdth" 78,"wght" 650;font-size:1.2rem;letter-spacing:.02em}
+  .w3{font-variation-settings:"wdth" 100,"wght" 500;font-size:1.1rem;letter-spacing:.22em;text-transform:uppercase}
+  .w4{font-family:var(--mono);font-weight:600;font-size:1.02rem;letter-spacing:.04em}
+  .w5{font-variation-settings:"wdth" 66,"wght" 700;font-size:1.22rem;letter-spacing:.01em}
+  .w6{font-variation-settings:"wdth" 105,"wght" 600;font-size:1.12rem;font-style:italic}
+
+  /* ---------- founder ---------- */
+  .founder{
+    background:var(--cream);
+    padding:clamp(3rem,6vw,4.5rem) 0;
+  }
+  .founder .wrap{
+    display:grid;
+    grid-template-columns:auto minmax(0,1fr);
+    gap:clamp(1.5rem,4vw,3rem);
+    align-items:start;
+    max-width:1180px;
+  }
+  .founder-name{
+    font-variation-settings:"wdth" 122,"wght" 780;
+    font-size:clamp(1.6rem,3vw,2.2rem);
+    letter-spacing:-.02em;line-height:1.05;
+    white-space:nowrap;
+  }
+  .founder-role{
+    display:block;
+    font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;
+    color:var(--ink-soft);
+    margin-top:.5rem;white-space:normal;
+  }
+  .founder blockquote{
+    border-left:2px solid var(--chartreuse);
+    padding-left:clamp(1.25rem,3vw,2rem);
+    font-variation-settings:"wdth" 100,"wght" 500;
+    font-size:clamp(1.1rem,2vw,1.35rem);
+    line-height:1.5;letter-spacing:-.005em;
+    max-width:56ch;
+  }
+  .founder blockquote footer{
+    margin-top:.8rem;
+    font-size:.9rem;
+    color:var(--ink-soft);
+  }
+
+  /* ---------- final CTA ---------- */
+  .final{
+    background:var(--forest-deep);
+    color:var(--cream);
+    text-align:center;
+    padding:clamp(4.5rem,10vw,8rem) 0;
+  }
+  .final h2{
+    margin:0 auto;
+    max-width:18ch;
+    font-size:clamp(2.2rem,5.5vw,4rem);
+  }
+  .final .btn{margin-top:2.4rem;font-size:1.1rem;padding:1rem 2rem}
+  .final p.foot-note{
+    margin-top:1.4rem;
+    font-family:var(--mono);font-size:.78rem;letter-spacing:.04em;
+    color:var(--cream-dim);
+  }
+  .final p.foot-note b{color:var(--chartreuse);font-weight:500}
+
+  footer.site{
+    background:var(--forest-deep);
+    color:var(--cream-dim);
+    border-top:1px solid rgba(244,239,223,.12);
+    padding:1.4rem 0;
+    font-family:var(--mono);font-size:.72rem;letter-spacing:.04em;
+  }
+  footer.site .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+
+  /* reveal — content visible by default; motion only when JS marks it */
+  .js .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s cubic-bezier(.16,1,.3,1)}
+  .js .reveal.on{opacity:1;transform:none}
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{transition:none!important;animation:none!important}
+    .js .reveal{opacity:1;transform:none}
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;align-items:start}
+    .hero h1{max-width:16ch}
+    .steps{grid-template-columns:1fr;gap:2.2rem}
+    .steps p{max-width:52ch}
+    .feature{grid-template-columns:1fr}
+    .founder .wrap{grid-template-columns:1fr}
+    .founder-name{white-space:normal}
+    .topnav a:not(.btn){display:none}
+  }
+  @media (max-width:560px){
+    .small-stats{grid-template-columns:1fr}
+    .cta-row{align-items:flex-start;flex-direction:column}
+    .cta-note{max-width:none}
+    .ledger li{grid-template-columns:minmax(0,1fr) auto}
+  }
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js');</script>
+
+<header class="topbar">
+  <p class="concept">CONCEPT REDESIGN — portfolio exploration, not the live trytechit.co site</p>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Tech it! home">Tech&nbsp;it<b>!</b></a>
+    <nav class="topnav" aria-label="Primary">
+      <a href="#process">How it works</a>
+      <a href="#results">Results</a>
+      <a class="btn btn--small" href="https://wa.me/?text=Get%20a%20CRO%20Audit" target="_blank" rel="noopener">Get a CRO Audit</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" aria-label="Intro">
+    <div class="wrap">
+      <div>
+        <h1>Traffic isn&rsquo;t the problem. <span class="mark">Leaks are.</span></h1>
+        <p class="sub"><strong>Tech it!</strong> is a Shopify development &amp; CRO partner for D2C brands. We find the leaks in your funnel, ship the fixes, and turn your traffic into predictable revenue. No agency fluff.</p>
+        <div class="cta-row">
+          <a class="btn" href="https://wa.me/?text=Get%20a%20CRO%20Audit" target="_blank" rel="noopener">Get a CRO Audit on WhatsApp</a>
+          <p class="cta-note">A video teardown + prioritized fix list. Free. No deck.</p>
+        </div>
+      </div>
+
+      <aside class="ledger" aria-label="Recent results">
+        <div class="ledger-head"><span>RECENT WINS</span><span><span class="dot">●</span> LIVE CLIENTS</span></div>
+        <ul>
+          <li>
+            <div><span class="co">Shyle</span><span class="metric">Checkout initiation</span></div>
+            <span class="delta">+92%</span>
+          </li>
+          <li>
+            <div><span class="co">The Man Company</span><span class="metric">Bundle conversion rate</span></div>
+            <span class="delta">+72%</span>
+          </li>
+          <li>
+            <div><span class="co">BlaBliBlu</span><span class="metric">Add-to-cart rate</span></div>
+            <span class="delta">+13%</span>
+          </li>
+        </ul>
+        <p class="ledger-foot">Real clients. Real numbers. Measured in production.</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ PROCESS ============ -->
+  <section class="process" id="process">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Three steps. <span class="mark">No retainer roulette.</span></h2>
+      </div>
+      <ol class="steps">
+        <li class="reveal">
+          <span class="step-no">01</span>
+          <span class="step-when">WEEK 1</span>
+          <h3>We audit the funnel</h3>
+          <p>Analytics, session replays, and a cold read of your PDP and checkout. You get the exact leak map — where visitors drop, what it costs, what&rsquo;s fixable. No 60-slide theory deck.</p>
+        </li>
+        <li class="reveal">
+          <span class="step-no">02</span>
+          <span class="step-when">WEEKS 2&ndash;6</span>
+          <h3>We ship the fixes</h3>
+          <p>Custom Shopify themes, A/B tests, speed and tracking rebuilt clean. Changes go live and are measured in production — not approved by a steering committee.</p>
+        </li>
+        <li class="reveal">
+          <span class="step-no">03</span>
+          <span class="step-when">ONGOING</span>
+          <h3>We scale what wins</h3>
+          <p>Winning tests get rolled out and compounded. Losers get killed. Revenue becomes a line you can predict, not a number you hope for.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ RESULTS ============ -->
+  <section class="results" id="results">
+    <div class="wrap">
+      <h2 class="reveal">Receipts, not promises.</h2>
+
+      <div class="feature reveal">
+        <article>
+          <p class="stat">+<span class="count" data-to="92">92</span><span class="plus">%</span></p>
+          <p class="stat-label">Checkout initiation<span class="stat-co">SHYLE — <b>PDP conversion +23%</b> in the same engagement</span></p>
+        </article>
+        <article>
+          <p class="stat">+<span class="count" data-to="72">72</span><span class="plus">%</span></p>
+          <p class="stat-label">Bundle conversion rate<span class="stat-co">THE MAN COMPANY — <b>store CVR +26%</b> alongside it</span></p>
+        </article>
+      </div>
+
+      <div class="small-stats reveal">
+        <article>
+          <p class="stat">+<span class="count" data-to="13">13</span><span class="plus">%</span></p>
+          <p class="stat-label">Add-to-cart rate<span class="stat-co">BLABLIBLU</span></p>
+        </article>
+        <article>
+          <p class="stat">+<span class="count" data-to="60">60</span><span class="plus">%</span></p>
+          <p class="stat-label">Site performance<span class="stat-co">BLABLIBLU — faster store, more conversions</span></p>
+        </article>
+      </div>
+
+      <div class="wall reveal">
+        <p class="wall-cap">BRANDS WE&rsquo;VE SHIPPED FOR</p>
+        <ul aria-label="Client brands">
+          <li class="w1">The Man Company</li>
+          <li class="w2">BlaBliBlu</li>
+          <li class="w3">Neulife</li>
+          <li class="w4">Vama</li>
+          <li class="w5">Sorry Sugar</li>
+          <li class="w6">Mila Beaute</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOUNDER ============ -->
+  <section class="founder" aria-label="About the founder">
+    <div class="wrap">
+      <div>
+        <p class="founder-name">Raghav Kumar<span class="founder-role">FOUNDER · EX-CPTO</span></p>
+      </div>
+      <blockquote>
+        &ldquo;I&rsquo;ve built and scaled D2C brands — BellaVita, SleepyCat, GNC. I know what it&rsquo;s like to answer for revenue, not deliverables.&rdquo;
+        <footer>That&rsquo;s the bar every Tech it! engagement is held to.</footer>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- ============ FINAL CTA ============ -->
+  <section class="final" aria-label="Get started">
+    <div class="wrap">
+      <h2 class="reveal">Growth isn&rsquo;t luck.<br>It&rsquo;s <span class="mark">Tech it!</span></h2>
+      <a class="btn reveal" href="https://wa.me/?text=Get%20a%20CRO%20Audit" target="_blank" rel="noopener">Get a CRO Audit on WhatsApp</a>
+      <p class="foot-note">You talk to <b>Raghav</b>, not an account manager. Bring your store URL. Leave with the leak map.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>© 2026 TECH IT! — SHOPIFY DEVELOPMENT &amp; CRO PARTNERS</span>
+    <span>CONCEPT REDESIGN · PORTFOLIO PIECE · NOT AFFILIATED</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // one authored moment: result numbers count up once, on entry
+  if(!reduced && 'IntersectionObserver' in window){
+    var counts = document.querySelectorAll('.count');
+    var cio = new IntersectionObserver(function(entries, obs){
+      entries.forEach(function(e){
+        if(!e.isIntersecting) return;
+        obs.unobserve(e.target);
+        var el = e.target, to = parseInt(el.dataset.to, 10), t0 = null, D = 1100;
+        function tick(t){
+          if(!t0) t0 = t;
+          var p = Math.min((t - t0) / D, 1);
+          var eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = Math.round(to * eased);
+          if(p < 1) requestAnimationFrame(tick);
+        }
+        el.textContent = '0';
+        requestAnimationFrame(tick);
+      });
+    }, {threshold:.6});
+    counts.forEach(function(c){ cio.observe(c); });
+
+    // single quiet reveal for section blocks
+    var rio = new IntersectionObserver(function(entries, obs){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('on'); obs.unobserve(e.target); }
+      });
+    }, {threshold:.15});
+    document.querySelectorAll('.reveal').forEach(function(r){ rio.observe(r); });
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Speed audit — Northray Goods · Tech it!</title>
+<meta name="description" content="Core Web Vitals field audit of a D2C storefront homepage on a mid-range Android over 4G: vitals scores, weight breakdown, fix plan, and honest projections.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Spline+Sans+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#edeae4;
+    --card:#f6f4ee;
+    --ink:#1c1e21;
+    --muted:#5a5d63;
+    --line:#d3cfc6;
+    --asphalt:#1a1c1f;
+    --asphalt-2:#232629;
+    --asphalt-line:#3a3e43;
+    --on-dark:#e9e7e0;
+    --on-dark-muted:#a8adb4;
+    --accent:#ff4b2e;
+    --poor:#d93036;
+    --ni:#e79a1f;
+    --good:#46a758;
+    --mono:"Spline Sans Mono", ui-monospace, monospace;
+    --sans:"Archivo", system-ui, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:auto}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:16px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--accent);color:var(--on-dark)}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:2px}
+
+  .wrap{max-width:64rem;margin:0 auto;padding:0 1.25rem}
+
+  /* ---------- masthead: the timing screen ---------- */
+  .masthead{
+    background:var(--asphalt);
+    color:var(--on-dark);
+    border-bottom:3px solid var(--poor);
+  }
+  .masthead .wrap{padding-top:2.25rem;padding-bottom:2.5rem}
+  .brandrow{
+    display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap;
+    font-family:var(--mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--on-dark-muted);
+  }
+  .brandrow strong{color:var(--accent);font-weight:700}
+  .masthead h1{
+    font-size:clamp(1.9rem, 4.5vw, 3rem);
+    font-weight:850;
+    font-stretch:118%;
+    letter-spacing:-.01em;
+    line-height:1.05;
+    margin:1.75rem 0 .5rem;
+    max-width:22ch;
+    text-wrap:balance;
+  }
+  .masthead .standfirst{
+    color:var(--on-dark-muted);
+    max-width:58ch;
+    margin:0;
+    font-size:1.02rem;
+  }
+  .idgrid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(13rem, 1fr));
+    gap:1.25rem 2rem;
+    margin:2.25rem 0 0;
+    padding-top:1.5rem;
+    border-top:1px solid var(--asphalt-line);
+  }
+  .idgrid dt{
+    font-family:var(--mono);font-size:.7rem;letter-spacing:.09em;text-transform:uppercase;
+    color:var(--on-dark-muted);margin-bottom:.3rem;
+  }
+  .idgrid dd{margin:0;font-weight:600;font-size:.95rem}
+  .idgrid dd small{display:block;font-weight:400;color:var(--on-dark-muted);font-size:.8rem;margin-top:.15rem}
+
+  /* ---------- status language ---------- */
+  .status{
+    display:inline-flex;align-items:center;gap:.5em;
+    font-family:var(--mono);font-size:.72rem;font-weight:700;
+    letter-spacing:.09em;text-transform:uppercase;
+    padding:.28em .7em;border:1px solid;border-radius:3px;white-space:nowrap;
+  }
+  .status::before{content:"";width:.55em;height:.55em;border-radius:50%;background:currentColor;flex:none}
+  .status.poor{color:var(--poor);border-color:color-mix(in srgb, var(--poor) 55%, transparent);background:color-mix(in srgb, var(--poor) 12%, transparent)}
+  .status.ni{color:var(--ni);border-color:color-mix(in srgb, var(--ni) 55%, transparent);background:color-mix(in srgb, var(--ni) 12%, transparent)}
+  .status.good{color:var(--good);border-color:color-mix(in srgb, var(--good) 55%, transparent);background:color-mix(in srgb, var(--good) 12%, transparent)}
+
+  /* ---------- sections ---------- */
+  section{margin-top:3.5rem}
+  h2{
+    font-size:1.55rem;font-weight:800;font-stretch:112%;letter-spacing:-.01em;
+    margin:0 0 .4rem;text-wrap:balance;
+  }
+  .sec-note{color:var(--muted);max-width:64ch;margin:0 0 1.5rem;font-size:.95rem}
+
+  /* ---------- vitals ---------- */
+  .vitals{
+    display:grid;grid-template-columns:repeat(auto-fit, minmax(15.5rem, 1fr));
+    gap:1rem;list-style:none;margin:0;padding:0;
+  }
+  .vital{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:1.25rem 1.25rem 1.4rem;
+    display:flex;flex-direction:column;gap:.9rem;
+  }
+  .vital-top{display:flex;justify-content:space-between;align-items:center;gap:.75rem}
+  .vital h3{margin:0;font-size:.82rem;font-weight:700;letter-spacing:.02em}
+  .vital h3 small{display:block;font-weight:400;color:var(--muted);font-size:.74rem;letter-spacing:0;margin-top:.15em}
+  .vital .val{
+    font-family:var(--mono);
+    font-size:2.6rem;font-weight:700;line-height:1;
+    font-variant-numeric:tabular-nums;
+    letter-spacing:-.02em;
+  }
+  .vital .val span{font-size:1.05rem;font-weight:500;color:var(--muted);margin-left:.25em}
+  .scale{position:relative;margin-top:1.15rem}
+  .scale .bar{display:flex;height:.5rem;border-radius:2px;overflow:hidden}
+  .scale .z-good{background:color-mix(in srgb, var(--good) 30%, var(--card))}
+  .scale .z-ni{background:color-mix(in srgb, var(--ni) 30%, var(--card))}
+  .scale .z-poor{background:color-mix(in srgb, var(--poor) 30%, var(--card))}
+  .scale .mark{
+    position:absolute;top:-.42rem;width:3px;height:1.34rem;
+    background:var(--ink);border-radius:1px;transform:translateX(-50%);
+  }
+  .scale .tick{
+    position:absolute;top:.62rem;width:1px;height:.42rem;
+    background:var(--muted);transform:translateX(-50%);
+  }
+  .scale .scale-labels{
+    display:flex;justify-content:space-between;
+    font-family:var(--mono);font-size:.66rem;color:var(--muted);
+    margin-top:.85rem;font-variant-numeric:tabular-nums;
+  }
+  .vital .verdict-line{font-size:.86rem;color:var(--muted);margin:0}
+  .vital .verdict-line strong{color:var(--ink);font-weight:600}
+
+  /* ---------- weight chart ---------- */
+  .weight-fig{margin:0}
+  .weights{
+    display:grid;
+    grid-template-columns:minmax(7.5rem, 11rem) 1fr;
+    gap:.55rem 1rem;align-items:center;
+  }
+  .w-label{font-size:.88rem;font-weight:600;text-align:right}
+  .w-label small{display:block;font-weight:400;color:var(--muted);font-size:.74rem;line-height:1.3}
+  .w-track{
+    display:flex;height:2.35rem;border-radius:3px;overflow:hidden;
+    background:var(--card);border:1px solid var(--line);
+    transform-origin:left center;
+    animation:grow .7s cubic-bezier(.16,1,.3,1) both;
+  }
+  .w-seg{
+    display:flex;align-items:center;justify-content:center;
+    font-family:var(--mono);font-size:.72rem;font-weight:500;
+    font-variant-numeric:tabular-nums;
+    border-right:2px solid var(--paper);
+    min-width:0;overflow:hidden;white-space:nowrap;
+  }
+  .w-seg:last-child{border-right:0}
+  .seg-0{background:#8b8e93;color:#16181a}
+  .seg-1{background:#b3b6ba;color:#16181a}
+  .seg-2{background:#d8d5cd;color:#16181a}
+  .seg-fixable{background:color-mix(in srgb, var(--poor) 14%, var(--card));color:var(--ink);box-shadow:inset 0 -3px 0 color-mix(in srgb, var(--poor) 65%, transparent)}
+  @keyframes grow{from{transform:scaleX(.55);opacity:.4}}
+  .weights .row-total .w-track{border-color:var(--ink)}
+  .weights .row-total .w-label{font-family:var(--mono);font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+  .legend{
+    display:flex;flex-wrap:wrap;gap:.4rem 1.5rem;
+    margin-top:1.2rem;font-size:.8rem;color:var(--muted);
+  }
+  .legend span{display:inline-flex;align-items:center;gap:.5em}
+  .swatch{width:.85rem;height:.85rem;border-radius:2px;flex:none;border:1px solid var(--line)}
+  .swatch.s-solid{background:#8b8e93}
+  .swatch.s-fix{background:color-mix(in srgb, var(--poor) 14%, var(--card));box-shadow:inset 0 -3px 0 color-mix(in srgb, var(--poor) 65%, transparent)}
+  figcaption,.caption-note{font-size:.82rem;color:var(--muted);margin-top:.9rem;max-width:70ch}
+
+  /* ---------- tables ---------- */
+  .table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--card)}
+  table{border-collapse:collapse;width:100%;min-width:40rem;font-size:.9rem}
+  caption{
+    caption-side:top;text-align:left;
+    font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--muted);padding:.8rem 1rem .2rem;
+  }
+  th{
+    font-family:var(--mono);font-size:.68rem;font-weight:500;
+    letter-spacing:.09em;text-transform:uppercase;color:var(--muted);
+    text-align:left;padding:.6rem 1rem;border-bottom:1px solid var(--line);
+    white-space:nowrap;
+  }
+  td{padding:.8rem 1rem;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  td.num,th.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+  td .fix-name{font-weight:600}
+  td .fix-name small{display:block;font-weight:400;color:var(--muted);font-size:.8rem;margin-top:.15em;max-width:44ch}
+  .effort{
+    display:inline-block;font-family:var(--mono);font-size:.72rem;font-weight:500;
+    border:1px solid var(--line);border-radius:3px;padding:.15em .55em;background:var(--paper);
+    white-space:nowrap;
+  }
+
+  /* ---------- projection ---------- */
+  .proj-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:1rem;align-items:stretch}
+  .proj-panel{
+    background:var(--asphalt);color:var(--on-dark);
+    border-radius:6px;padding:1.4rem 1.4rem 1.2rem;
+    display:flex;flex-direction:column;gap:1rem;
+  }
+  .proj-panel h3{
+    margin:0;font-family:var(--mono);font-size:.7rem;font-weight:500;
+    letter-spacing:.09em;text-transform:uppercase;color:var(--on-dark-muted);
+  }
+  .proj-row{display:grid;grid-template-columns:5.5rem 1fr;gap:.75rem;align-items:center}
+  .proj-row .pr-label{font-size:.82rem;font-weight:600}
+  .proj-row .pr-label small{display:block;font-weight:400;color:var(--on-dark-muted);font-size:.7rem}
+  .pr-track{display:flex;flex-direction:column;gap:.3rem}
+  .pr-bar{
+    height:.85rem;border-radius:2px;display:flex;align-items:center;
+    font-family:var(--mono);font-size:.68rem;font-weight:700;
+    padding-left:.6rem;min-width:4.2rem;
+    transform-origin:left center;
+    animation:grow .7s cubic-bezier(.16,1,.3,1) both;
+  }
+  .pr-bar.now{background:var(--poor);color:#1a1c1f;width:100%}
+  .pr-bar.target{background:var(--good);color:#10240f;width:37.5%;animation-delay:.12s}
+  .pr-scale{
+    display:flex;justify-content:space-between;
+    font-family:var(--mono);font-size:.64rem;color:var(--on-dark-muted);margin-top:.15rem;
+  }
+  .proj-panel .proj-foot{font-size:.78rem;color:var(--on-dark-muted);margin:0;max-width:52ch}
+  .proj-table th,.proj-table td{white-space:nowrap}
+  .proj-table .gain{color:var(--good);font-weight:700}
+  .proj-wrap{display:flex;flex-direction:column}
+  .proj-wrap .table-scroll{flex:1}
+
+  /* ---------- verdict ---------- */
+  .verdict{
+    margin-top:3.5rem;
+    background:var(--card);
+    border:1px solid var(--line);border-top:3px solid var(--accent);
+    border-radius:6px;
+    padding:1.75rem 1.5rem 1.9rem;
+  }
+  .verdict p{
+    margin:0;
+    font-size:clamp(1.15rem, 2.4vw, 1.45rem);
+    font-weight:650;line-height:1.4;letter-spacing:-.005em;
+    max-width:56ch;text-wrap:pretty;
+  }
+  .verdict .sig{
+    margin-top:1.1rem;font-family:var(--mono);font-size:.74rem;
+    letter-spacing:.07em;text-transform:uppercase;color:var(--muted);
+  }
+
+  /* ---------- footer ---------- */
+  footer{
+    margin-top:3.5rem;padding:1.75rem 0 2.5rem;
+    border-top:1px solid var(--line);
+    font-size:.8rem;color:var(--muted);
+  }
+  footer .wrap{display:flex;flex-direction:column;gap:.5rem}
+  footer p{margin:0;max-width:78ch}
+  footer strong{color:var(--ink);font-weight:600}
+
+  .visually-hidden{
+    position:absolute;width:1px;height:1px;margin:-1px;padding:0;
+    overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;
+  }
+
+  @media (max-width:40rem){
+    .weights{grid-template-columns:1fr;gap:.35rem 0}
+    .w-label{text-align:left}
+    .w-track{margin-bottom:.55rem}
+    .w-seg .kb{display:none}
+    .proj-grid{grid-template-columns:1fr}
+    section{margin-top:2.75rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .w-track,.pr-bar{animation:none}
+  }
+  @media print{
+    .masthead,.proj-panel{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .w-track,.pr-bar{animation:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="brandrow">
+      <span><strong>Tech it!</strong> · speed audit №16</span>
+      <span>Field data · real device, real network</span>
+    </div>
+    <h1>This storefront is losing buyers in the first six seconds.</h1>
+    <p class="standfirst">Measured on hardware your customers actually own, not on a fiber desk. Every number below is a median from field-style testing — nothing here ships on vibes.</p>
+    <dl class="idgrid">
+      <div>
+        <dt>Page audited</dt>
+        <dd>Northray Goods — homepage<small>northray.example / (homepage, logged out)</small></dd>
+      </div>
+      <div>
+        <dt>Device &amp; network</dt>
+        <dd>Mid-range Android · 4G<small>Moto G-class, 8 cores throttled 4×, simulated 9 Mbps</small></dd>
+      </div>
+      <div>
+        <dt>Test window</dt>
+        <dd>14 Dec 2026<small>Median of 20 cold-load runs, cache cleared each run</small></dd>
+      </div>
+      <div>
+        <dt>Thresholds</dt>
+        <dd>Google CWV p75<small>LCP ≤ 2.5 s · CLS ≤ 0.1 · INP ≤ 200 ms</small></dd>
+      </div>
+    </dl>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ================= VITALS ================= -->
+  <section aria-labelledby="vitals-h">
+    <h2 id="vitals-h">The three numbers that decide it</h2>
+    <p class="sec-note">Core Web Vitals grade how the page <em>feels</em>: how fast the main content appears, how steady the layout stays, how quickly taps get a response. Two of three are in the red.</p>
+
+    <ul class="vitals">
+      <li class="vital">
+        <div class="vital-top">
+          <h3>LCP — Largest Content Paint<small>When the hero image finally shows</small></h3>
+          <span class="status poor">Poor</span>
+        </div>
+        <p class="val">6.4<span>s</span></p>
+        <div class="scale" role="img" aria-label="Scale from 0 to 6.4 seconds. Good zone ends at 2.5 seconds, needs-improvement ends at 6.4. The measured 6.4 seconds sits at the poor boundary.">
+          <div class="bar">
+            <span class="z-good" style="flex:2.5"></span>
+            <span class="z-ni" style="flex:3.9"></span>
+            <span class="z-poor" style="flex:0.001"></span>
+          </div>
+          <span class="mark" style="left:100%" aria-hidden="true"></span>
+          <span class="tick" style="left:39%" aria-hidden="true"></span>
+          <div class="scale-labels" aria-hidden="true"><span>0 s</span><span>good ≤ 2.5 s</span><span>6.4 s</span></div>
+        </div>
+        <p class="verdict-line">A shopper stares at a blank hero for <strong>6.4 seconds</strong>. The threshold for “fine” is 2.5 s.</p>
+      </li>
+
+      <li class="vital">
+        <div class="vital-top">
+          <h3>CLS — Cumulative Layout Shift<small>How much the page jumps while loading</small></h3>
+          <span class="status poor">Poor</span>
+        </div>
+        <p class="val">0.31</p>
+        <div class="scale" role="img" aria-label="Scale from 0 to 0.35. Good zone ends at 0.1, needs improvement ends at 0.35. The measured 0.31 sits near the poor boundary.">
+          <div class="bar">
+            <span class="z-good" style="flex:0.1"></span>
+            <span class="z-ni" style="flex:0.25"></span>
+            <span class="z-poor" style="flex:0.001"></span>
+          </div>
+          <span class="mark" style="left:88.6%" aria-hidden="true"></span>
+          <span class="tick" style="left:28.6%" aria-hidden="true"></span>
+          <div class="scale-labels" aria-hidden="true"><span>0</span><span>good ≤ 0.1</span><span>0.35</span></div>
+        </div>
+        <p class="verdict-line">The “Add to cart” button <strong>moves under the thumb</strong> twice per load. That is a misclick factory.</p>
+      </li>
+
+      <li class="vital">
+        <div class="vital-top">
+          <h3>INP — Interaction to Next Paint<small>How fast taps get an answer</small></h3>
+          <span class="status ni">Needs improvement</span>
+        </div>
+        <p class="val">310<span>ms</span></p>
+        <div class="scale" role="img" aria-label="Scale from 0 to 500 milliseconds. Good zone ends at 200, needs improvement ends at 500. The measured 310 milliseconds sits in the needs-improvement zone.">
+          <div class="bar">
+            <span class="z-good" style="flex:200"></span>
+            <span class="z-ni" style="flex:300"></span>
+          </div>
+          <span class="mark" style="left:62%" aria-hidden="true"></span>
+          <span class="tick" style="left:40%" aria-hidden="true"></span>
+          <div class="scale-labels" aria-hidden="true"><span>0 ms</span><span>good ≤ 200 ms</span><span>500 ms</span></div>
+        </div>
+        <p class="verdict-line">Filter taps take <strong>310 ms</strong> to respond. Enough to feel broken on a mid-range phone.</p>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ================= WEIGHT ================= -->
+  <section aria-labelledby="weight-h">
+    <h2 id="weight-h">Where the weight is</h2>
+    <p class="sec-note">The homepage pulls <strong>5,104 KB</strong> across 87 requests before it is even usable. One unoptimized hero image is 37% of the entire payload. Red-underlined segments are what the fix plan attacks.</p>
+
+    <figure class="weight-fig">
+      <div class="weights" role="img" aria-label="Stacked weight bars. Total payload 5,104 kilobytes: images 2,410 KB (hero image 1,900 KB, product photos 430 KB, logo and icons 80 KB), JavaScript 1,720 KB (unused third-party SDKs 690 KB, app bundle 540 KB, jQuery plus legacy polyfills 490 KB), third-party tags 630 KB, CSS and fonts 344 KB.">
+        <div class="w-label">Images<small>2,410 KB · 47.2%</small></div>
+        <div class="w-track">
+          <span class="w-seg seg-0" style="width:37.2%"><span class="kb">hero 1,900</span></span>
+          <span class="w-seg seg-1" style="width:8.4%"><span class="kb">430</span></span>
+          <span class="w-seg seg-2" style="width:1.6%"></span>
+        </div>
+
+        <div class="w-label">JavaScript<small>1,720 KB · 33.7%</small></div>
+        <div class="w-track">
+          <span class="w-seg seg-fixable" style="width:13.5%"><span class="kb">unused SDKs 690</span></span>
+          <span class="w-seg seg-1" style="width:10.6%"><span class="kb">app 540</span></span>
+          <span class="w-seg seg-0" style="width:9.6%"><span class="kb">jQuery 490</span></span>
+        </div>
+
+        <div class="w-label">Third-party tags<small>630 KB · 12.3%</small></div>
+        <div class="w-track">
+          <span class="w-seg seg-fixable" style="width:12.3%"><span class="kb">tag manager + pixels</span></span>
+        </div>
+
+        <div class="w-label">CSS &amp; fonts<small>344 KB · 6.7%</small></div>
+        <div class="w-track">
+          <span class="w-seg seg-1" style="width:5%"><span class="kb">fonts 260</span></span>
+          <span class="w-seg seg-2" style="width:1.7%"><span class="kb">css 84</span></span>
+        </div>
+
+        <div class="w-label row-total">Total</div>
+        <div class="w-track row-total" style="height:1.4rem">
+          <span class="w-seg seg-fixable" style="width:25.8%" title="Fixable now: 1,320 KB"></span>
+          <span class="w-seg seg-2" style="width:74.2%"></span>
+        </div>
+      </div>
+      <figcaption>
+        <span class="legend" aria-hidden="true" style="margin-top:0;margin-bottom:.9rem">
+          <span><span class="swatch s-solid"></span>Asset weight (lighter = smaller share)</span>
+          <span><span class="swatch s-fix"></span>Attacked by the fix plan — 1,320 KB, 25.8% of payload</span>
+        </span>
+        Values are transfer sizes on 4G, rounded to the KB. Percentages are of the 5,104 KB total; they sum to 100% with rounding.
+      </figcaption>
+    </figure>
+  </section>
+
+  <!-- ================= FIX PLAN ================= -->
+  <section aria-labelledby="fix-h">
+    <h2 id="fix-h">The fix plan</h2>
+    <p class="sec-note">Ordered by gain per day of dev time. Effort is one experienced developer unless noted. Expected gains are <strong>estimates from comparable fixes we have shipped</strong>, not guarantees — real results get measured after launch.</p>
+
+    <div class="table-scroll">
+      <table>
+        <caption>Fix plan · gains overlap, do not sum the column</caption>
+        <thead>
+          <tr>
+            <th scope="col">Fix</th>
+            <th scope="col">Effort</th>
+            <th scope="col">Hits</th>
+            <th scope="col" class="num">Expected gain (estimate)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="fix-name">Ship the hero as responsive AVIF, capped at 1600 px<small>Current hero: one 1900 KB JPEG served at every screen size, including 390 px phones.</small></span></td>
+            <td><span class="effort">2–3 days</span></td>
+            <td>LCP</td>
+            <td class="num">−2.5 to −3.5 s</td>
+          </tr>
+          <tr>
+            <td><span class="fix-name">Preload the LCP image, drop the lazy-load on it<small>The hero is discovered only after CSS parses; it should be fetched in the first 10 KB of HTML.</small></span></td>
+            <td><span class="effort">0.5 day</span></td>
+            <td>LCP</td>
+            <td class="num">−0.4 to −0.8 s</td>
+          </tr>
+          <tr>
+            <td><span class="fix-name">Delete the unused JS SDKs (690 KB)<small>Chat widget, heat-map recorder, and an A/B tool loaded on every page; none runs before add-to-cart.</small></span></td>
+            <td><span class="effort">1 week</span></td>
+            <td>INP, TBT</td>
+            <td class="num">−90 to −140 ms</td>
+          </tr>
+          <tr>
+            <td><span class="fix-name">Reserve space for banners and web fonts<small>Two promo bars and a font swap shift the layout mid-load — the source of most of the 0.31 CLS.</small></span></td>
+            <td><span class="effort">1–2 days</span></td>
+            <td>CLS</td>
+            <td class="num">0.31 → 0.05–0.10</td>
+          </tr>
+          <tr>
+            <td><span class="fix-name">Retire jQuery and legacy polyfills (490 KB)<small>Loaded for a carousel plugin. The theme's own code does not need it on modern browsers.</small></span></td>
+            <td><span class="effort">3–5 days</span></td>
+            <td>INP, payload</td>
+            <td class="num">−40 to −70 ms</td>
+          </tr>
+          <tr>
+            <td><span class="fix-name">Defer the tag manager until interaction<small>9 pixels fire on page load; 2 are needed before anything is buyable.</small></span></td>
+            <td><span class="effort">1 day</span></td>
+            <td>LCP, INP</td>
+            <td class="num">−0.3 to −0.6 s</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="caption-note">TBT = total blocking time, the lab proxy we watch alongside INP. Gains are ranges because two fixes attack the same milliseconds — the column deliberately does not total.</p>
+  </section>
+
+  <!-- ================= PROJECTION ================= -->
+  <section aria-labelledby="proj-h">
+    <h2 id="proj-h">Where this lands after the plan</h2>
+    <p class="sec-note">A projection from the fix plan above — not a result. We re-measure on the same device and network class after launch, and publish whatever we find.</p>
+
+    <div class="proj-grid">
+      <div class="proj-panel">
+        <h3>Largest Contentful Paint · seconds, lower is better</h3>
+        <div class="proj-row">
+          <div class="pr-label">Today<small>measured</small></div>
+          <div class="pr-track">
+            <div class="pr-bar now" aria-hidden="true">6.4 s</div>
+            <div class="pr-scale" aria-hidden="true"><span>0</span><span>3.2</span><span>6.4 s</span></div>
+          </div>
+        </div>
+        <div class="proj-row">
+          <div class="pr-label">After<small>projected</small></div>
+          <div class="pr-track">
+            <div class="pr-bar target" aria-hidden="true">2.4 s</div>
+          </div>
+        </div>
+        <p class="proj-foot">Target assumes every fix in the plan lands and the hero ships as AVIF. If only the top three land, we project 3.1–3.6 s. The green bar is a plan, not a promise.</p>
+      </div>
+
+      <div class="proj-wrap">
+        <div class="table-scroll">
+          <table class="proj-table">
+            <caption>Current vs projected · estimates, verified post-launch</caption>
+            <thead>
+              <tr>
+                <th scope="col">Metric</th>
+                <th scope="col" class="num">Current</th>
+                <th scope="col" class="num">Target</th>
+                <th scope="col">Projected status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>LCP</td>
+                <td class="num">6.4 s</td>
+                <td class="num">2.2–2.8 s</td>
+                <td><span class="status ni">NI</span></td>
+              </tr>
+              <tr>
+                <td>CLS</td>
+                <td class="num">0.31</td>
+                <td class="num">0.05–0.10</td>
+                <td><span class="status good">Good</span></td>
+              </tr>
+              <tr>
+                <td>INP</td>
+                <td class="num">310 ms</td>
+                <td class="num">150–220 ms</td>
+                <td><span class="status good">Good</span></td>
+              </tr>
+              <tr>
+                <td>Payload</td>
+                <td class="num">5,104 KB</td>
+                <td class="num">3,600–3,900 KB</td>
+                <td><span class="status ni">−25%</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="caption-note">NI = needs improvement. Payload target removes the 1,320 KB the plan attacks plus minor font subsetting.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= VERDICT ================= -->
+  <aside class="verdict" aria-labelledby="verdict-h">
+    <h2 id="verdict-h" class="visually-hidden">Verdict</h2>
+    <p>Every second past 2.5 s is a shopper deciding whether to wait or leave — and on 4G they leave. Four fixes, roughly two weeks of dev time, and this storefront stops leaking. We measure before and after; that is the whole deal.</p>
+    <p class="sig">Tech it! · speed audit · 14 Dec 2026</p>
+  </aside>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Northray Goods</strong> is a fictional D2C storefront authored to demonstrate this audit format. Device profile, network simulation, and CWV thresholds follow Google's published p75 guidance; the methodology is the one we run on real client stores.</p>
+    <p>Tech it! · trytechit.co · web performance for D2C brands</p>
+  </div>
+</footer>
+
+</body>
+</html>

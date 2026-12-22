@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The pocket routine — App companion concept</title>
+<meta name="description" content="A D2C skincare brand's mobile app: home, routine tracker, loyalty wallet. Retention mechanics annotated. Concept work by Yash Srivastava.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Karla:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --moss-deep: #1C2A20;
+    --moss: #2E4636;
+    --moss-soft: #40604B;
+    --bone: #F0EDE2;
+    --bone-dim: #D9D4C4;
+    --ink: #16211A;
+    --clay: #D97B4F;
+    --clay-deep: #B85A32;
+    --paper: #E7E3D4;
+    --hairline: rgba(22,33,26,0.16);
+    --display: "Fraunces", serif;
+    --body: "Karla", sans-serif;
+    --mono: "IBM Plex Mono", monospace;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: var(--clay); color: var(--bone); }
+  :focus-visible { outline: 2px solid var(--clay-deep); outline-offset: 3px; }
+  a { color: inherit; }
+
+  .wrap { max-width: 76rem; margin: 0 auto; padding: 0 clamp(1.25rem, 4vw, 3rem); }
+
+  /* ---------- masthead ---------- */
+  header {
+    padding: clamp(3rem, 7vw, 5.5rem) 0 clamp(2rem, 4vw, 3rem);
+  }
+  .kicker {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--clay-deep);
+    margin-bottom: 1rem;
+  }
+  h1 {
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: clamp(2.2rem, 5.5vw, 3.8rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    max-width: 18ch;
+    text-wrap: balance;
+  }
+  .standfirst {
+    margin-top: 1.4rem;
+    max-width: 58ch;
+    font-size: 1.05rem;
+    color: rgba(22,33,26,0.72);
+  }
+
+  /* ---------- phones ---------- */
+  .phones {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(1.5rem, 3vw, 3rem);
+    padding: clamp(2rem, 4vw, 3.5rem) 0;
+    align-items: start;
+  }
+  @media (max-width: 900px) { .phones { grid-template-columns: 1fr; max-width: 24rem; margin: 0 auto; } }
+
+  .phone-col { display: grid; gap: 1.1rem; }
+  .phone-label {
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(22,33,26,0.6);
+    display: flex; justify-content: space-between;
+  }
+  .phone {
+    background: var(--moss-deep);
+    border-radius: 34px;
+    padding: 12px;
+    box-shadow: 0 2px 4px rgba(22,33,26,0.2), 0 24px 48px -16px rgba(28,42,32,0.45);
+  }
+  .screen {
+    background: var(--bone);
+    border-radius: 24px;
+    overflow: hidden;
+    aspect-ratio: 9 / 18.6;
+    display: flex;
+    flex-direction: column;
+  }
+  .statusbar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0.7rem 1.1rem 0.3rem;
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    color: rgba(22,33,26,0.55);
+  }
+  .screen-body { padding: 0.6rem 1.1rem 1.1rem; display: flex; flex-direction: column; gap: 0.8rem; flex: 1; }
+
+  .greet { font-family: var(--display); font-size: 1.25rem; font-weight: 500; line-height: 1.2; }
+  .greet small { display: block; font-family: var(--body); font-size: 0.72rem; color: rgba(22,33,26,0.6); margin-top: 0.15rem; }
+
+  .card {
+    background: #fff;
+    border: 1px solid var(--hairline);
+    border-radius: 14px;
+    padding: 0.85rem;
+  }
+  .card h3 {
+    font-size: 0.72rem; font-family: var(--mono); letter-spacing: 0.08em;
+    text-transform: uppercase; color: rgba(22,33,26,0.55); margin-bottom: 0.55rem; font-weight: 500;
+  }
+  .step { display: flex; align-items: center; gap: 0.6rem; padding: 0.42rem 0; border-top: 1px solid var(--hairline); }
+  .step:first-of-type { border-top: 0; }
+  .step .tick {
+    width: 18px; height: 18px; border-radius: 50%; flex: none;
+    border: 1.5px solid var(--moss-soft);
+    display: grid; place-items: center;
+  }
+  .step.done .tick { background: var(--moss); border-color: var(--moss); }
+  .step.done .tick::after { content: ""; width: 8px; height: 4.5px; border-left: 1.5px solid var(--bone); border-bottom: 1.5px solid var(--bone); transform: rotate(-45deg) translateY(-1px); }
+  .step p { font-size: 0.8rem; line-height: 1.3; }
+  .step p span { display: block; font-size: 0.66rem; color: rgba(22,33,26,0.55); }
+
+  .reorder {
+    display: flex; align-items: center; gap: 0.7rem;
+    background: var(--moss-deep); color: var(--bone);
+    border-radius: 14px; padding: 0.8rem;
+  }
+  .bottle { width: 26px; height: 44px; flex: none; }
+  .reorder p { font-size: 0.78rem; line-height: 1.35; }
+  .reorder p b { font-weight: 700; }
+  .reorder .go {
+    margin-left: auto; flex: none;
+    font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.06em; text-transform: uppercase;
+    background: var(--clay); color: var(--moss-deep); border-radius: 999px; padding: 0.4em 0.9em;
+  }
+
+  .promo {
+    border: 1px dashed rgba(22,33,26,0.3);
+    border-radius: 14px; padding: 0.7rem 0.85rem;
+    font-size: 0.72rem; color: rgba(22,33,26,0.7);
+  }
+  .promo b { color: var(--clay-deep); }
+
+  /* tracker */
+  .dots { display: flex; gap: 0.45rem; margin: 0.2rem 0 0.1rem; }
+  .dot {
+    width: 24px; height: 24px; border-radius: 50%;
+    border: 1.5px solid var(--moss-soft);
+    display: grid; place-items: center;
+    font-family: var(--mono); font-size: 0.55rem; color: rgba(22,33,26,0.5);
+  }
+  .dot.hit { background: var(--moss); border-color: var(--moss); color: var(--bone); }
+  .dot.today { border-color: var(--clay-deep); color: var(--clay-deep); font-weight: 500; }
+  .streak { font-family: var(--display); font-size: 1.6rem; font-weight: 500; }
+  .streak small { font-family: var(--body); font-size: 0.72rem; color: rgba(22,33,26,0.6); }
+
+  .bottle-row { display: flex; gap: 0.8rem; align-items: center; }
+  .meter { flex: 1; }
+  .meter .bar { height: 8px; border-radius: 999px; background: rgba(22,33,26,0.12); overflow: hidden; }
+  .meter .bar i { display: block; height: 100%; width: 28%; background: var(--clay); border-radius: 999px; }
+  .meter p { font-family: var(--mono); font-size: 0.64rem; color: rgba(22,33,26,0.6); margin-top: 0.35rem; }
+  .meter p b { color: var(--clay-deep); }
+
+  .log { font-size: 0.76rem; }
+  .log time { font-family: var(--mono); font-size: 0.62rem; color: rgba(22,33,26,0.5); display: block; }
+
+  /* wallet */
+  .balance { font-family: var(--display); font-size: 2.4rem; font-weight: 500; line-height: 1; }
+  .balance small { font-family: var(--body); font-size: 0.75rem; color: rgba(22,33,26,0.6); display: block; margin-top: 0.3rem; }
+  .tierbar { height: 8px; border-radius: 999px; background: rgba(22,33,26,0.12); overflow: hidden; margin-top: 0.5rem; }
+  .tierbar i { display: block; height: 100%; width: 64%; background: var(--moss); }
+  .tier-labels { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 0.6rem; color: rgba(22,33,26,0.55); margin-top: 0.3rem; }
+  .reward { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; padding: 0.5rem 0; border-top: 1px solid var(--hairline); }
+  .reward:first-of-type { border-top: 0; }
+  .reward p { font-size: 0.78rem; line-height: 1.3; }
+  .reward .pts { font-family: var(--mono); font-size: 0.68rem; color: var(--clay-deep); white-space: nowrap; }
+  .referral {
+    background: var(--moss-deep); color: var(--bone); border-radius: 14px; padding: 0.85rem;
+    font-size: 0.76rem; line-height: 1.45;
+  }
+  .referral b { color: var(--clay); }
+
+  /* ---------- annotations ---------- */
+  .notes {
+    border-top: 2px solid var(--ink);
+    padding: clamp(2.5rem, 5vw, 4rem) 0;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 2.5rem;
+  }
+  @media (max-width: 800px) { .notes { grid-template-columns: 1fr; gap: 1.5rem; } }
+  .notes h2 { font-family: var(--display); font-weight: 500; font-size: 1.6rem; letter-spacing: -0.01em; max-width: 16ch; }
+  .note-list { display: grid; gap: 1.6rem; }
+  .note { display: grid; grid-template-columns: 3rem 1fr; gap: 1rem; }
+  .note .n { font-family: var(--mono); font-size: 0.85rem; color: var(--clay-deep); padding-top: 0.2rem; }
+  .note h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.25rem; }
+  .note p { font-size: 0.92rem; color: rgba(22,33,26,0.72); max-width: 60ch; }
+
+  .targets {
+    border-top: 1px solid var(--hairline);
+    padding: 1.4rem 0 0;
+    margin-top: 0.6rem;
+    display: flex; gap: 2.5rem; flex-wrap: wrap;
+  }
+  .targets div { font-size: 0.85rem; }
+  .targets b { font-family: var(--mono); font-weight: 500; color: var(--clay-deep); display: block; font-size: 1.05rem; }
+  .targets span { color: rgba(22,33,26,0.6); font-size: 0.75rem; }
+
+  footer {
+    border-top: 2px solid var(--ink);
+    margin-top: clamp(2rem, 4vw, 3rem);
+    padding: 1.6rem 0 3rem;
+    display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+    font-family: var(--mono); font-size: 0.72rem; color: rgba(22,33,26,0.6);
+  }
+  footer p { margin: 0; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <p class="kicker">App companion &middot; retention concept</p>
+    <h1>The routine lives in their pocket, not their cart.</h1>
+    <p class="standfirst">A skincare brand's app is the strongest retention surface a D2C company can own: no algorithm in between, no ad spend per open. Three screens, each built to bring the customer back before the bottle runs dry.</p>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section class="phones" aria-label="App screens">
+
+      <!-- SCREEN 1: HOME -->
+      <div class="phone-col">
+        <div class="phone-label"><span>Home</span><span>09:12</span></div>
+        <div class="phone">
+          <div class="screen">
+            <div class="statusbar"><span>9:41</span><span>&#9679;&#9675;&#9675;</span></div>
+            <div class="screen-body">
+              <p class="greet">Morning, Ananya<small>Tuesday routine &middot; 3 steps</small></p>
+
+              <div class="card">
+                <h3>Today &middot; AM</h3>
+                <div class="step done"><span class="tick"></span><p>Cleanse<span>Gentle gel, 60 sec</span></p></div>
+                <div class="step"><span class="tick"></span><p>Vitamin C serum<span>4 drops, before moisturiser</span></p></div>
+                <div class="step"><span class="tick"></span><p>SPF 50<span>Two fingers' worth</span></p></div>
+              </div>
+
+              <div class="reorder">
+                <svg class="bottle" viewBox="0 0 26 44" aria-hidden="true">
+                  <rect x="9" y="2" width="8" height="7" rx="2" fill="#D97B4F"/>
+                  <rect x="4" y="10" width="18" height="30" rx="5" fill="#F0EDE2"/>
+                  <rect x="7" y="18" width="12" height="12" rx="2" fill="#2E4636"/>
+                </svg>
+                <p><b>Moisturiser runs out Friday.</b><br>Reorder the same one?</p>
+                <span class="go">Yes</span>
+              </div>
+
+              <div class="promo"><b>New this month:</b> Night repair oil. Members see it first, that's the deal.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCREEN 2: TRACKER -->
+      <div class="phone-col">
+        <div class="phone-label"><span>Routine tracker</span><span>Week 6</span></div>
+        <div class="phone">
+          <div class="screen">
+            <div class="statusbar"><span>9:41</span><span>&#9679;&#9675;&#9675;</span></div>
+            <div class="screen-body">
+              <p class="streak">11 days<small> &middot; current streak, AM routine</small></p>
+              <div class="dots" aria-label="This week: Monday through Sunday, six done, today pending">
+                <span class="dot hit">M</span><span class="dot hit">T</span><span class="dot hit">W</span><span class="dot hit">T</span><span class="dot hit">F</span><span class="dot hit">S</span><span class="dot today">S</span>
+              </div>
+
+              <div class="card">
+                <h3>Bottle forecast</h3>
+                <div class="bottle-row">
+                  <svg width="30" height="52" viewBox="0 0 26 44" aria-hidden="true">
+                    <rect x="9" y="2" width="8" height="7" rx="2" fill="#D97B4F"/>
+                    <rect x="4" y="10" width="18" height="30" rx="5" fill="#fff" stroke="rgba(22,33,26,0.2)"/>
+                    <rect x="6" y="28" width="14" height="10" rx="3" fill="#D97B4F" opacity="0.55"/>
+                  </svg>
+                  <div class="meter">
+                    <div class="bar"><i></i></div>
+                    <p>~28% left &middot; <b>runs dry ~12 Jan</b> (your pace: 5 pumps/day)</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card">
+                <h3>Skin log</h3>
+                <p class="log"><time>21 Dec, 9:40 PM</time>Felt drier than usual around the cheeks. Cut the exfoliant to twice a week this week.</p>
+              </div>
+
+              <div class="card">
+                <h3>Pattern we see</h3>
+                <p class="log">Streaks hold when the serum step is logged before 10 AM. Evening log-ins cluster with the dry-skin notes.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCREEN 3: WALLET -->
+      <div class="phone-col">
+        <div class="phone-label"><span>Loyalty wallet</span><span>Tier: Renew</span></div>
+        <div class="phone">
+          <div class="screen">
+            <div class="statusbar"><span>9:41</span><span>&#9679;&#9675;&#9675;</span></div>
+            <div class="screen-body">
+              <div>
+                <p class="balance">1,240<small>points &middot; 760 to Gold tier</small></p>
+                <div class="tierbar" aria-label="Tier progress: 64 percent to Gold"><i></i></div>
+                <div class="tier-labels"><span>Seed</span><span>Renew</span><span>Gold</span></div>
+              </div>
+
+              <div class="card">
+                <h3>Redeem</h3>
+                <div class="reward"><p>Free Vitamin C serum (30ml)</p><span class="pts">1,500 pts</span></div>
+                <div class="reward"><p>&#8377;300 off any order</p><span class="pts">900 pts</span></div>
+                <div class="reward"><p>Gold tier: early access + free upgrade to 50ml</p><span class="pts">2,000 pts</span></div>
+              </div>
+
+              <div class="referral"><b>Give &#8377;300, get 400 pts.</b> Your friend's first order gets &#8377;300 off. Points land when it ships, not when they browse.</div>
+
+              <div class="promo">Points earn on routine check-ins too: 10 pts a day, capped at 100/month. Completion, not just checkout.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ANNOTATIONS -->
+    <section class="notes" aria-label="Retention mechanics">
+      <h2>Why these three screens exist</h2>
+      <div class="note-list">
+        <div class="note">
+          <span class="n">01</span>
+          <div>
+            <h3>The reorder shortcut fires at the moment of need.</h3>
+            <p>Not a email blast on day 30. The app knows the bottle runs dry Friday and asks once, in context, with the same product pre-loaded. Friction at the moment of need is the only friction that matters.</p>
+          </div>
+        </div>
+        <div class="note">
+          <span class="n">02</span>
+          <div>
+            <h3>Days-remaining predicts the refill before the customer runs out.</h3>
+            <p>Pump-count math turns a vague "you might need more soon" into a specific date. Specific dates get acted on. Vibes get ignored.</p>
+          </div>
+        </div>
+        <div class="note">
+          <span class="n">03</span>
+          <div>
+            <h3>Points attach to routine completion, not just spend.</h3>
+            <p>A customer who logs 20 days is 20 days from finishing the bottle, and finishing the bottle is the reorder. Rewarding the behaviour that precedes purchase beats discounting the purchase itself.</p>
+          </div>
+        </div>
+
+        <div class="targets" aria-label="Directional targets">
+          <div><b>35–50%</b><span>monthly active vs. email-only control (target)</span></div>
+          <div><b>+1.2 orders</b><span>per app user per year (target)</span></div>
+          <div><b>60%+</b><span>reorder via in-app shortcut (target)</span></div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap" style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;width:100%;padding:0;">
+    <p>&copy; 2026 Yash Srivastava &middot; concept work for Tech it!</p>
+    <p>Fictional brand. Targets are hypotheses until tested.</p>
+  </div>
+</footer>
+
+</body>
+</html>

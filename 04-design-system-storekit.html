@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Storekit — Design Tokens · Spec Sheet</title>
+<meta name="description" content="Storekit design system token sheet: color, type, spacing, radius, elevation, and component states for Shopify D2C storefronts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Roboto+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   STOREKIT TOKENS
+   Single source of truth. Every value on this page resolves
+   from :root. Nothing below hardcodes a hex.
+   ============================================================ */
+:root {
+  /* -- paper & ink ------------------------------------------ */
+  --color-paper:      #FAFAF7;   /* sheet ground, never pure white */
+  --color-ink:        #141414;   /* primary text, primary button */
+  --color-ink-2:      #55534E;   /* secondary text, helper copy */
+  --color-line:       #DDDAD2;   /* hairline rules, input borders */
+  --color-line-strong:#B7B4AB;   /* emphasized rules, hover borders */
+
+  /* -- signal ------------------------------------------------ */
+  --color-signal:      #E82C0C;  /* CTAs, focus, the one loud thing */
+  --color-signal-deep: #B71F06;  /* active/pressed */
+  --color-signal-tint: #FDEBE7;  /* error wash */
+
+  /* -- semantic (D2C inventory & status) ---------------------- */
+  --color-success:      #0E7A38;
+  --color-success-ink:  #0A5427;
+  --color-success-tint: #E7F3EA;
+  --color-warning:      #8A5A00;
+  --color-warning-ink:  #6E4700;
+  --color-warning-tint: #F8EFDA;
+  --color-danger:       #C42006;
+  --color-danger-ink:   #94180A;
+  --color-danger-tint:  #FBE7E3;
+  --color-info:         #1D5FBF;
+  --color-info-ink:     #164A96;
+  --color-info-tint:    #E8F0FB;
+
+  /* -- type --------------------------------------------------- */
+  --font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-mono:    "Roboto Mono", "SFMono-Regular", Consolas, monospace;
+
+  --text-display: 3.5rem;   --leading-display: 1.02; --tracking-display: -0.035em;
+  --text-h2:      1.5rem;   --leading-h2: 1.2;       --tracking-h2: -0.02em;
+  --text-h3:      1.125rem; --leading-h3: 1.4;       --tracking-h3: -0.01em;
+  --text-body:    1rem;     --leading-body: 1.6;
+  --text-small:   0.875rem; --leading-small: 1.5;
+  --text-mono:    0.75rem;  --tracking-mono: 0.06em;
+
+  /* -- spacing: 4px base grid --------------------------------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+
+  /* -- radius -------------------------------------------------- */
+  --radius-1: 2px;    /* inputs, buttons: near-square, merchandising tone */
+  --radius-2: 4px;    /* cards, tiles */
+  --radius-pill: 999px;
+
+  /* -- elevation: ink at low alpha, one light source ----------- */
+  --shadow-1: 0 1px 2px rgba(20,20,20,.06), 0 2px 6px rgba(20,20,20,.05);
+  --shadow-2: 0 2px 4px rgba(20,20,20,.06), 0 8px 20px rgba(20,20,20,.10);
+  --shadow-3: 0 4px 8px rgba(20,20,20,.08), 0 16px 40px rgba(20,20,20,.14);
+
+  /* -- motion --------------------------------------------------- */
+  --motion-press: 120ms cubic-bezier(.2,0,.2,1);
+}
+
+/* ============ sheet chrome ============ */
+* { box-sizing: border-box; margin: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: var(--color-signal); color: var(--color-paper); }
+
+a { color: inherit; }
+
+code, .tok {
+  font-family: var(--font-mono);
+  font-size: .8em;
+  letter-spacing: 0;
+}
+
+.sheet {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 var(--space-6);
+}
+
+/* masthead */
+.masthead {
+  border-bottom: 2px solid var(--color-ink);
+  padding: var(--space-4) 0 var(--space-3);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+  align-items: baseline;
+  justify-content: space-between;
+}
+.masthead .brand {
+  font-weight: 800;
+  font-stretch: 110%;
+  letter-spacing: -0.02em;
+  font-size: var(--text-h3);
+  text-transform: uppercase;
+}
+.masthead .brand b { color: var(--color-signal); font-weight: 800; }
+.masthead dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-6);
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: var(--color-ink-2);
+}
+.masthead dl div { display: flex; gap: var(--space-2); }
+.masthead dt { color: var(--color-line-strong); }
+.masthead dd { color: var(--color-ink); }
+
+/* title block */
+.titleblock {
+  padding: var(--space-16) 0 var(--space-12);
+  border-bottom: 1px solid var(--color-line);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+}
+.titleblock h1 {
+  font-size: clamp(2.5rem, 6vw + 1rem, var(--text-display));
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-display);
+  font-weight: 800;
+  font-stretch: 96%;
+  max-width: 16ch;
+  text-wrap: balance;
+}
+.titleblock h1 .red { color: var(--color-signal); }
+.titleblock .standfirst {
+  max-width: 58ch;
+  color: var(--color-ink-2);
+}
+.titleblock .meta {
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: var(--color-ink-2);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-6);
+}
+
+/* sections */
+section.spec {
+  padding: var(--space-16) 0;
+  border-bottom: 1px solid var(--color-line);
+}
+section.spec > header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
+  padding-top: var(--space-2);
+  border-top: 2px solid var(--color-ink);
+}
+section.spec h2 {
+  font-size: var(--text-h2);
+  line-height: var(--leading-h2);
+  letter-spacing: var(--tracking-h2);
+  font-weight: 700;
+  font-stretch: 105%;
+}
+section.spec header .ref {
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  letter-spacing: var(--tracking-mono);
+  color: var(--color-ink-2);
+  white-space: nowrap;
+}
+
+/* rationale note */
+.rationale {
+  margin-top: var(--space-8);
+  max-width: 68ch;
+  color: var(--color-ink-2);
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+  padding-left: var(--space-4);
+  border-left: 2px solid var(--color-signal);
+}
+.rationale b { color: var(--color-ink); font-weight: 600; }
+
+/* ============ 01 color ============ */
+.color-table { border-collapse: collapse; width: 100%; }
+.color-table th {
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  text-align: left;
+  color: var(--color-ink-2);
+  font-weight: 500;
+  padding: 0 var(--space-3) var(--space-2) 0;
+  border-bottom: 1px solid var(--color-ink);
+}
+.color-table td {
+  padding: var(--space-3) var(--space-3) var(--space-3) 0;
+  border-bottom: 1px solid var(--color-line);
+  vertical-align: middle;
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+}
+.color-table tr > *:first-child { padding-left: 0; }
+.swatch {
+  width: 56px; height: 40px;
+  border-radius: var(--radius-1);
+  border: 1px solid rgba(20,20,20,.15);
+  box-shadow: inset 0 0 0 3px var(--color-paper);
+}
+.swatch.on-ink { box-shadow: none; border-color: rgba(250,250,247,.3); outline: 1px solid rgba(20,20,20,.15); }
+.token-name { font-family: var(--font-mono); font-size: .8em; white-space: nowrap; }
+.hex { font-family: var(--font-mono); font-size: .8em; color: var(--color-ink-2); }
+.usage { color: var(--color-ink-2); max-width: 34ch; }
+.contrast {
+  font-family: var(--font-mono);
+  font-size: .8em;
+  white-space: nowrap;
+}
+.contrast .pass { color: var(--color-success); font-weight: 500; }
+.contrast .fail { color: var(--color-danger); }
+
+/* ============ 02 type ============ */
+.type-row {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: var(--space-6);
+  padding: var(--space-6) 0;
+  border-bottom: 1px solid var(--color-line);
+  align-items: baseline;
+}
+.type-row:last-of-type { border-bottom: none; }
+.type-row .spec-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: var(--color-ink-2);
+  display: grid;
+  gap: 2px;
+}
+.type-row .spec-label .t { color: var(--color-signal); }
+.t-display { font-size: var(--text-display); line-height: var(--leading-display); letter-spacing: var(--tracking-display); font-weight: 800; font-stretch: 96%; }
+.t-h2      { font-size: var(--text-h2); line-height: var(--leading-h2); letter-spacing: var(--tracking-h2); font-weight: 700; }
+.t-h3      { font-size: var(--text-h3); line-height: var(--leading-h3); letter-spacing: var(--tracking-h3); font-weight: 600; }
+.t-body    { font-size: var(--text-body); line-height: var(--leading-body); max-width: 62ch; }
+.t-small   { font-size: var(--text-small); line-height: var(--leading-small); color: var(--color-ink-2); }
+.t-mono    { font-family: var(--font-mono); font-size: var(--text-mono); letter-spacing: var(--tracking-mono); text-transform: uppercase; color: var(--color-ink-2); }
+
+/* ============ 03 spacing ============ */
+.space-list { display: grid; gap: var(--space-3); max-width: 720px; }
+.space-row {
+  display: grid;
+  grid-template-columns: 110px 1fr 90px;
+  gap: var(--space-4);
+  align-items: center;
+}
+.space-row .tok, .space-row .px {
+  font-family: var(--font-mono);
+  font-size: .8em;
+  color: var(--color-ink-2);
+}
+.space-row .px { text-align: right; }
+.space-bar {
+  height: 16px;
+  background: var(--color-ink);
+  border-radius: 0;
+}
+.space-row:nth-child(odd) .space-bar { background: var(--color-line-strong); }
+.space-row .signal-tick {
+  display: inline-block; width: 4px; height: 16px;
+  background: var(--color-signal);
+  margin-right: var(--space-2);
+  vertical-align: -3px;
+}
+
+/* ============ 04 radius & elevation ============ */
+.tile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-6);
+}
+.tile {
+  border: 1px solid var(--color-line);
+  background: var(--color-paper);
+  padding: var(--space-6);
+}
+.tile .demo {
+  height: 96px;
+  background: var(--color-paper);
+  border: 1.5px solid var(--color-ink);
+  margin-bottom: var(--space-4);
+}
+.tile .cap {
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  letter-spacing: var(--tracking-mono);
+  color: var(--color-ink-2);
+  display: grid;
+  gap: 2px;
+}
+.tile .cap .t { color: var(--color-signal); }
+.r-1 { border-radius: var(--radius-1); }
+.r-2 { border-radius: var(--radius-2); }
+.r-pill { border-radius: var(--radius-pill); height: 48px !important; align-self: center; }
+.tile:has(.r-pill) { display: flex; flex-direction: column; }
+.e-1 { box-shadow: var(--shadow-1); border-color: transparent; }
+.e-2 { box-shadow: var(--shadow-2); border-color: transparent; }
+.e-3 { box-shadow: var(--shadow-3); border-color: transparent; }
+
+/* ============ 05 buttons ============ */
+.btn {
+  font-family: var(--font-display);
+  font-size: var(--text-small);
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1;
+  padding: 0 var(--space-6);
+  height: 44px;
+  border-radius: var(--radius-1);
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  transition: background-color var(--motion-press), border-color var(--motion-press), color var(--motion-press), box-shadow var(--motion-press);
+  text-decoration: none;
+}
+.btn:focus-visible {
+  outline: 2px solid var(--color-signal);
+  outline-offset: 2px;
+}
+
+/* primary */
+.btn-primary { background: var(--color-signal); color: var(--color-paper); }
+.btn-primary:hover { background: #F04426; }
+.btn-primary:active { background: var(--color-signal-deep); }
+.btn-primary:disabled {
+  background: var(--color-line);
+  color: var(--color-ink-2);
+  cursor: not-allowed;
+  border-color: transparent;
+}
+
+/* secondary */
+.btn-secondary {
+  background: transparent;
+  color: var(--color-ink);
+  border-color: var(--color-ink);
+}
+.btn-secondary:hover { background: var(--color-ink); color: var(--color-paper); }
+.btn-secondary:active { background: #000; color: var(--color-paper); border-color: #000; }
+.btn-secondary:disabled {
+  color: var(--color-line-strong);
+  border-color: var(--color-line);
+  cursor: not-allowed;
+  background: transparent;
+}
+
+/* ghost */
+.btn-ghost {
+  background: transparent;
+  color: var(--color-ink);
+  border-color: transparent;
+  padding: 0 var(--space-3);
+}
+.btn-ghost:hover { background: rgba(20,20,20,.06); }
+.btn-ghost:active { background: rgba(20,20,20,.10); }
+.btn-ghost:disabled { color: var(--color-line-strong); cursor: not-allowed; background: transparent; }
+
+.state-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: var(--space-6) var(--space-4);
+}
+.state-cell { display: grid; gap: var(--space-3); justify-items: start; }
+.state-cell .cap {
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  letter-spacing: var(--tracking-mono);
+  color: var(--color-ink-2);
+}
+.state-cell .cap .t { color: var(--color-signal); }
+/* forced states for the specimen grid (spec sheets show states; they don't wait for hover) */
+.is-hover.btn-primary { background: #F04426; }
+.is-hover.btn-secondary { background: var(--color-ink); color: var(--color-paper); }
+.is-hover.btn-ghost { background: rgba(20,20,20,.06); }
+.is-active.btn-primary { background: var(--color-signal-deep); }
+.is-active.btn-secondary { background: #000; color: var(--color-paper); border-color: #000; }
+.is-active.btn-ghost { background: rgba(20,20,20,.10); }
+.is-focus.btn { outline: 2px solid var(--color-signal); outline-offset: 2px; }
+
+/* ============ 06 inputs ============ */
+.input-demo { max-width: 420px; display: grid; gap: var(--space-8); }
+.field { display: grid; gap: var(--space-2); }
+.field label {
+  font-size: var(--text-small);
+  font-weight: 600;
+}
+.field .control {
+  font-family: var(--font-display);
+  font-size: var(--text-body);
+  height: 44px;
+  padding: 0 var(--space-3);
+  border: 1.5px solid var(--color-line-strong);
+  border-radius: var(--radius-1);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  width: 100%;
+  transition: border-color var(--motion-press), box-shadow var(--motion-press);
+}
+.field .control::placeholder { color: var(--color-ink-2); opacity: 1; }
+.field .control:hover { border-color: var(--color-ink-2); }
+.field .control:focus {
+  outline: none;
+  border-color: var(--color-signal);
+  box-shadow: 0 0 0 3px var(--color-signal-tint);
+}
+.field .helper {
+  font-size: var(--text-small);
+  color: var(--color-ink-2);
+  line-height: var(--leading-small);
+}
+.field.is-error .control {
+  border-color: var(--color-danger);
+}
+.field.is-error .control:focus {
+  border-color: var(--color-danger);
+  box-shadow: 0 0 0 3px var(--color-danger-tint);
+}
+.field.is-error .helper {
+  color: var(--color-danger-ink);
+  display: flex;
+  gap: var(--space-2);
+  align-items: baseline;
+}
+.field.is-error .helper::before {
+  content: "!";
+  font-family: var(--font-mono);
+  font-weight: 700;
+  border: 1.5px solid var(--color-danger);
+  color: var(--color-danger);
+  border-radius: var(--radius-pill);
+  width: 15px; height: 15px;
+  font-size: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  transform: translateY(2px);
+}
+.field .caption {
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: var(--color-line-strong);
+  margin-bottom: var(--space-1);
+}
+
+/* ============ 07 badges ============ */
+.badge-row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+.badge {
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  font-weight: 500;
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  line-height: 1;
+}
+.badge::before {
+  content: "";
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+}
+.badge-success { color: var(--color-success-ink); background: var(--color-success-tint); border-color: #BFDEC9; }
+.badge-warning { color: var(--color-warning-ink); background: var(--color-warning-tint); border-color: #E4CFA0; }
+.badge-danger  { color: var(--color-danger-ink);  background: var(--color-danger-tint);  border-color: #EFBFB4; }
+.badge-info    { color: var(--color-info-ink);    background: var(--color-info-tint);    border-color: #BDD3EF; }
+
+.badge-table { border-collapse: collapse; width: 100%; margin-top: var(--space-6); }
+.badge-table th {
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: var(--color-ink-2);
+  text-align: left;
+  font-weight: 500;
+  padding: 0 var(--space-4) var(--space-2) 0;
+  border-bottom: 1px solid var(--color-ink);
+}
+.badge-table td {
+  padding: var(--space-3) var(--space-4) var(--space-3) 0;
+  border-bottom: 1px solid var(--color-line);
+  font-size: var(--text-small);
+  vertical-align: middle;
+}
+.badge-table .tok { color: var(--color-ink-2); }
+.badge-table .meaning { color: var(--color-ink-2); max-width: 40ch; }
+
+/* ============ 08 card ============ */
+.card {
+  max-width: 360px;
+  background: var(--color-paper);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-2);
+  box-shadow: var(--shadow-1);
+  overflow: hidden;
+  transition: box-shadow var(--motion-press);
+}
+.card:hover { box-shadow: var(--shadow-2); }
+.card .media {
+  aspect-ratio: 4 / 3;
+  background:
+    repeating-linear-gradient(-45deg, transparent 0 14px, rgba(20,20,20,.045) 14px 15px),
+    var(--color-warning-tint);
+  border-bottom: 1px solid var(--color-line);
+  display: flex;
+  align-items: flex-start;
+  padding: var(--space-3);
+}
+.card .media .badge { background: var(--color-paper); }
+.card .body { padding: var(--space-4); display: grid; gap: var(--space-2); }
+.card .title { font-weight: 600; font-size: var(--text-body); }
+.card .sub { font-size: var(--text-small); color: var(--color-ink-2); }
+.card .price-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: var(--space-2);
+}
+.card .price { font-weight: 700; font-size: var(--text-h3); letter-spacing: var(--tracking-h3); }
+.card .mrp { font-size: var(--text-small); color: var(--color-ink-2); text-decoration: line-through; margin-left: var(--space-2); font-weight: 400; }
+.card .btn { height: 40px; }
+.card-annot {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: var(--space-8);
+  align-items: start;
+}
+.card-annot .notes {
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  letter-spacing: 0;
+  color: var(--color-ink-2);
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+  padding-top: var(--space-2);
+}
+.card-annot .notes div {
+  padding-left: var(--space-4);
+  position: relative;
+}
+.card-annot .notes div::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 8px;
+  height: 2px;
+  background: var(--color-signal);
+}
+
+/* footer */
+footer.spec-footer {
+  padding: var(--space-8) 0 var(--space-16);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: var(--color-ink-2);
+}
+footer.spec-footer b { color: var(--color-signal); font-weight: 500; }
+
+/* ============ responsive ============ */
+@media (max-width: 720px) {
+  .type-row { grid-template-columns: 1fr; gap: var(--space-3); }
+  .card-annot { grid-template-columns: 1fr; }
+  .color-table .usage, .color-table th:nth-child(4) { display: none; }
+  .titleblock { padding: var(--space-12) 0 var(--space-8); }
+  section.spec { padding: var(--space-12) 0; }
+  .space-row { grid-template-columns: 90px 1fr 70px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <!-- ================= masthead ================= -->
+  <div class="masthead">
+    <div class="brand">Store<b>kit</b></div>
+    <dl>
+      <div><dt>Doc</dt><dd>SK-DS-001</dd></div>
+      <div><dt>Rev</dt><dd>A</dd></div>
+      <div><dt>Scale</dt><dd>4px base</dd></div>
+      <div><dt>Sheet</dt><dd>01 / 01</dd></div>
+    </dl>
+  </div>
+
+  <!-- ================= title block ================= -->
+  <div class="titleblock">
+    <h1>Design tokens, drawn to scale.</h1>
+    <p class="standfirst">The complete token contract for Storekit, a Shopify theme system for Indian D2C storefronts. Every value below is a live custom property on this page. If it is printed here, it ships in the theme. Nothing is decorative that is not also a token.</p>
+    <div class="meta">
+      <span>Ground — paper #FAFAF7</span>
+      <span>Ink — #141414</span>
+      <span>Signal — #E82C0C</span>
+    </div>
+  </div>
+
+  <!-- ================= 01 COLOR ================= -->
+  <section class="spec" id="color" aria-labelledby="h-color">
+    <header>
+      <h2 id="h-color">Color</h2>
+      <span class="ref">SK-DS §01 — --color-*</span>
+    </header>
+
+    <table class="color-table">
+      <thead>
+        <tr>
+          <th scope="col">Swatch</th>
+          <th scope="col">Token</th>
+          <th scope="col">Hex</th>
+          <th scope="col">Usage</th>
+          <th scope="col">Contrast on paper</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="swatch on-ink" style="background:#141414"></span></td>
+          <td class="token-name">--color-ink</td>
+          <td class="hex">#141414</td>
+          <td class="usage">Body copy, headings, primary button ground</td>
+          <td class="contrast">16.9:1 <span class="pass">AAA</span></td>
+        </tr>
+        <tr>
+          <td><span class="swatch" style="background:#55534E"></span></td>
+          <td class="token-name">--color-ink-2</td>
+          <td class="hex">#55534E</td>
+          <td class="usage">Helper text, secondary labels, captions</td>
+          <td class="contrast">7.0:1 <span class="pass">AAA</span></td>
+        </tr>
+        <tr>
+          <td><span class="swatch" style="background:#DDDAD2"></span></td>
+          <td class="token-name">--color-line</td>
+          <td class="hex">#DDDAD2</td>
+          <td class="usage">Hairline rules, table rows, input borders (non-text)</td>
+          <td class="contrast">1.3:1 <span class="fail">deco only</span></td>
+        </tr>
+        <tr>
+          <td><span class="swatch" style="background:#B7B4AB"></span></td>
+          <td class="token-name">--color-line-strong</td>
+          <td class="hex">#B7B4AB</td>
+          <td class="usage">Input borders at rest, emphasized rules</td>
+          <td class="contrast">2.2:1 <span class="fail">UI only</span></td>
+        </tr>
+        <tr>
+          <td><span class="swatch on-ink" style="background:#E82C0C"></span></td>
+          <td class="token-name">--color-signal</td>
+          <td class="hex">#E82C0C</td>
+          <td class="usage">Add-to-cart, focus rings, one accent per viewport</td>
+          <td class="contrast">3.9:1 <span class="fail">large/UI</span></td>
+        </tr>
+        <tr>
+          <td><span class="swatch on-ink" style="background:#0E7A38"></span></td>
+          <td class="token-name">--color-success</td>
+          <td class="hex">#0E7A38</td>
+          <td class="usage">In stock, order confirmed, paid</td>
+          <td class="contrast">4.9:1 <span class="pass">AA</span></td>
+        </tr>
+        <tr>
+          <td><span class="swatch" style="background:#8A5A00"></span></td>
+          <td class="token-name">--color-warning</td>
+          <td class="hex">#8A5A00</td>
+          <td class="usage">Low stock, partial delivery, COD limits</td>
+          <td class="contrast">5.9:1 <span class="pass">AA</span></td>
+        </tr>
+        <tr>
+          <td><span class="swatch" style="background:#C42006"></span></td>
+          <td class="token-name">--color-danger</td>
+          <td class="hex">#C42006</td>
+          <td class="usage">Out of stock, payment failed, destructive</td>
+          <td class="contrast">5.6:1 <span class="pass">AA</span></td>
+        </tr>
+        <tr>
+          <td><span class="swatch" style="background:#1D5FBF"></span></td>
+          <td class="token-name">--color-info</td>
+          <td class="hex">#1D5FBF</td>
+          <td class="usage">Preorder, shipping estimate, neutral notices</td>
+          <td class="contrast">5.4:1 <span class="pass">AA</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p class="rationale"><b>Rationale.</b> One warm signal red does the work of a brand: it is the only saturated hue on the sheet, so when it appears on a product page it is always the thing we want tapped. Semantic colors are darkened until they clear 4.5:1 on paper as <em>text</em>, because a "Low stock" badge read on a budget Android at noon is a conversion event, not a decoration. Tints exist only behind badges and error washes.</p>
+  </section>
+
+  <!-- ================= 02 TYPE ================= -->
+  <section class="spec" id="type" aria-labelledby="h-type">
+    <header>
+      <h2 id="h-type">Type</h2>
+      <span class="ref">SK-DS §02 — Archivo / Roboto Mono</span>
+    </header>
+
+    <div class="type-row">
+      <div class="spec-label"><span class="t">--text-display</span><span>56 / 57px · −0.035em</span><span>Archivo 800 · 96%</span></div>
+      <div class="t-display">Ship more, spend less.</div>
+    </div>
+    <div class="type-row">
+      <div class="spec-label"><span class="t">--text-h2</span><span>24 / 29px · −0.02em</span><span>Archivo 700</span></div>
+      <div class="t-h2">Complete your cart before 9 pm</div>
+    </div>
+    <div class="type-row">
+      <div class="spec-label"><span class="t">--text-h3</span><span>18 / 25px · −0.01em</span><span>Archivo 600</span></div>
+      <div class="t-h3">Charcoal Face Wash — 100ml</div>
+    </div>
+    <div class="type-row">
+      <div class="spec-label"><span class="t">--text-body</span><span>16 / 26px</span><span>Archivo 400</span></div>
+      <div class="t-body">Free shipping over ₹499. Cash on delivery available on this order. Dispatched from Mumbai within 24 hours, delivered pan-India in 2–4 days.</div>
+    </div>
+    <div class="type-row">
+      <div class="spec-label"><span class="t">--text-small</span><span>14 / 21px</span><span>Archivo 400</span></div>
+      <div class="t-small">Inclusive of all taxes. Prices update at checkout based on delivery pin code.</div>
+    </div>
+    <div class="type-row">
+      <div class="spec-label"><span class="t">--text-mono</span><span>12 / 12px · +0.06em</span><span>Roboto Mono 500</span></div>
+      <div class="t-mono">SKU-WASH-CH-100 · STR-8841 · 2 IN STOCK</div>
+    </div>
+
+    <p class="rationale"><b>Rationale.</b> Archivo carries the whole voice — headings tight and heavy, body at a relaxed 1.6 — and Roboto Mono appears only where the content <em>is</em> data: SKUs, stock counts, token names, measurements. Display tops out at 56px because a Shopify hero above the fold should hold a price and a CTA, not a manifesto.</p>
+  </section>
+
+  <!-- ================= 03 SPACING ================= -->
+  <section class="spec" id="spacing" aria-labelledby="h-space">
+    <header>
+      <h2 id="h-space">Spacing</h2>
+      <span class="ref">SK-DS §03 — --space-*</span>
+    </header>
+
+    <div class="space-list">
+      <div class="space-row"><span class="tok">--space-1</span><span class="space-bar" style="width:4px"></span><span class="px">4px</span></div>
+      <div class="space-row"><span class="tok">--space-2</span><span class="space-bar" style="width:8px"></span><span class="px">8px</span></div>
+      <div class="space-row"><span class="tok">--space-3</span><span class="space-bar" style="width:12px"></span><span class="px">12px</span></div>
+      <div class="space-row"><span class="tok">--space-4</span><span class="space-bar" style="width:16px"></span><span class="px">16px</span></div>
+      <div class="space-row"><span class="tok">--space-6</span><span class="space-bar" style="width:24px"></span><span class="px">24px</span></div>
+      <div class="space-row"><span class="tok">--space-8</span><span class="space-bar" style="width:32px"></span><span class="px">32px</span></div>
+      <div class="space-row"><span class="tok">--space-12</span><span class="space-bar" style="width:48px"></span><span class="px">48px</span></div>
+      <div class="space-row"><span class="tok">--space-16</span><span class="space-bar" style="width:64px"></span><span class="px">64px</span></div>
+      <div class="space-row"><span class="tok">--space-24</span><span class="space-bar" style="width:96px"></span><span class="px">96px</span></div>
+    </div>
+
+    <p class="rationale"><b>Rationale.</b> A 4px base with a deliberate gap at 5: the scale jumps from small-tool spacing (4–16) into layout spacing (24–96). If a value is not on this list, it is a bug — the theme linter rejects arbitrary margins, which is how you keep six storefronts looking like one system.</p>
+  </section>
+
+  <!-- ================= 04 RADIUS & ELEVATION ================= -->
+  <section class="spec" id="form" aria-labelledby="h-form">
+    <header>
+      <h2 id="h-form">Radius &amp; Elevation</h2>
+      <span class="ref">SK-DS §04 — --radius-* / --shadow-*</span>
+    </header>
+
+    <div class="tile-grid">
+      <div class="tile">
+        <div class="demo r-1"></div>
+        <div class="cap"><span class="t">--radius-1</span><span>2px — buttons, inputs</span></div>
+      </div>
+      <div class="tile">
+        <div class="demo r-2"></div>
+        <div class="cap"><span class="t">--radius-2</span><span>4px — cards, tiles</span></div>
+      </div>
+      <div class="tile">
+        <div class="demo r-pill" style="border-width:1.5px"></div>
+        <div class="cap"><span class="t">--radius-pill</span><span>badges, chips only</span></div>
+      </div>
+    </div>
+
+    <div class="tile-grid" style="margin-top:var(--space-6)">
+      <div class="tile">
+        <div class="demo e-1 r-2"></div>
+        <div class="cap"><span class="t">--shadow-1</span><span>cards at rest</span></div>
+      </div>
+      <div class="tile">
+        <div class="demo e-2 r-2"></div>
+        <div class="cap"><span class="t">--shadow-2</span><span>hover, sticky bars</span></div>
+      </div>
+      <div class="tile">
+        <div class="demo e-3 r-2"></div>
+        <div class="cap"><span class="t">--shadow-3</span><span>drawers, modals</span></div>
+      </div>
+    </div>
+
+    <p class="rationale"><b>Rationale.</b> D2C beauty and grooming brands read as soft; enterprise SaaS reads as hard. 2px is the compromise — corners exist to keep the merchandising tone without going pillowy. Shadows are ink at 5–14% with a single downward light source; there is no fourth elevation, because if two levels cannot separate a drawer from the page, the layout has a bigger problem.</p>
+  </section>
+
+  <!-- ================= 05 BUTTONS ================= -->
+  <section class="spec" id="buttons" aria-labelledby="h-buttons">
+    <header>
+      <h2 id="h-buttons">Buttons</h2>
+      <span class="ref">SK-DS §05 — .btn-*</span>
+    </header>
+
+    <div class="state-grid">
+      <div class="state-cell">
+        <button class="btn btn-primary">Add to cart</button>
+        <span class="cap"><span class="t">.btn-primary</span> default</span>
+      </div>
+      <div class="state-cell">
+        <button class="btn btn-primary is-hover">Add to cart</button>
+        <span class="cap">:hover — #F04426</span>
+      </div>
+      <div class="state-cell">
+        <button class="btn btn-primary is-active">Add to cart</button>
+        <span class="cap">:active — --signal-deep</span>
+      </div>
+      <div class="state-cell">
+        <button class="btn btn-primary is-focus">Add to cart</button>
+        <span class="cap">:focus-visible — signal ring</span>
+      </div>
+      <div class="state-cell">
+        <button class="btn btn-primary" disabled>Add to cart</button>
+        <span class="cap">:disabled — sold out</span>
+      </div>
+      <div class="state-cell">
+        <button class="btn btn-secondary">View details</button>
+        <span class="cap"><span class="t">.btn-secondary</span> default</span>
+      </div>
+      <div class="state-cell">
+        <button class="btn btn-secondary is-hover">View details</button>
+        <span class="cap">:hover — ink fill</span>
+      </div>
+      <div class="state-cell">
+        <button class="btn btn-secondary is-active">View details</button>
+        <span class="cap">:active — #000</span>
+      </div>
+      <div class="state-cell">
+        <button class="btn btn-secondary" disabled>View details</button>
+        <span class="cap">:disabled</span>
+      </div>
+      <div class="state-cell">
+        <button class="btn btn-ghost">Share</button>
+        <span class="cap"><span class="t">.btn-ghost</span> default</span>
+      </div>
+      <div class="state-cell">
+        <button class="btn btn-ghost is-hover">Share</button>
+        <span class="cap">:hover — 6% ink wash</span>
+      </div>
+      <div class="state-cell">
+        <button class="btn btn-ghost" disabled>Share</button>
+        <span class="cap">:disabled</span>
+      </div>
+    </div>
+
+    <p class="rationale"><b>Rationale.</b> Hierarchy is one signal, one ink, one ghost — never three colored buttons competing. Hover moves the signal 6% lighter, press moves it darker, so the button always answers the finger. Disabled is a flat line-tone, not 50% opacity: opacity on text is how accessibility audits are failed.</p>
+  </section>
+
+  <!-- ================= 06 INPUTS ================= -->
+  <section class="spec" id="inputs" aria-labelledby="h-inputs">
+    <header>
+      <h2 id="h-inputs">Inputs</h2>
+      <span class="ref">SK-DS §06 — .field .control</span>
+    </header>
+
+    <div class="input-demo">
+      <div class="field">
+        <span class="caption">Default</span>
+        <label for="f-email">Email</label>
+        <input class="control" id="f-email" type="email" placeholder="you@example.com">
+        <span class="helper">Order updates and dispatch alerts. No marketing without consent.</span>
+      </div>
+
+      <div class="field is-error">
+        <span class="caption">Error</span>
+        <label for="f-pin">Delivery pin code</label>
+        <input class="control" id="f-pin" type="text" inputmode="numeric" value="400" aria-invalid="true" aria-describedby="f-pin-err" style="max-width:160px">
+        <span class="helper" id="f-pin-err">Pin codes are 6 digits. Yours has 3 — check the first three against your area code.</span>
+      </div>
+    </div>
+
+    <p class="rationale"><b>Rationale.</b> A 1.5px border in line-strong at rest, ink-2 on hover, signal on focus with a 3px tinted halo — focus is never color-only, the border darkens too. Error copy states the problem and the fix in one breath; "Invalid input" is a shrug, and shrugs cost conversions.</p>
+  </section>
+
+  <!-- ================= 07 BADGES ================= -->
+  <section class="spec" id="badges" aria-labelledby="h-badges">
+    <header>
+      <h2 id="h-badges">Badges</h2>
+      <span class="ref">SK-DS §07 — .badge-*</span>
+    </header>
+
+    <div class="badge-row">
+      <span class="badge badge-success">In stock</span>
+      <span class="badge badge-warning">Low stock — 3 left</span>
+      <span class="badge badge-danger">Backorder</span>
+      <span class="badge badge-info">Preorder · ships Feb</span>
+    </div>
+
+    <table class="badge-table">
+      <thead>
+        <tr>
+          <th scope="col">Specimen</th>
+          <th scope="col">Token</th>
+          <th scope="col">Meaning in Storekit</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="badge badge-success">In stock</span></td>
+          <td class="tok">.badge-success</td>
+          <td class="meaning">Quantity ≥ 10. Default state; never animated, never shouted.</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-warning">Low stock — 3 left</span></td>
+          <td class="tok">.badge-warning</td>
+          <td class="meaning">Quantity 1–9. Shows the real count; urgency earned by inventory, not manufactured.</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-danger">Backorder</span></td>
+          <td class="tok">.badge-danger</td>
+          <td class="meaning">Stockout with restock ETA. Pairs with a notify-me ghost button, never a dead end.</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-info">Preorder · ships Feb</span></td>
+          <td class="tok">.badge-info</td>
+          <td class="meaning">Sellable before stock lands. Carries the ship month so the charge date is never a surprise.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p class="rationale"><b>Rationale.</b> Badges are mono, small, and dot-prefixed — they read as inventory metadata, not as sale stickers. Tint backgrounds with darkened same-hue text keep every pairing above 4.5:1, and the dot means the badge parses peripherally while shopping a grid.</p>
+  </section>
+
+  <!-- ================= 08 CARD ================= -->
+  <section class="spec" id="card" aria-labelledby="h-card">
+    <header>
+      <h2 id="h-card">Card — product tile</h2>
+      <span class="ref">SK-DS §08 — .card</span>
+    </header>
+
+    <div class="card-annot">
+      <article class="card">
+        <div class="media">
+          <span class="badge badge-warning">Low stock — 3 left</span>
+        </div>
+        <div class="body">
+          <div class="title">Beard Oil — Cedarwood</div>
+          <div class="sub">30ml · for beards that have given up on balms</div>
+          <div class="price-row">
+            <div><span class="price">₹649</span><span class="mrp">₹799</span></div>
+            <button class="btn btn-primary">Add to cart</button>
+          </div>
+        </div>
+      </article>
+
+      <div class="notes">
+        <div>media 4:3, badge overlays top-left, never centered</div>
+        <div>title --text-body / 600, sub --text-small ink-2</div>
+        <div>price --text-h3 / 700, MRP struck, never hidden</div>
+        <div>CTA 40px — one step under the 44px standard because tiles grid at 2-up on mobile</div>
+        <div>shadow-1 at rest, shadow-2 on hover, radius-2</div>
+      </div>
+    </div>
+
+    <p class="rationale"><b>Rationale.</b> The card is the storefront's real unit of work, so it is specified to the pixel: stock badge on the image where the eye lands first, price and MRP side by side because Indian D2C shoppers cross-check the discount, and exactly one saturated element — the CTA. Everything else on the tile is paper, ink, and hairlines.</p>
+  </section>
+
+  <!-- ================= footer ================= -->
+  <footer class="spec-footer">
+    <span>Storekit Design Tokens — <b>SK-DS-001</b> Rev A</span>
+    <span>4px base · Archivo + Roboto Mono · light only</span>
+    <span>End of sheet</span>
+  </footer>
+
+</div>
+</body>
+</html>

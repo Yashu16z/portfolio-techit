@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EXP-2025-0142 — PDP bundle placement — Experiment Report</title>
+<meta name="description" content="Results of the PDP bundle-above-the-fold A/B test for Northbound Grooming Co. Variant B won. +8.4% add-to-cart, 96.2% confidence. Decision: ship.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+  /* ============ Tokens ============ */
+  :root {
+    --paper:      #FCFCFB;
+    --panel:      #FFFFFF;
+    --grid-line:  rgba(19, 41, 75, 0.045);
+    --ink:        #14181D;
+    --ink-soft:   #3E454D;
+    --ink-faint:  #5A6169;
+    --rule:       #E2E2DE;
+    --rule-strong:#C9C9C3;
+    --navy:       #13294B;
+    --navy-deep:  #0D1E38;
+    --sig-win:    #175E33;   /* significance only */
+    --win-bg:     #EDF4EE;
+    --sig-loss:   #9E2A1B;   /* significance only */
+    --loss-bg:    #F9EEEB;
+    --neutral-chip:#EEEEE9;
+    --mark:       #DCE4EF;   /* selection */
+    font-size: 16px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: "Libre Franklin", -apple-system, "Segoe UI", sans-serif;
+    color: var(--ink);
+    background-color: var(--paper);
+    /* graph-paper substrate: fine 24px grid, heavier every 120px */
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(rgba(19,41,75,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(19,41,75,0.06) 1px, transparent 1px);
+    background-size: 24px 24px, 24px 24px, 120px 120px, 120px 120px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection { background: var(--mark); color: var(--navy-deep); }
+
+  :focus-visible {
+    outline: 2px solid var(--navy);
+    outline-offset: 3px;
+    border-radius: 1px;
+  }
+
+  .num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1, "lnum" 1; }
+
+  .wrap {
+    max-width: 60rem;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  /* ============ Masthead ============ */
+  header.masthead {
+    border-bottom: 2px solid var(--navy);
+    background: rgba(252,252,251,0.92);
+    padding: 0.9rem 0;
+  }
+  .masthead-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2rem;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+  .masthead .exp-id {
+    font-weight: 800;
+    font-size: 0.82rem;
+    letter-spacing: 0.06em;
+    color: var(--navy);
+  }
+  .masthead .exp-id .sep { color: var(--rule-strong); font-weight: 400; padding: 0 0.4em; }
+  .masthead .store {
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+    font-weight: 500;
+  }
+  .masthead .status {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--navy);
+    border: 1.5px solid var(--navy);
+    padding: 0.2rem 0.6rem;
+    border-radius: 2px;
+    background: var(--panel);
+  }
+
+  /* ============ Verdict banner ============ */
+  .verdict {
+    background: var(--navy);
+    color: #F4F6F9;
+    border-bottom: 1px solid var(--navy-deep);
+  }
+  .verdict-inner {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1.75rem;
+    align-items: center;
+    padding: 2rem 0 2.1rem;
+  }
+  .verdict-stamp {
+    border: 2.5px solid #F4F6F9;
+    border-radius: 3px;
+    padding: 0.85rem 1.4rem 0.95rem;
+    text-align: center;
+    transform: rotate(-1.6deg);
+  }
+  .verdict-stamp .ship {
+    display: block;
+    font-weight: 800;
+    font-size: 2.35rem;
+    letter-spacing: 0.14em;
+    line-height: 1;
+    text-indent: 0.14em; /* optically recenters tracked caps */
+  }
+  .verdict-stamp .stamp-sub {
+    display: block;
+    margin-top: 0.45rem;
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #C4CFDF;
+  }
+  .verdict-copy h1 {
+    font-size: 1.55rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+    text-wrap: balance;
+    color: #FFFFFF;
+  }
+  .verdict-copy p {
+    margin-top: 0.55rem;
+    font-size: 0.95rem;
+    color: #C4CFDF;
+    max-width: 58ch;
+  }
+  .verdict-copy p strong { color: #FFFFFF; font-weight: 600; }
+  .verdict-copy .kpi-line {
+    margin-top: 0.85rem;
+    font-size: 0.82rem;
+    letter-spacing: 0.02em;
+    color: #9FB0C7;
+  }
+  .verdict-copy .kpi-line b {
+    color: #FFFFFF;
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+
+  /* ============ Sections ============ */
+  main { padding: 0 0 4rem; }
+
+  section { padding-top: 3.25rem; }
+  section > .wrap > h2 {
+    font-size: 1.28rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: var(--navy);
+    padding-bottom: 0.65rem;
+    border-bottom: 1px solid var(--navy);
+    margin-bottom: 1.5rem;
+    text-wrap: balance;
+  }
+  section > .wrap > h2 .h2-note {
+    display: block;
+    margin-top: 0.3rem;
+    font-size: 0.82rem;
+    font-weight: 400;
+    color: var(--ink-faint);
+    letter-spacing: 0;
+  }
+
+  /* ============ Hypothesis ============ */
+  .hypothesis {
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    padding: 1.75rem 2rem;
+    position: relative;
+  }
+  .hypothesis::before {
+    content: "";
+    position: absolute;
+    top: -1px; left: -1px;
+    width: 14px; height: 14px;
+    border-top: 3px solid var(--navy);
+    border-left: 3px solid var(--navy);
+  }
+  .hypothesis p.sentence {
+    font-family: "Newsreader", Georgia, serif;
+    font-size: 1.18rem;
+    line-height: 1.65;
+    color: var(--ink);
+    max-width: 68ch;
+  }
+  .hypothesis .slot {
+    font-family: "Libre Franklin", sans-serif;
+    font-style: normal;
+    font-weight: 700;
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--navy);
+    background: var(--neutral-chip);
+    border: 1px solid var(--rule-strong);
+    border-radius: 2px;
+    padding: 0.12rem 0.42rem;
+    margin: 0 0.35em;
+    white-space: nowrap;
+    vertical-align: 0.18em;
+  }
+  .hypothesis .meta {
+    margin-top: 1.1rem;
+    font-size: 0.82rem;
+    color: var(--ink-faint);
+  }
+  .hypothesis .meta b { color: var(--ink-soft); font-weight: 600; }
+
+  /* ============ Variant comparison ============ */
+  .variants {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+  .variant-card {
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    padding: 1.4rem 1.4rem 1.5rem;
+  }
+  .variant-card.winner { border: 2px solid var(--navy); }
+  .variant-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+  .variant-head h3 {
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--navy);
+    letter-spacing: -0.005em;
+  }
+  .variant-head .tag {
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.15rem 0.5rem;
+    border-radius: 2px;
+    background: var(--neutral-chip);
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+  .variant-card.winner .tag {
+    background: var(--navy);
+    color: #FFFFFF;
+  }
+  .wireframe {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--rule);
+    background: #FFFFFF;
+  }
+  .variant-card p.desc {
+    margin-top: 0.95rem;
+    font-size: 0.86rem;
+    color: var(--ink-soft);
+    line-height: 1.55;
+  }
+  .variant-card p.desc b { color: var(--ink); font-weight: 600; }
+
+  /* ============ Results table ============ */
+  .table-scroll { overflow-x: auto; }
+  table.results {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    font-size: 0.88rem;
+    min-width: 42rem;
+  }
+  table.results caption {
+    caption-side: bottom;
+    text-align: left;
+    font-size: 0.78rem;
+    color: var(--ink-faint);
+    padding-top: 0.7rem;
+    max-width: 72ch;
+  }
+  table.results thead th {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    text-align: right;
+    padding: 0.8rem 1rem;
+    border-bottom: 2px solid var(--navy);
+    background: var(--panel);
+    white-space: nowrap;
+  }
+  table.results thead th:first-child { text-align: left; }
+  table.results thead th:last-child  { text-align: center; }
+  table.results tbody th {
+    text-align: left;
+    font-weight: 600;
+    color: var(--ink);
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+  }
+  table.results tbody th small {
+    display: block;
+    font-weight: 400;
+    font-size: 0.74rem;
+    color: var(--ink-faint);
+    margin-top: 0.1rem;
+  }
+  table.results tbody td {
+    text-align: right;
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--rule);
+    color: var(--ink-soft);
+    vertical-align: top;
+    white-space: nowrap;
+  }
+  table.results tbody td.lead { color: var(--ink); font-weight: 600; }
+  table.results tbody td.verdict-cell { text-align: center; }
+  table.results tr.group-guardrail th { border-top: 2px solid var(--rule-strong); }
+  table.results tr.group-guardrail td { border-top: 2px solid var(--rule-strong); }
+
+  .chip {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.22rem 0.55rem;
+    border-radius: 2px;
+    border: 1px solid transparent;
+  }
+  .chip.win  { background: var(--win-bg);  color: var(--sig-win);  border-color: #BCD4C3; }
+  .chip.loss { background: var(--loss-bg); color: var(--sig-loss); border-color: #E0C2BA; }
+  .chip.flat { background: var(--neutral-chip); color: var(--ink-soft); border-color: var(--rule-strong); }
+
+  .lift-win  { color: var(--sig-win); font-weight: 700; }
+  .lift-loss { color: var(--sig-loss); font-weight: 700; }
+  .lift-flat { color: var(--ink-soft); }
+
+  /* ============ Chart ============ */
+  .chart-panel {
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    padding: 1.75rem 1.75rem 1.4rem;
+  }
+  .chart-panel svg { display: block; width: 100%; height: auto; }
+  .chart-caption {
+    margin-top: 1.1rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.8rem;
+    color: var(--ink-faint);
+    max-width: 78ch;
+  }
+  .chart-caption b { color: var(--ink-soft); font-weight: 600; }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.6rem;
+    margin-bottom: 1.2rem;
+    font-size: 0.76rem;
+    color: var(--ink-soft);
+  }
+  .legend span { display: inline-flex; align-items: center; gap: 0.45rem; }
+  .swatch { width: 18px; height: 12px; border-radius: 1px; flex: none; }
+  .swatch.ci   { background: rgba(19,41,75,0.14); border: 1px solid rgba(19,41,75,0.35); }
+  .swatch.line { width: 18px; height: 0; border-top: 2px dashed var(--ink-soft); }
+
+  /* ============ Adequacy note ============ */
+  .adequacy {
+    margin-top: 1.5rem;
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    padding: 1.25rem 1.5rem;
+    font-size: 0.86rem;
+    color: var(--ink-soft);
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1rem;
+    align-items: start;
+  }
+  .adequacy svg { flex: none; margin-top: 0.1rem; }
+  .adequacy b { color: var(--ink); font-weight: 600; }
+
+  /* ============ Next ============ */
+  .next-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+  .next-col h3 {
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: var(--navy);
+    margin-bottom: 0.9rem;
+  }
+  .next-col ul { list-style: none; }
+  .next-col li {
+    background: var(--panel);
+    border: 1px solid var(--rule);
+    padding: 0.95rem 1.1rem;
+    margin-bottom: 0.75rem;
+    font-size: 0.86rem;
+    color: var(--ink-soft);
+  }
+  .next-col li b { color: var(--ink); font-weight: 600; display: block; margin-bottom: 0.15rem; }
+  .next-col li .id {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--ink-faint);
+  }
+  .killed {
+    border-left: 3px solid var(--rule-strong) !important;
+    background: #F7F7F4 !important;
+  }
+  .killed .status-killed {
+    display: inline-block;
+    font-size: 0.64rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    color: var(--ink-faint);
+    border: 1px solid var(--rule-strong);
+    border-radius: 2px;
+    padding: 0.1rem 0.45rem;
+    margin-left: 0.5rem;
+    vertical-align: 0.1em;
+    background: var(--panel);
+  }
+
+  /* ============ Sign-off ============ */
+  .signoff {
+    margin-top: 3.5rem;
+    border-top: 2px solid var(--navy);
+    padding-top: 1.5rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 1.5rem;
+    align-items: end;
+  }
+  .signoff .line-item { font-size: 0.82rem; color: var(--ink-faint); margin-bottom: 0.9rem; }
+  .signoff .line-item b { display: block; color: var(--ink); font-weight: 600; font-size: 0.9rem; }
+  .signoff .signature {
+    font-family: "Newsreader", Georgia, serif;
+    font-style: italic;
+    font-size: 1.35rem;
+    color: var(--navy);
+    line-height: 1.2;
+  }
+  .signoff .sig-meta {
+    font-size: 0.76rem;
+    color: var(--ink-faint);
+    margin-top: 0.35rem;
+    text-align: right;
+  }
+
+  footer.colophon {
+    border-top: 1px solid var(--rule);
+    margin-top: 3rem;
+    padding: 1.4rem 0 2.2rem;
+    font-size: 0.74rem;
+    color: var(--ink-faint);
+  }
+  footer.colophon .wrap { display: flex; flex-wrap: wrap; gap: 0.4rem 2rem; justify-content: space-between; }
+
+  /* ============ Responsive ============ */
+  @media (max-width: 720px) {
+    .verdict-inner { grid-template-columns: 1fr; gap: 1.25rem; }
+    .verdict-stamp { justify-self: start; }
+    .variants, .next-grid { grid-template-columns: 1fr; }
+    .signoff { grid-template-columns: 1fr; }
+    .signoff .sig-meta { text-align: left; }
+    .hypothesis { padding: 1.35rem 1.25rem; }
+    .chart-panel { padding: 1.1rem 0.9rem 1rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+
+  @media print {
+    body { background: #FFFFFF; }
+    .verdict { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== MASTHEAD ==================== -->
+<header class="masthead">
+  <div class="wrap masthead-row">
+    <span class="exp-id num">EXP-2025-0142<span class="sep">/</span>PDP-BUNDLE-PLACEMENT<span class="sep">/</span>SHOPIFY&nbsp;OH-2.0</span>
+    <span class="store">Northbound Grooming Co. &mdash; men&rsquo;s grooming, D2C</span>
+    <span class="status">Final report &middot; Concluded</span>
+  </div>
+</header>
+
+<!-- ==================== VERDICT BANNER ==================== -->
+<div class="verdict">
+  <div class="wrap verdict-inner">
+    <div class="verdict-stamp" role="status" aria-label="Verdict: ship variant B">
+      <span class="ship">SHIP&nbsp;B</span>
+      <span class="stamp-sub">Decision &middot; 21 Nov 2025</span>
+    </div>
+    <div class="verdict-copy">
+      <h1>Move the bundle offer above the fold on the PDP. It converts. Ship it to 100% of traffic.</h1>
+      <p>Variant B beat control on the primary metric with <strong>+8.4% relative add-to-cart lift at 96.2% confidence</strong>. No guardrail was breached beyond its pre-registered tolerance. Nothing ships on vibes &mdash; this ships on 22,480 sessions.</p>
+      <p class="kpi-line num">PRIMARY +8.4% <b>&nbsp;&#183;&nbsp;</b> 96.2% CONF <b>&nbsp;&#183;&nbsp;</b> 14 DAYS <b>&nbsp;&#183;&nbsp;</b> 11,240 / ARM <b>&nbsp;&#183;&nbsp;</b> GUARDRAIL AOV &minus;1.2% (within tolerance)</p>
+    </div>
+  </div>
+</div>
+
+<main>
+
+  <!-- ==================== HYPOTHESIS ==================== -->
+  <section aria-labelledby="h-hypothesis">
+    <div class="wrap">
+      <h2 id="h-hypothesis">What we tested, and why we expected it to work
+        <span class="h2-note">Registered before the first session ran. No post-hoc edits to the hypothesis or the metric.</span>
+      </h2>
+      <div class="hypothesis">
+        <p class="sentence">
+          <span class="slot">Because</span>heatmaps and exit surveys showed 61% of PDP sessions never scrolled past product details, and the &ldquo;Complete the kit&rdquo; bundle sat below that line,
+          <span class="slot">we believe</span>moving the bundle offer above the fold on mobile and desktop PDPs
+          <span class="slot">will cause</span>an increase in add-to-cart rate
+          <span class="slot">because</span>shoppers will see the savings framing (&ldquo;save 18% when you buy all three&rdquo;) at the moment of first product interest, before attention decays into the reviews section.
+        </p>
+        <p class="meta">
+          <b>Primary metric:</b> add-to-cart rate (sessions with &ge;1 add-to-cart &divide; sessions) &nbsp;&middot;&nbsp;
+          <b>Minimum detectable effect:</b> +5% relative &nbsp;&middot;&nbsp;
+          <b>Success rule:</b> &ge;95% confidence, no guardrail breaching its tolerance &nbsp;&middot;&nbsp;
+          <b>Hypothesis owner:</b> R. Kulkarni
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VARIANTS ==================== -->
+  <section aria-labelledby="h-variants">
+    <div class="wrap">
+      <h2 id="h-variants">The two PDPs
+        <span class="h2-note">One change each. Same product, same price, same copy &mdash; only the bundle&rsquo;s position moved.</span>
+      </h2>
+      <div class="variants">
+
+        <div class="variant-card">
+          <div class="variant-head">
+            <h3>Variant A &mdash; Control</h3>
+            <span class="tag">50% of traffic</span>
+          </div>
+          <svg class="wireframe" viewBox="0 0 320 240" role="img" aria-label="Wireframe of control PDP: product gallery and title above the fold, add-to-cart button mid-page, bundle offer block below it.">
+            <!-- browser chrome -->
+            <rect x="0.5" y="0.5" width="319" height="239" fill="#FFFFFF" stroke="none"/>
+            <line x1="0" y1="18" x2="320" y2="18" stroke="#E2E2DE" stroke-width="1"/>
+            <circle cx="10" cy="9" r="2.5" fill="#E2E2DE"/><circle cx="19" cy="9" r="2.5" fill="#E2E2DE"/><circle cx="28" cy="9" r="2.5" fill="#E2E2DE"/>
+            <rect x="40" y="5.5" width="120" height="7" rx="3.5" fill="#F0F0EC"/>
+            <!-- fold line -->
+            <line x1="0" y1="118" x2="320" y2="118" stroke="#13294B" stroke-width="1" stroke-dasharray="5 4" opacity="0.55"/>
+            <text x="314" y="112" font-family="Libre Franklin, sans-serif" font-size="7.5" font-weight="600" letter-spacing="1" fill="#5A6169" text-anchor="end">FOLD</text>
+            <!-- above fold: gallery + title -->
+            <rect x="14" y="28" width="128" height="82" rx="2" fill="#EEEEE9" stroke="#D8D8D2"/>
+            <path d="M14 96 L52 62 L82 88 L104 70 L142 100" fill="none" stroke="#C9C9C3" stroke-width="1.5"/>
+            <circle cx="118" cy="44" r="7" fill="#D8D8D2"/>
+            <rect x="154" y="30" width="110" height="9" rx="2" fill="#D8D8D2"/>
+            <rect x="154" y="45" width="82" height="9" rx="2" fill="#E6E6E1"/>
+            <rect x="154" y="64" width="52" height="10" rx="2" fill="#EEEEE9"/>
+            <rect x="154" y="84" width="150" height="4" rx="2" fill="#F0F0EC"/>
+            <rect x="154" y="92" width="140" height="4" rx="2" fill="#F0F0EC"/>
+            <rect x="154" y="100" width="60" height="4" rx="2" fill="#F0F0EC"/>
+            <!-- below fold: description, atc, bundle -->
+            <rect x="14" y="128" width="290" height="4" rx="2" fill="#F0F0EC"/>
+            <rect x="14" y="136" width="270" height="4" rx="2" fill="#F0F0EC"/>
+            <rect x="14" y="144" width="284" height="4" rx="2" fill="#F0F0EC"/>
+            <rect x="14" y="158" width="180" height="18" rx="2" fill="#13294B"/>
+            <text x="104" y="170" font-family="Libre Franklin, sans-serif" font-size="8" font-weight="700" fill="#FFFFFF" text-anchor="middle">ADD TO CART</text>
+            <rect x="14" y="190" width="290" height="38" rx="2" fill="#F7F7F4" stroke="#D8D8D2" stroke-dasharray="3 3"/>
+            <text x="159" y="206" font-family="Libre Franklin, sans-serif" font-size="8" font-weight="600" fill="#8A8A84" text-anchor="middle">COMPLETE THE KIT &mdash; BUNDLE OFFER</text>
+            <text x="159" y="219" font-family="Libre Franklin, sans-serif" font-size="7" fill="#A6A69F" text-anchor="middle">below the fold &middot; reached by 39% of sessions</text>
+          </svg>
+          <p class="desc"><b>Bundle block sits below add-to-cart</b>, after the description. Session recordings showed most shoppers add the hero SKU and leave; the bundle was never seen, let alone considered.</p>
+        </div>
+
+        <div class="variant-card winner">
+          <div class="variant-head">
+            <h3>Variant B &mdash; Bundle above the fold</h3>
+            <span class="tag">Winner &middot; 50% of traffic</span>
+          </div>
+          <svg class="wireframe" viewBox="0 0 320 240" role="img" aria-label="Wireframe of variant PDP: bundle offer block moved directly under the product title, above the fold; add-to-cart button further down the page.">
+            <rect x="0.5" y="0.5" width="319" height="239" fill="#FFFFFF" stroke="none"/>
+            <line x1="0" y1="18" x2="320" y2="18" stroke="#E2E2DE" stroke-width="1"/>
+            <circle cx="10" cy="9" r="2.5" fill="#E2E2DE"/><circle cx="19" cy="9" r="2.5" fill="#E2E2DE"/><circle cx="28" cy="9" r="2.5" fill="#E2E2DE"/>
+            <rect x="40" y="5.5" width="120" height="7" rx="3.5" fill="#F0F0EC"/>
+            <!-- fold line -->
+            <line x1="0" y1="118" x2="320" y2="118" stroke="#13294B" stroke-width="1" stroke-dasharray="5 4" opacity="0.55"/>
+            <text x="314" y="112" font-family="Libre Franklin, sans-serif" font-size="7.5" font-weight="600" letter-spacing="1" fill="#5A6169" text-anchor="end">FOLD</text>
+            <!-- above fold: gallery + title -->
+            <rect x="14" y="26" width="118" height="72" rx="2" fill="#EEEEE9" stroke="#D8D8D2"/>
+            <path d="M14 86 L48 56 L76 80 L96 64 L132 92" fill="none" stroke="#C9C9C3" stroke-width="1.5"/>
+            <circle cx="110" cy="40" r="6" fill="#D8D8D2"/>
+            <rect x="142" y="28" width="104" height="8" rx="2" fill="#D8D8D2"/>
+            <rect x="142" y="41" width="78" height="8" rx="2" fill="#E6E6E1"/>
+            <rect x="142" y="58" width="48" height="9" rx="2" fill="#EEEEE9"/>
+            <!-- THE MOVE: bundle block above the fold, inked -->
+            <rect x="14" y="106" width="290" height="44" rx="2" fill="#13294B"/>
+            <text x="26" y="123" font-family="Libre Franklin, sans-serif" font-size="8.5" font-weight="700" fill="#FFFFFF">COMPLETE THE KIT &mdash; SAVE 18%</text>
+            <text x="26" y="136" font-family="Libre Franklin, sans-serif" font-size="7" fill="#9FB0C7">Beard oil + balm + comb &middot; &#8377;1,499 <tspan fill="#7C8CA3" text-decoration="line-through">&#8377;1,829</tspan> &middot; 3-step kit</text>
+            <rect x="238" y="114" width="56" height="14" rx="2" fill="#FFFFFF"/>
+            <text x="266" y="124" font-family="Libre Franklin, sans-serif" font-size="7" font-weight="700" fill="#13294B" text-anchor="middle">ADD KIT</text>
+            <!-- annotation arrow -->
+            <path d="M310 128 C 318 140, 318 152, 310 162" fill="none" stroke="#9E2A1B" stroke-width="1.2"/>
+            <path d="M310 162 l -3.5 -5 l 7 0 z" fill="#9E2A1B"/>
+            <text x="304" y="176" font-family="Libre Franklin, sans-serif" font-size="7" font-weight="700" letter-spacing="0.5" fill="#9E2A1B" text-anchor="end">MOVED UP</text>
+            <!-- below fold -->
+            <rect x="14" y="188" width="290" height="4" rx="2" fill="#F0F0EC"/>
+            <rect x="14" y="196" width="264" height="4" rx="2" fill="#F0F0EC"/>
+            <rect x="14" y="210" width="180" height="18" rx="2" fill="#13294B" opacity="0.85"/>
+            <text x="104" y="222" font-family="Libre Franklin, sans-serif" font-size="8" font-weight="700" fill="#FFFFFF" text-anchor="middle">ADD TO CART</text>
+            <rect x="206" y="210" width="98" height="18" rx="2" fill="#EEEEE9" stroke="#D8D8D2"/>
+            <text x="255" y="222" font-family="Libre Franklin, sans-serif" font-size="7" fill="#5A6169" text-anchor="middle">Reviews &#9733; 4.6</text>
+          </svg>
+          <p class="desc"><b>Bundle block moved directly under the title price stack</b>, inked and full-width, with an inline &ldquo;Add kit&rdquo; CTA. Same offer, same discount &mdash; position is the only variable.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== RESULTS TABLE ==================== -->
+  <section aria-labelledby="h-results">
+    <div class="wrap">
+      <h2 id="h-results">Results
+        <span class="h2-note">14 days, 18 Oct &ndash; 31 Oct 2025. Two-sided tests; 95% threshold per the pre-registered success rule.</span>
+      </h2>
+      <div class="table-scroll">
+        <table class="results">
+          <caption>Counts are raw events over assigned sessions. Relative lift is (B &minus; A) &divide; A. Confidence is two-sided, computed from the pooled standard error; a result counts only at &ge;95%. Guardrails monitor for harm &mdash; they are checked against tolerance, not significance.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Metric</th>
+              <th scope="col">A (control)</th>
+              <th scope="col">B (bundle up)</th>
+              <th scope="col">Lift</th>
+              <th scope="col">Confidence</th>
+              <th scope="col">Verdict</th>
+            </tr>
+          </thead>
+          <tbody class="num">
+            <tr>
+              <th scope="row">Add-to-cart rate <small>primary &middot; 1,417 / 11,240 vs 1,536 / 11,240</small></th>
+              <td class="lead">12.61%</td>
+              <td class="lead">13.67%</td>
+              <td class="lift-win">+8.4%</td>
+              <td>96.2%</td>
+              <td class="verdict-cell"><span class="chip win">Significant</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Orders <small>checked-out sessions</small></th>
+              <td>742</td>
+              <td>811</td>
+              <td class="lift-win">+9.3%</td>
+              <td>98.1%</td>
+              <td class="verdict-cell"><span class="chip win">Significant</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Revenue per session <small>total revenue &divide; sessions</small></th>
+              <td>₹61.40</td>
+              <td>₹63.10</td>
+              <td class="lift-win">+2.8%</td>
+              <td>91.7%</td>
+              <td class="verdict-cell"><span class="chip flat">Trending</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Bundle attach rate <small>kits &divide; orders containing any kit-eligible SKU</small></th>
+              <td>18.9%</td>
+              <td>31.4%</td>
+              <td class="lift-win">+66.1%</td>
+              <td>99.8%</td>
+              <td class="verdict-cell"><span class="chip win">Significant</span></td>
+            </tr>
+            <tr class="group-guardrail">
+              <th scope="row">AOV <small>guardrail &middot; tolerance &minus;3%</small></th>
+              <td>₹1,860</td>
+              <td>₹1,838</td>
+              <td class="lift-loss">&minus;1.2%</td>
+              <td>88.4%</td>
+              <td class="verdict-cell"><span class="chip flat">Within tolerance</span></td>
+            </tr>
+            <tr>
+              <th scope="row">Bounce rate <small>guardrail &middot; tolerance +2 pp</small></th>
+              <td>38.2%</td>
+              <td>37.9%</td>
+              <td class="lift-flat">&minus;0.3 pp</td>
+              <td>&mdash;</td>
+              <td class="verdict-cell"><span class="chip flat">Neutral</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== LIFT CHART ==================== -->
+  <section aria-labelledby="h-chart">
+    <div class="wrap">
+      <h2 id="h-chart">The primary result, drawn honestly
+        <span class="h2-note">Daily relative lift in add-to-cart rate, Variant B vs A, with the running 95% confidence band.</span>
+      </h2>
+      <div class="chart-panel">
+        <div class="legend" aria-hidden="true">
+          <span><span class="swatch ci"></span> Running 95% CI</span>
+          <span><span class="swatch line"></span> Significance threshold (+5.0% MDE floor)</span>
+        </div>
+        <svg viewBox="0 0 720 300" role="img" aria-label="Line chart of daily relative lift in add-to-cart rate over 14 days. The point estimate rises quickly, reaching +7.4 percent by day 5 and settling between +8.1 and +8.7 percent for the last nine days. The confidence interval starts wide and straddles zero, then narrows as sessions accumulate; from around day 12 its lower edge stays above zero, which is how the test ended at 96.2 percent confidence.">
+          <!-- gridlines & y labels (scale: y = 175 - 9%lift) -->
+          <g font-family="Libre Franklin, sans-serif" font-size="11" fill="#5A6169" class="num">
+            <line x1="56" y1="40"  x2="700" y2="40"  stroke="#EDEDE9"/><text x="48" y="44"  text-anchor="end">+15%</text>
+            <line x1="56" y1="85"  x2="700" y2="85"  stroke="#EDEDE9"/><text x="48" y="89"  text-anchor="end">+10%</text>
+            <line x1="56" y1="130" x2="700" y2="130" stroke="#EDEDE9"/><text x="48" y="134" text-anchor="end">+5%</text>
+            <line x1="56" y1="175" x2="700" y2="175" stroke="#D9D9D3"/><text x="48" y="179" text-anchor="end">0%</text>
+            <line x1="56" y1="220" x2="700" y2="220" stroke="#EDEDE9"/><text x="48" y="224" text-anchor="end">&minus;5%</text>
+            <line x1="56" y1="265" x2="700" y2="265" stroke="#EDEDE9"/><text x="48" y="269" text-anchor="end">&minus;10%</text>
+          </g>
+          <!-- significance threshold line: +5% MDE floor -->
+          <line x1="56" y1="130" x2="700" y2="130" stroke="#3E454D" stroke-width="1.5" stroke-dasharray="6 5"/>
+          <text x="62" y="122" font-family="Libre Franklin, sans-serif" font-size="10.5" font-weight="600" fill="#3E454D" letter-spacing="0.5">MDE FLOOR +5.0%</text>
+          <!-- zero reference -->
+          <line x1="56" y1="175" x2="700" y2="175" stroke="#8A8A84" stroke-width="1"/>
+          <!-- CI band: wide early, narrows late; lower edge stays above zero from day 8 -->
+          <path d="M56,240 L106,212 L156,190 L206,172 L256,160 L306,150 L356,143 L406,137 L456,133 L506,130 L556,127 L606,125 L656,124 L700,123
+                   L700,159 L656,160.6 L606,162.5 L556,164.4 L506,166 L456,168 L406,170 L356,172.5 L306,175.4 L256,179 L206,183 L156,187.6 L106,192.7 L56,200 Z"
+                fill="rgba(19,41,75,0.13)" stroke="rgba(19,41,75,0.30)" stroke-width="1"/>
+          <!-- daily lift line: day1..day14, x step 49.5 from 56; ends +8.4 (y=112.6) -->
+          <path d="M56,168 L105.5,148 L155,134 L204.6,126.5 L254.1,121.5 L303.6,118.5 L353.2,116.5 L402.7,115 L452.3,114 L501.8,113.2 L551.4,112.8 L600.9,112.5 L650.5,112.7 L700,112.6"
+                fill="none" stroke="#13294B" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+          <!-- endpoint marker + callout (inside band, left of the line's end) -->
+          <circle cx="700" cy="112.6" r="4.5" fill="#13294B"/>
+          <g>
+            <rect x="540" y="126" width="152" height="38" rx="2" fill="#13294B"/>
+            <text x="616" y="141" font-family="Libre Franklin, sans-serif" font-size="10" font-weight="600" fill="#9FB0C7" text-anchor="middle" letter-spacing="0.5">DAY 14 · FINAL</text>
+            <text x="616" y="156" font-family="Libre Franklin, sans-serif" font-size="12" font-weight="800" fill="#FFFFFF" text-anchor="middle" class="num">+8.4% lift</text>
+          </g>
+          <!-- x labels: dates -->
+          <g font-family="Libre Franklin, sans-serif" font-size="10.5" fill="#5A6169" class="num">
+            <text x="56"  y="288" text-anchor="start">18 Oct</text>
+            <text x="204.6" y="288" text-anchor="middle">22 Oct</text>
+            <text x="402.7" y="288" text-anchor="middle">27 Oct</text>
+            <text x="700" y="288" text-anchor="end">31 Oct</text>
+          </g>
+          <!-- x labels: day ticks -->
+          <g font-family="Libre Franklin, sans-serif" font-size="9.5" fill="#8A8A84" class="num">
+            <text x="56" y="276" text-anchor="start">D1</text>
+            <text x="204.6" y="276" text-anchor="middle">D5</text>
+            <text x="402.7" y="276" text-anchor="middle">D10</text>
+            <text x="700" y="276" text-anchor="end">D14</text>
+          </g>
+        </svg>
+        <p class="chart-caption"><b>How to read it:</b> the band is the honest uncertainty. Early days it straddles zero &mdash; no signal yet, and anyone reading lift on day 3 is reading noise. By day 12 the band clears zero and stays clear. We did not stop the test when the line looked good; the 14-day runtime was fixed before launch, and the final +8.4% at 96.2% confidence is what that discipline bought.</p>
+      </div>
+
+      <div class="adequacy">
+        <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+          <circle cx="11" cy="11" r="10" fill="none" stroke="#13294B" stroke-width="1.5"/>
+          <line x1="11" y1="6" x2="11" y2="12.5" stroke="#13294B" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="11" cy="16" r="1.3" fill="#13294B"/>
+        </svg>
+        <p class="num"><b>Sample-size adequacy.</b> The pre-launch power calculation called for 9,150 sessions per arm to detect +5% relative at 80% power &mdash; rounded up to a 10,000-session floor for weekday/weekend balance. We ran <b>11,240 per arm</b>, 123% of the requirement, and stopped on the fixed calendar, not on a peek. No sequential-testing correction was needed because the success rule was evaluated once, at the end.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== WHAT'S NEXT ==================== -->
+  <section aria-labelledby="h-next">
+    <div class="wrap">
+      <h2 id="h-next">What&rsquo;s next
+        <span class="h2-note">Variant B goes to 100% on 22 Nov 2025. Two follow-ups queued; one sibling idea died in review, with numbers.</span>
+      </h2>
+      <div class="next-grid">
+        <div class="next-col">
+          <h3>Queued follow-ups</h3>
+          <ul>
+            <li>
+              <b><span class="id num">EXP-2025-0151</span> &mdash; Bundle position &times; savings framing</b>
+              Now that position works, test the copy: absolute savings (&ldquo;save ₹330&rdquo;) vs percentage (&ldquo;save 18%&rdquo;) inside the moved block. Est. 8,400 sessions/arm, 10 days.
+            </li>
+            <li>
+              <b><span class="id num">EXP-2025-0153</span> &mdash; AOV recovery: kit-anchored upsell at cart</b>
+              The &minus;1.2% AOV dip suggests shoppers who take the kit skip the premium single SKU. Test a &ldquo;add the travel balm&rdquo; step in cart to claw it back. Est. 9,000 sessions/arm, 12 days.
+            </li>
+          </ul>
+        </div>
+        <div class="next-col">
+          <h3>Killed in review</h3>
+          <ul>
+            <li class="killed">
+              <b>Sticky &ldquo;Add kit&rdquo; bar on scroll <span class="status-killed">KILLED</span></b>
+              The sibling idea: a persistent bottom bar carrying the kit CTA on every scroll position. Killed before build &mdash; on a 390px viewport the bar covers 11% of screen height and the PDP already has a sticky variant CTA; heatmaps showed 71% of add-to-carts fire in the top 40% of the page, so a bottom bar protects attention nobody loses. Also: two mobile sticky CTAs invite double-taps on the same add event. Revisit only if post-ship scroll depth data says attention is leaking below the fold.
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- ============ SIGN-OFF ============ -->
+      <div class="signoff">
+        <div>
+          <div class="line-item">
+            <b>Rohit Kulkarni — CRO Lead, Tech it!</b>
+            Analysis, statistics and verdict owned end-to-end. Experiment registry: EXP-2025-0142, locked 12 Oct 2025.
+          </div>
+          <div class="line-item">
+            <b>Deployment</b>
+            Variant B promoted to 100% of PDP traffic on 22 Nov 2025 via Shopify theme section flag. Control retained 7 days as a holdback for lagged-effect monitoring.
+          </div>
+        </div>
+        <div>
+          <div class="signature">Rohit Kulkarni</div>
+          <div class="sig-meta num">Signed 21 Nov 2025 &middot; Report v1.0 &middot; Data: store analytics + experiment platform export</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="colophon">
+  <div class="wrap">
+    <span>EXP-2025-0142 &middot; Northbound Grooming Co. &middot; 18&ndash;31 Oct 2025 &middot; 22,480 sessions total</span>
+    <span>Nothing ships on vibes.</span>
+  </div>
+</footer>
+
+</body>
+</html>

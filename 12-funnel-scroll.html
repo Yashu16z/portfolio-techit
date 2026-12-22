@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Funnel, scroll by scroll — Yash Srivastava</title>
+<meta name="description" content="A scroll-driven case narrative: a D2C funnel arrives, leaks, gets fixed, and proves it. Concept work by Yash Srivastava for Tech it!.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600&family=Spectral:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sc-canvas:     #0C0A08;
+  --sc-surface:    #171310;
+  --sc-ink:        #F2EDE4;
+  --sc-ink-soft:   #A79C8C;
+  --sc-accent:     #FF6A2B;
+  --sc-accent-ink: #14100C;
+  --sc-hairline:        color-mix(in oklab, var(--sc-ink) 12%, transparent);
+  --sc-font-display: "Sora", system-ui, sans-serif;
+  --sc-font-text:    "Spectral", Georgia, serif;
+  --sc-font-mono:    "IBM Plex Mono", ui-monospace, monospace;
+  --sc-t-base: clamp(1rem, 0.96rem + 0.22vw, 1.125rem);
+  --sc-t-lg: clamp(1.2rem, 1.1rem + 0.5vw, 1.5rem);
+  --sc-t-xl: clamp(1.6rem, 1.35rem + 1.2vw, 2.25rem);
+  --sc-section: clamp(4.5rem, 9vw, 11rem);
+  --sc-gutter:  clamp(1.25rem, 5vw, 5.5rem);
+  --sc-maxw:    82rem;
+  --sc-measure: 62ch;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--sc-canvas);
+  color:var(--sc-ink);
+  font-family:var(--sc-font-text);
+  font-size:var(--sc-t-base);
+  line-height:1.66;
+}
+::selection{background:var(--sc-accent);color:var(--sc-accent-ink)}
+a{color:inherit;text-decoration:thickness 1px;text-underline-offset:0.22em}
+
+.sc-display{font-family:var(--sc-font-display);font-weight:500;line-height:1.0;margin:0}
+.sc-display--xl{font-size:var(--sc-t-xl-4xl)}
+.sc-display--lg{font-size:var(--sc-t-xl-3xl)}
+.sc-display--md{font-size:var(--sc-t-xl-2xl);letter-spacing:-0.02em}
+.sc-lede{font-size:var(--sc-t-lg);max-width:46ch;margin:0}
+.sc-body{max-width:var(--sc-measure);color:var(--sc-ink-soft);margin:0}
+.sc-label{font-family:var(--sc-font-mono);font-size:0.75rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--sc-ink-soft);margin:0}
+.sc-num{font-family:var(--sc-font-mono);font-variant-numeric:tabular-nums;color:var(--sc-accent)}
+
+.wrap{width:100%;max-width:var(--sc-maxw);margin:0 auto;padding:0 var(--sc-gutter)}
+.section{padding-block:var(--sc-section)}
+
+.hero{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:end;
+  padding-bottom:4rem;
+}
+.hero h1{font-size:var(--sc-display--xl);margin-bottom:1rem}
+.hero p{color:var(--sc-ink-soft);max-width:52ch}
+
+.leaks{
+  min-height:100vh;
+  display:grid;
+  grid-template-columns:1.2fr 0.8fr;
+  align-items:center;
+  gap:3rem;
+  padding-bottom:4rem;
+}
+.leak-item{color:var(--sc-ink-soft)}
+.leak-item .sc-num{color:var(--sc-accent);font-size:var(--sc-t-lg)}
+
+.fix{
+  min-height:100vh;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  gap:3rem;
+  padding-bottom:4rem;
+}
+.phone{
+  width:min(280px,45vw);
+  aspect-ratio:9/17;
+  border:1px solid var(--sc-hairline);
+  border-radius:22px;
+  background:#171310;
+  box-shadow:0 4px 12px rgba(0,0,0,0.3);
+  padding:1.5rem;
+}
+
+.verdict{
+  min-height:100vh;
+  padding-bottom:4rem;
+}
+.verdict .percent{font-size:10rem;font-weight:700;color:var(--sc-accent);line-height:0.9}
+.verdict .explanation{color:var(--sc-ink-soft);max-width:52ch}
+
+.system{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:2rem;
+}
+.tiles{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:1.5rem;
+  width:100%;
+  max-width:1200px;
+}
+.tile{
+  background:var(--sc-surface);
+  border-radius:12px;
+  padding:1.5rem;
+  border:1px solid var(--sc-hairline);
+}
+.tile h3{margin:0 00.5rem;font-size:1.1rem;color:var(--sc-ink)}
+.tile p{margin:0;font-size:0.85rem;color:var(--sc-ink-soft)}
+.chip{
+  display:inline-block;
+  padding:0.25em 0.75em;
+  font-size:0.65rem;
+  font-weight:600;
+  text-transform:uppercase;
+  color:var(--sc-accent);
+  background:rgba(255,106,43,0.1);
+  border-radius:999px;
+  margin-bottom:0.75rem;
+}
+
+@media (max-width: 860px) {
+  .leaks{grid-template-columns:1fr;align-content:center}
+  .fix{grid-template-columns:1fr;gap:2rem}
+}
+</style>
+</head>
+<body>
+  <!-- ACT 1: The Arrival -->
+  <section class="hero section" id="act1">
+    <div class="wrap">
+      <h1 class="sc-display sc-display--xl">Traffic arrives.<br>Most of it leaves.</h1>
+      <p class="sc-lede">This is what a D2C funnel looks like when you walk it instead of reading it. One store. One leak. One fix that held.</p>
+      <p class="sc-label" style="margin-top:2rem"><span class="sc-num">12,480</span> sessions &middot; <span class="sc-num">214</span> out the bottom</p>
+    </div>
+  </section>
+
+  <!-- ACT 2: The Leak -->
+  <section class="leaks section" id="act2">
+    <div class="wrap">
+      <div>
+        <h2 class="sc-display sc-display--lg">Three leaks. One funnel.</h2>
+        <p class="sc-lede">All three are design problems, not traffic problems.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:1.5rem">
+        <div class="leak-item">
+          <span class="sc-num">40% leave</span>
+          <p>The product page decides. They bounce before the button.</p>
+        </div>
+        <div class="leak-item">
+          <span class="sc-num">61% never reach</span>
+          <p>Checkout. Shipping shock kills most carts.</p>
+        </div>
+        <div class="leak-item">
+          <span class="sc-num">3 of 4 payments</span>
+          <p>Fail on mobile wallets. The rest never try twice.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACT 3: The Fix -->
+  <section class="fix section" id="act3">
+    <div class="wrap">
+      <div class="phone">
+        <div style="flex:1;background:radial-gradient(80% 60% at 30% 25%, #3A2A1C 0%, #241A12 70%);border-radius:10px;margin-bottom:1rem"></div>
+        <div style="height:9px;background:rgba(242,237,228,0.16);border-radius:4px"></div>
+        <div style="height:9px;width:55%;background:rgba(242,237,228,0.16);border-radius:4px;margin-top:0.5rem"></div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:1rem">
+          <b>₹1,299</b>
+          <b style="color:var(--sc-accent)">Bundle: 2 for ₹2,199</b>
+        </div>
+        <div style="margin-top:1.5rem;padding:0.75rem 1.5rem;background:var(--sc-accent);color:var(--sc-accent-ink);font-family:var(--sc-font-mono);font-size:0.8rem;font-weight:600;text-align:center;border-radius:8px">Add to cart &middot; Free shipping</div>
+      </div>
+      <div>
+        <h2 class="sc-display sc-display--lg">One screen. One change.</h2>
+        <p class="sc-body">The add-to-cart button lived below the fold, under three accordions nobody opened. We pinned it, named the shipping promise on it. Nothing else changed.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACT 4: The Evidence -->
+  <section class="verdict section" id="act4">
+    <div class="wrap">
+      <div class="verdict">
+        <div class="percent">8.4%</div>
+        <div>
+          <p class="sc-lede">Add to cart, variant B vs A &middot; 14 days &middot; 96% confidence</p>
+          <p class="sc-body">The number moved, and the chart says why. AOV dipped 1.2% against the guardrail: inside tolerance, logged, watched.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACT 5: The System -->
+  <section class="system section" id="act5">
+    <div class="wrap">
+      <h2 class="sc-display sc-display--lg">One decision, shipped as a token.</h2>
+      <p class="sc-lede" style="max-width:60ch">Every surface that touched the fix inherits it: theme, email, audit sheet, report. That is what keeps a store honest across a hundred variants.</p>
+
+      <div class="tiles">
+        <div class="tile">
+          <span class="chip">Theme</span>
+          <h3>Storefront</h3>
+          <p>Sticky add-to-cart, bundle framing, trust row. The PDP the fix landed on.</p>
+        </div>
+        <div class="tile">
+          <span class="chip">Checkout</span>
+          <h3>Cart to pay</h3>
+          <p>Express pay above the form, pin-code serviceability inline, savings anchored before the total.</p>
+        </div>
+        <div class="tile">
+          <span class="chip">Email</span>
+          <h3>Lifecycle</h3>
+          <p>Cart, shipping, refill. One voice, one CTA per message, timing from the usage window.</p>
+        </div>
+        <div class="tile">
+          <span class="chip">System</span>
+          <h3>Tokens</h3>
+          <p>Color, type, spacing as variables. The accent owns the action, never the confetti.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Close -->
+  <footer style="padding:2rem 0;border-top:1px solid color-mix(in oklab, var(--sc-ink) 12%, transparent)">
+    <div class="wrap" style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap">
+      <a href="index.html" style="color:var(--sc-ink-soft);">← Back to portfolio</a>
+      <span style="color:var(--sc-ink-soft);">yash.srivastava@example.com</span>
+    </div>
+    <p style="margin-top:1.5rem;color:var(--sc-ink-soft);font-size:0.85rem">&copy; 2026 Yash Srivastava | Concept work. Numbers are hypotheses until tested.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Techit Insights — The Man Company</title>
+<meta name="description" content="CRO analytics dashboard for D2C brands. Traffic in, predictable revenue out.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75,400;75,500;75,600;125,600;125,700&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0F100C;
+    --panel:#15160F;
+    --raised:#1B1D14;
+    --line:#2A2C20;
+    --line-soft:#22241A;
+    --text:#EDECE2;
+    --dim:#A6A693;
+    --faint:#75755F;
+    --accent:#FF5C1F;
+    --accent-ink:#160902;
+    --accent-dim:rgba(255,92,31,.14);
+    --up:#7DE0A6;
+    --up-dim:rgba(125,224,166,.12);
+    --down:#F2726B;
+    --down-dim:rgba(242,114,107,.12);
+    --run:#FFC24B;
+    --run-dim:rgba(255,194,75,.12);
+    --sans:"Archivo",system-ui,sans-serif;
+    --mono:"Roboto Mono",ui-monospace,monospace;
+    --r:6px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{color-scheme:dark}
+  body{
+    background:var(--bg);color:var(--text);
+    font-family:var(--sans);font-size:14px;line-height:1.45;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--accent);color:var(--accent-ink)}
+  ::-webkit-scrollbar{height:10px;width:10px}
+  ::-webkit-scrollbar-thumb{background:var(--line);border-radius:5px}
+  ::-webkit-scrollbar-track{background:transparent}
+  a{color:inherit}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+  .num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+  .up{color:var(--up)} .down{color:var(--down)}
+
+  .app{display:grid;grid-template-columns:236px 1fr;min-height:100vh}
+
+  /* ---------- sidebar ---------- */
+  .side{
+    border-right:1px solid var(--line);padding:20px 14px;
+    display:flex;flex-direction:column;gap:26px;
+    position:sticky;top:0;height:100vh;overflow-y:auto;
+  }
+  .wordmark{display:flex;align-items:baseline;gap:2px;padding:0 8px;text-decoration:none}
+  .wordmark b{
+    font-weight:700;font-stretch:125%;font-size:17px;letter-spacing:-.01em;
+  }
+  .wordmark span{font-weight:600;font-stretch:75%;font-size:12px;color:var(--accent);letter-spacing:.08em;text-transform:uppercase}
+  .nav{display:flex;flex-direction:column;gap:2px}
+  .nav a{
+    display:flex;align-items:center;gap:11px;padding:8px 10px;border-radius:var(--r);
+    text-decoration:none;color:var(--dim);font-weight:500;font-size:13.5px;
+  }
+  .nav a svg{flex:none;stroke:currentColor}
+  .nav a:hover{color:var(--text);background:var(--raised)}
+  .nav a[aria-current="page"]{background:var(--accent-dim);color:var(--text)}
+  .nav a[aria-current="page"] svg{stroke:var(--accent)}
+  .nav .badge{
+    margin-left:auto;font-family:var(--mono);font-size:10.5px;
+    background:var(--accent);color:var(--accent-ink);border-radius:8px;padding:1px 6px;font-weight:700;
+  }
+  .side-foot{margin-top:auto;display:flex;flex-direction:column;gap:14px}
+  .perf-card{border:1px solid var(--line);border-radius:var(--r);padding:12px;background:var(--panel)}
+  .perf-card h3{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);margin-bottom:10px}
+  .meter{margin-bottom:10px}
+  .meter:last-child{margin-bottom:0}
+  .meter .row{display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px}
+  .meter .row b{font-family:var(--mono);font-weight:500;font-size:11.5px}
+  .meter .track{height:3px;background:var(--line-soft);border-radius:2px;overflow:hidden}
+  .meter .fill{height:100%;background:var(--up);border-radius:2px}
+  .side-tag{font-size:11.5px;color:var(--faint);padding:0 8px;line-height:1.5}
+  .side-tag em{font-style:normal;color:var(--dim)}
+
+  /* ---------- main ---------- */
+  .main{min-width:0;display:flex;flex-direction:column}
+  .topbar{
+    display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+    padding:14px 28px;border-bottom:1px solid var(--line);
+    position:sticky;top:0;background:var(--bg);z-index:5;
+  }
+  .topbar h1{font-size:17px;font-weight:600;letter-spacing:-.01em}
+  .topbar .store-sub{font-size:12px;color:var(--faint)}
+  .topbar .spacer{flex:1}
+  .sync{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--dim)}
+  .pulse{width:7px;height:7px;border-radius:50%;background:var(--up);position:relative;flex:none}
+  .pulse::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:1px solid var(--up);opacity:0;animation:ping 2.4s ease-out infinite}
+  @keyframes ping{0%{transform:scale(.4);opacity:.9}70%,100%{transform:scale(1.4);opacity:0}}
+
+  .seg{display:flex;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+  .seg button{padding:6px 13px;font-size:12.5px;font-weight:500;color:var(--dim)}
+  .seg button[aria-pressed="true"]{background:var(--raised);color:var(--text)}
+  .seg button + button{border-left:1px solid var(--line)}
+  .btn-ghost{border:1px solid var(--line);border-radius:var(--r);padding:6px 13px;font-size:12.5px;font-weight:500;color:var(--dim)}
+  .btn-ghost:hover{color:var(--text);border-color:var(--faint)}
+
+  .content{padding:24px 28px 40px;display:flex;flex-direction:column;gap:22px;max-width:1240px;width:100%}
+
+  /* ---------- KPI strip ---------- */
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:var(--r);background:var(--panel);overflow:hidden}
+  .kpi{padding:16px 18px 14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+  .kpi + .kpi{border-left:1px solid var(--line)}
+  .kpi .lbl{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--faint)}
+  .kpi .val{font-family:var(--mono);font-size:26px;font-weight:500;letter-spacing:-.02em;line-height:1}
+  .kpi .val small{font-size:15px;color:var(--dim);font-weight:400}
+  .kpi .foot{display:flex;align-items:center;gap:10px;margin-top:auto}
+  .delta{
+    display:inline-flex;align-items:center;gap:4px;font-family:var(--mono);font-size:11.5px;font-weight:700;
+    padding:2px 7px;border-radius:4px;white-space:nowrap;
+  }
+  .delta.pos{color:var(--up);background:var(--up-dim)}
+  .delta.neg{color:var(--down);background:var(--down-dim)}
+  .delta svg{flex:none}
+  .kpi .spark{flex:1;min-width:40px;height:26px;color:var(--up);opacity:.55}
+  .kpi .spark svg{display:block;width:100%;height:100%}
+  .kpi .vs{font-size:11px;color:var(--faint);white-space:nowrap}
+
+  /* ---------- panel scaffolding ---------- */
+  .panel{border:1px solid var(--line);border-radius:var(--r);background:var(--panel)}
+  .panel-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;padding:16px 18px 0}
+  .panel-head h2{font-size:15px;font-weight:600;letter-spacing:-.01em}
+  .panel-head .sub{font-size:12px;color:var(--faint)}
+  .panel-head .spacer{flex:1}
+
+  /* ---------- revenue chart ---------- */
+  .rev-wrap{padding:10px 18px 16px}
+  .rev-meta{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;padding:6px 0 12px}
+  .rev-meta .big{font-family:var(--mono);font-size:30px;font-weight:500;letter-spacing:-.02em}
+  .rev-meta .note{font-size:12px;color:var(--dim)}
+  .legend{display:flex;gap:16px;font-size:11.5px;color:var(--dim);margin-left:auto;align-items:center}
+  .legend i{display:inline-block;width:14px;height:0;border-top:2px solid var(--accent);vertical-align:middle;margin-right:6px}
+  .legend i.dash{border-top-style:dashed;border-color:var(--faint)}
+  #rev-chart{display:block;width:100%;height:auto}
+  .anno-label{font-family:var(--mono);font-size:10.5px;fill:var(--run)}
+
+  /* ---------- two-col: funnel + note ---------- */
+  .grid2{display:grid;grid-template-columns:1.9fr 1fr;gap:22px;align-items:stretch}
+
+  /* funnel */
+  .chip{
+    display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:11px;font-weight:700;
+    letter-spacing:.02em;padding:3px 9px;border-radius:4px;text-transform:uppercase;white-space:nowrap;
+  }
+  .chip .dot{width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+  .chip.live{color:var(--run);background:var(--run-dim)}
+  .chip.live .dot{animation:blink 1.6s ease-in-out infinite}
+  @keyframes blink{50%{opacity:.25}}
+  .chip.shipped{color:var(--up);background:var(--up-dim)}
+  .chip.reading{color:var(--accent);background:var(--accent-dim)}
+  .chip.queued{color:var(--dim);background:var(--raised)}
+  .chip.killed{color:var(--down);background:var(--down-dim)}
+
+  .funnel{display:grid;grid-template-columns:1fr 34px 1fr 34px 1fr 34px 1fr;align-items:end;gap:0 0;padding:18px 18px 6px}
+  .fstage{display:flex;flex-direction:column;gap:8px;min-width:0}
+  .fstage .fbar{height:96px;border-radius:3px 3px 0 0;background:var(--raised);position:relative;overflow:hidden}
+  .fstage .fbar i{
+    position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,rgba(255,92,31,.85),rgba(255,92,31,.45));
+    transform:scaleY(0);transform-origin:bottom;transition:transform .7s cubic-bezier(.16,1,.3,1);
+  }
+  .fstage:last-child .fbar i{background:linear-gradient(180deg,var(--accent),rgba(255,92,31,.5))}
+  .fstage .fnum{font-family:var(--mono);font-size:17px;font-weight:500;letter-spacing:-.01em}
+  .fstage .flbl{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+  .fstage .fpct{font-size:11.5px;color:var(--dim);font-family:var(--mono)}
+  .fconn{align-self:center;display:flex;flex-direction:column;align-items:center;gap:3px;padding-bottom:58px}
+  .fconn svg{stroke:var(--faint)}
+  .fconn b{font-family:var(--mono);font-size:11px;font-weight:500;color:var(--down)}
+  .funnel-note{padding:8px 18px 16px;font-size:12px;color:var(--dim);border-top:1px dashed var(--line);margin:10px 18px 0;padding:12px 0 0}
+  .funnel-note b{color:var(--text);font-weight:600}
+
+  /* analyst note */
+  .note-card{display:flex;flex-direction:column}
+  .note-body{padding:16px 18px;font-size:13.5px;line-height:1.6;color:var(--dim);flex:1}
+  .note-body strong{color:var(--text);font-weight:600}
+  .note-body .stat{font-family:var(--mono);color:var(--up);font-weight:500}
+  .note-foot{border-top:1px solid var(--line-soft);padding:12px 18px;display:flex;align-items:center;gap:12px}
+  .avatar{
+    width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;
+    background:var(--accent-dim);color:var(--accent);font-weight:700;font-size:11px;letter-spacing:.03em;
+    border:1px solid rgba(255,92,31,.3);
+  }
+  .note-foot .who{font-size:12.5px;line-height:1.3}
+  .note-foot .who span{display:block;color:var(--faint);font-size:11px}
+  .flag-btn{
+    margin-left:auto;border:1px solid var(--line);border-radius:var(--r);padding:5px 11px;
+    font-size:12px;font-weight:500;color:var(--dim);white-space:nowrap;
+  }
+  .flag-btn:hover{color:var(--text);border-color:var(--faint)}
+  .flag-btn[aria-pressed="true"]{color:var(--up);border-color:rgba(125,224,166,.35);background:var(--up-dim)}
+
+  /* ---------- experiments table ---------- */
+  .tbl-wrap{overflow-x:auto;padding:6px 4px 4px}
+  table{border-collapse:collapse;width:100%;min-width:760px}
+  caption{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  th{
+    text-align:left;font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);
+    padding:12px 14px;border-bottom:1px solid var(--line);white-space:nowrap;
+  }
+  td{padding:13px 14px;border-bottom:1px solid var(--line-soft);vertical-align:middle;font-size:13px}
+  tbody tr:last-child td{border-bottom:0}
+  tbody tr{transition:background .12s}
+  tbody tr:hover{background:var(--raised)}
+  td.exp{font-weight:600;max-width:260px}
+  td.exp small{display:block;font-weight:400;color:var(--faint);font-size:11.5px;margin-top:2px}
+  td.store{color:var(--dim);white-space:nowrap}
+  td.lift{font-family:var(--mono);font-weight:500;white-space:nowrap}
+  td.conf{font-family:var(--mono);white-space:nowrap}
+  .conf-bar{display:inline-block;vertical-align:middle;width:44px;height:3px;background:var(--line-soft);border-radius:2px;margin-right:8px;overflow:hidden}
+  .conf-bar i{display:block;height:100%;background:var(--accent);border-radius:2px}
+  .live-cell{font-family:var(--mono);font-size:12px;color:var(--run);white-space:nowrap}
+  .tbl-foot{padding:11px 18px;border-top:1px solid var(--line);font-size:11.5px;color:var(--faint);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+
+  .foot{padding:0 28px 26px;font-size:11.5px;color:var(--faint);display:flex;gap:10px;flex-wrap:wrap;max-width:1240px}
+  .foot b{color:var(--dim);font-weight:600}
+
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:1080px){
+    .grid2{grid-template-columns:1fr}
+    .kpis{grid-template-columns:repeat(2,1fr)}
+    .kpi:nth-child(3){border-left:0}
+    .kpi:nth-child(n+3){border-top:1px solid var(--line)}
+  }
+  @media (max-width:860px){
+    .app{grid-template-columns:1fr}
+    .side{
+      position:static;height:auto;flex-direction:row;align-items:center;gap:18px;
+      border-right:0;border-bottom:1px solid var(--line);padding:12px 16px;overflow-x:auto;
+    }
+    .nav{flex-direction:row;gap:4px}
+    .nav a{padding:7px 10px;white-space:nowrap}
+    .nav .badge{margin-left:6px}
+    .nav a span{display:none}
+    .nav a{gap:0}
+    .nav a svg + span{display:none}
+    .side-foot{display:none}
+    .topbar{padding:12px 16px}
+    .content{padding:18px 16px 32px}
+    .foot{padding:0 16px 22px}
+  }
+  @media (max-width:560px){
+    .kpis{grid-template-columns:1fr 1fr}
+    .kpi .val{font-size:21px}
+    .funnel{grid-template-columns:1fr 24px 1fr 24px 1fr 24px 1fr;padding:14px 14px 6px}
+    .fstage .fbar{height:70px}
+    .fstage .fnum{font-size:13px}
+    .fconn{padding-bottom:44px}
+    .fconn b{font-size:10px}
+    .rev-meta .big{font-size:24px}
+    .legend{margin-left:0;width:100%}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .fstage .fbar i{transform:scaleY(1)!important}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <aside class="side" aria-label="Primary">
+    <a class="wordmark" href="#" aria-label="Techit Insights home"><b>Techit</b><span>Insights</span></a>
+    <nav class="nav" aria-label="Dashboard sections">
+      <a href="#" aria-current="page"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke-width="1.5" aria-hidden="true"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg><span>Overview</span></a>
+      <a href="#"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke-width="1.5" aria-hidden="true"><path d="M2 8h3l2-5 2 10 2-5h3"/></svg><span>Experiments</span></a>
+      <a href="#"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke-width="1.5" aria-hidden="true"><path d="M3 13V7M8 13V3M13 13V9"/></svg><span>Funnels</span></a>
+      <a href="#"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 4.5V8l2.5 1.5"/></svg><span>Audience</span></a>
+      <a href="#"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke-width="1.5" aria-hidden="true"><path d="M8 2.5 14 12H2L8 2.5Z"/><path d="M8 6.5v2.5M8 10.8v.2"/></svg><span>Alerts</span><span class="badge">2</span></a>
+      <a href="#"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="2.5"/><path d="M13 8a5 5 0 0 0-.1-1l1.4-1.1-1.4-2.4-1.7.7a5 5 0 0 0-1.7-1L9.2 1h-2.8L6.1 3.2a5 5 0 0 0-1.7 1l-1.7-.7L1.3 5.9 2.7 7a5 5 0 0 0 0 2l-1.4 1.1 1.4 2.4 1.7-.7a5 5 0 0 0 1.7 1l.3 2.2h2.8l.3-2.2a5 5 0 0 0 1.7-1l1.7.7 1.4-2.4L12.9 9a5 5 0 0 0 .1-1Z"/></svg><span>Settings</span></a>
+    </nav>
+    <div class="side-foot">
+      <div class="perf-card" aria-label="Web performance, current month">
+        <h3>Web perf · Dec</h3>
+        <div class="meter">
+          <div class="row"><span>LCP mobile</span><b class="up" id="lcp-val">1.9s</b></div>
+          <div class="track"><div class="fill" style="width:76%"></div></div>
+        </div>
+        <div class="meter">
+          <div class="row"><span>CLS</span><b class="up">0.04</b></div>
+          <div class="track"><div class="fill" style="width:88%"></div></div>
+        </div>
+        <div class="meter">
+          <div class="row"><span>vs. baseline</span><b class="up">+60%</b></div>
+          <div class="track"><div class="fill" style="width:60%"></div></div>
+        </div>
+      </div>
+      <p class="side-tag"><em>Growth isn't luck.</em><br>Turn your traffic into predictable revenue.</p>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div>
+        <h1>The Man Company</h1>
+        <div class="store-sub">Shopify Plus · ManCo growth engagement · wk 14</div>
+      </div>
+      <div class="spacer"></div>
+      <div class="sync"><span class="pulse" aria-hidden="true"></span>Synced 9:41 AM IST</div>
+      <div class="seg" role="group" aria-label="Date range">
+        <button type="button" data-range="7d" aria-pressed="false">7D</button>
+        <button type="button" data-range="30d" aria-pressed="true">30D</button>
+      </div>
+      <button class="btn-ghost" type="button" id="export-btn">Export CSV</button>
+    </header>
+
+    <main class="content">
+
+      <!-- KPI strip -->
+      <section class="kpis" aria-label="Key metrics">
+        <div class="kpi">
+          <div class="lbl">Conversion rate</div>
+          <div class="val" id="k-cvr">3.1<small>%</small></div>
+          <div class="foot">
+            <span class="delta pos" id="d-cvr">0.4 pts</span>
+            <span class="spark" id="s-cvr" aria-hidden="true"></span>
+          </div>
+        </div>
+        <div class="kpi">
+          <div class="lbl">AOV</div>
+          <div class="val" id="k-aov">₹1,284</div>
+          <div class="foot">
+            <span class="delta pos" id="d-aov">6.2%</span>
+            <span class="spark" id="s-aov" aria-hidden="true"></span>
+          </div>
+        </div>
+        <div class="kpi">
+          <div class="lbl">Revenue</div>
+          <div class="val" id="k-rev">₹1.24<small> Cr</small></div>
+          <div class="foot">
+            <span class="delta pos" id="d-rev">18.4%</span>
+            <span class="spark" id="s-rev" aria-hidden="true"></span>
+          </div>
+        </div>
+        <div class="kpi">
+          <div class="lbl">Repeat rate · 90d</div>
+          <div class="val" id="k-rep">31.8<small>%</small></div>
+          <div class="foot">
+            <span class="delta pos" id="d-rep">2.1 pts</span>
+            <span class="spark" id="s-rep" aria-hidden="true"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Revenue chart -->
+      <section class="panel" aria-labelledby="rev-h">
+        <div class="panel-head">
+          <h2 id="rev-h">Revenue, daily</h2>
+          <span class="sub">Gross merchandise value, all channels</span>
+        </div>
+        <div class="rev-wrap">
+          <div class="rev-meta">
+            <span class="big" id="rev-big">₹1.24 Cr</span>
+            <span class="note" id="rev-note">vs ₹1.05 Cr prior 30 days · <span class="up">+18.4%</span></span>
+            <div class="legend">
+              <span><i aria-hidden="true"></i>This period</span>
+              <span><i class="dash" aria-hidden="true"></i>Prior period avg</span>
+            </div>
+          </div>
+          <div id="rev-chart" role="img" aria-label="Line chart of daily revenue for the selected period, trending upward after the mid-December mobile rollout"></div>
+        </div>
+      </section>
+
+      <div class="grid2">
+        <!-- A/B funnel -->
+        <section class="panel" aria-labelledby="fun-h">
+          <div class="panel-head">
+            <h2 id="fun-h">PDP: sticky add-to-cart above fold</h2>
+            <span class="sub">EXP-241 · day 12 of 21</span>
+            <span class="spacer"></span>
+            <span class="chip live"><span class="dot" aria-hidden="true"></span>Running</span>
+          </div>
+          <div class="funnel" id="funnel" aria-label="Conversion funnel for the running experiment">
+            <!-- rendered by script -->
+          </div>
+          <p class="funnel-note">Checkout initiation is <b id="fn-headline">+92%</b> vs control. The variant holds the CTA in view on every scroll depth — mobile PDPs, 68% of traffic, are doing the heavy lifting.</p>
+        </section>
+
+        <!-- Analyst note -->
+        <section class="panel note-card" aria-labelledby="note-h">
+          <div class="panel-head"><h2 id="note-h">Note from your CRO lead</h2></div>
+          <div class="note-body">
+            <p><strong>Dec 16 — Arjun.</strong> Bundle CTA variant is winning on <strong>mobile only</strong> (ATC <span class="stat">+14.2%</span>; desktop flat at +0.8%). Next week we roll it site-wide on mobile and re-test the checkout progress bar — the Dec 9 result says the 3-step form is leaking intent at step 2.</p>
+            <p style="margin-top:10px">One thing I'd avoid: don't ship the discount-banner idea yet. Zero-result searches are up <span class="stat">65%</span> — fix the search synonym list first, it's cheaper and it converts better.</p>
+          </div>
+          <div class="note-foot">
+            <span class="avatar" aria-hidden="true">AR</span>
+            <span class="who">Arjun R.<span>CRO lead · ManCo account</span></span>
+            <button class="flag-btn" type="button" id="flag-btn" aria-pressed="false">Flag for review</button>
+          </div>
+        </section>
+      </div>
+
+      <!-- Experiments -->
+      <section class="panel" aria-labelledby="exp-h">
+        <div class="panel-head">
+          <h2 id="exp-h">Experiment queue</h2>
+          <span class="sub">Across managed stores · sorted by status</span>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <caption>Live and past CRO experiments with status, lift, and statistical confidence</caption>
+            <thead>
+              <tr>
+                <th scope="col">Experiment</th>
+                <th scope="col">Store</th>
+                <th scope="col">Hypothesis</th>
+                <th scope="col">Status</th>
+                <th scope="col">Lift</th>
+                <th scope="col">Confidence</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="exp">Sticky add-to-cart, above fold<small>EXP-241 · mobile PDP</small></td>
+                <td class="store">The Man Company</td>
+                <td>CTA in view at all scroll depths lifts add-to-cart ≥8%</td>
+                <td><span class="chip live"><span class="dot" aria-hidden="true"></span>Running</span></td>
+                <td class="lift live-cell" id="live-lift">+6.8% live</td>
+                <td class="conf"><span class="conf-bar" aria-hidden="true"><i style="width:81%"></i></span><span id="live-conf">81.2%</span></td>
+              </tr>
+              <tr>
+                <td class="exp">Checkout: 3-step progress indicator<small>EXP-237 · cart → pay</small></td>
+                <td class="store">BlaBliBlu</td>
+                <td>Visible progress reduces step-2 abandonment</td>
+                <td><span class="chip reading">Reading</span></td>
+                <td class="lift up">+4.1%</td>
+                <td class="conf"><span class="conf-bar" aria-hidden="true"><i style="width:63%"></i></span>63.0%</td>
+              </tr>
+              <tr>
+                <td class="exp">Free-shipping threshold ₹499 → ₹649<small>EXP-229 · banner + cart</small></td>
+                <td class="store">Neulife</td>
+                <td>Higher threshold raises AOV without hurting CVR</td>
+                <td><span class="chip reading">Reading</span></td>
+                <td class="lift up">AOV +7.9%</td>
+                <td class="conf"><span class="conf-bar" aria-hidden="true"><i style="width:71%"></i></span>71.4%</td>
+              </tr>
+              <tr>
+                <td class="exp">PDP: bundle CTA above fold<small>EXP-224 · desktop + mobile</small></td>
+                <td class="store">The Man Company</td>
+                <td>Bundle-first PDP lifts bundle attach ≥20%</td>
+                <td><span class="chip shipped">Shipped</span></td>
+                <td class="lift up">+13.0%</td>
+                <td class="conf">99.0% · closed</td>
+              </tr>
+              <tr>
+                <td class="exp">Search: synonym map for “beard oil / beard wash”<small>EXP-219 · search results</small></td>
+                <td class="store">The Man Company</td>
+                <td>Synonyms cut zero-result searches</td>
+                <td><span class="chip shipped">Shipped</span></td>
+                <td class="lift up">ZRS +65%</td>
+                <td class="conf">97.5% · closed</td>
+              </tr>
+              <tr>
+                <td class="exp">Cart drawer: subscribe-and-save nudge<small>EXP-242 · cart page</small></td>
+                <td class="store">Sorry Sugar</td>
+                <td>Nudge lifts repeat-purchase intent</td>
+                <td><span class="chip queued">Queued</span></td>
+                <td class="lift" style="color:var(--faint)">—</td>
+                <td class="conf" style="color:var(--faint)">starts Jan 3</td>
+              </tr>
+              <tr>
+                <td class="exp">Hero: video over static, homepage<small>EXP-231</small></td>
+                <td class="store">Vama</td>
+                <td>Video hero lifts engaged sessions</td>
+                <td><span class="chip killed">Killed</span></td>
+                <td class="lift down">−1.9%</td>
+                <td class="conf">94.0% · negative</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="tbl-foot">
+          Confidence = probability the lift is real (1 − p-value convention: 95% = ship). Experiments run on held-out 50% traffic; nothing ships on vibes.
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span><b>Techit Insights</b> v2.4 · connected to Shopify Admin</span>
+      <span>Data is illustrative for this portfolio piece.</span>
+      <span>No agency fluff.</span>
+    </footer>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var D = {
+    cvr:{
+      "30d":[2.4,2.5,2.4,2.6,2.5,2.7,2.6,2.7,2.6,2.8,2.7,2.8,2.7,2.9,2.8,2.9,3.0,2.9,3.0,3.1,3.0,3.1,3.0,3.2,3.1,3.2,3.1,3.2,3.1,3.1],
+      "7d":[2.9,3.0,2.9,3.1,3.0,3.1,3.1]
+    },
+    aov:{
+      "30d":[1150,1180,1165,1200,1190,1210,1195,1230,1215,1240,1225,1250,1235,1260,1245,1270,1255,1280,1265,1290,1275,1300,1285,1310,1290,1305,1295,1310,1300,1284],
+      "7d":[1265,1290,1275,1300,1285,1305,1284]
+    },
+    rev:{ // ₹ per day
+      "30d":[3.1,3.3,3.2,3.4,3.3,3.6,3.5,3.7,3.6,3.8,3.7,3.9,3.8,4.0,3.9,4.2,4.1,4.5,4.4,4.8,4.6,5.0,4.9,5.3,5.1,5.5,5.3,5.7,5.5,5.4],
+      "7d":[4.8,4.6,5.0,4.9,5.3,5.1,5.4]
+    },
+    rep:{
+      "30d":[28.9,29.1,29.0,29.4,29.6,29.5,29.9,30.1,30.0,30.3,30.5,30.4,30.8,30.9,30.7,31.0,31.2,31.1,31.4,31.3,31.6,31.5,31.7,31.6,31.9,31.8,32.0,31.9,31.8,31.8],
+      "7d":[31.3,31.5,31.4,31.6,31.7,31.6,31.8]
+    }
+  };
+  var ANNOT = { idx:17, label:"Dec 18 · mobile rollout begins" };
+
+  function spark(el, data){
+    var w=100,h=26,p=2, mn=Math.min.apply(null,data), mx=Math.max.apply(null,data), rng=(mx-mn)||1;
+    var pts = data.map(function(v,i){
+      var x = p + i*(w-2*p)/(data.length-1);
+      var y = h-p - (v-mn)/rng*(h-2*p);
+      return x.toFixed(1)+","+y.toFixed(1);
+    });
+    el.innerHTML =
+      '<svg viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none" aria-hidden="true">'+
+      '<polyline points="'+pts.join(' ')+'" fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>';
+  }
+
+  var ARROW_UP = '<svg width="8" height="8" viewBox="0 0 8 8" fill="currentColor" aria-hidden="true"><path d="M4 .8 7.4 6.6H.6L4 .8Z"/></svg>';
+  var ARROW_DOWN = '<svg width="8" height="8" viewBox="0 0 8 8" fill="currentColor" aria-hidden="true" style="transform:rotate(180deg)"><path d="M4 .8 7.4 6.6H.6L4 .8Z"/></svg>';
+  function delta(el, txt, up){
+    el.className = "delta " + (up ? "pos" : "neg");
+    el.innerHTML = (up ? ARROW_UP : ARROW_DOWN) + txt;
+  }
+
+  function revChart(range){
+    var data = D.rev[range];
+    var W=760, H=240, padL=8, padR=8, padT=18, padB=26;
+    var mn=0, mx=Math.max.apply(null,data)*1.12;
+    var X=function(i){ return padL + i*(W-padL-padR)/(data.length-1); };
+    var Y=function(v){ return H-padB - (v-mn)/(mx-mn)*(H-padT-padB); };
+    var line = data.map(function(v,i){ return (i?"L":"M")+X(i).toFixed(1)+" "+Y(v).toFixed(1); }).join(" ");
+    var area = line + " L"+X(data.length-1).toFixed(1)+" "+(H-padB)+" L"+X(0).toFixed(1)+" "+(H-padB)+" Z";
+    var avg = data.reduce(function(a,b){return a+b;},0)/data.length;
+    var yAvg = Y(avg);
+    var svg =
+      '<svg viewBox="0 0 '+W+' '+H+'" aria-hidden="true" style="font-family:var(--mono)">'+
+      '<defs><linearGradient id="rg" x1="0" y1="0" x2="0" y2="1">'+
+      '<stop offset="0" stop-color="#FF5C1F" stop-opacity=".22"/>'+
+      '<stop offset="1" stop-color="#FF5C1F" stop-opacity="0"/></linearGradient></defs>'+
+      '<path d="'+area+'" fill="url(#rg)"/>'+
+      '<line x1="'+padL+'" x2="'+(W-padR)+'" y1="'+yAvg.toFixed(1)+'" y2="'+yAvg.toFixed(1)+'" stroke="#75755F" stroke-width="1" stroke-dasharray="4 4"/>'+
+      '<path d="'+line+'" fill="none" stroke="#FF5C1F" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
+    if(range==="30d"){
+      var ax=X(ANNOT.idx);
+      svg += '<line x1="'+ax.toFixed(1)+'" x2="'+ax.toFixed(1)+'" y1="'+padT+'" y2="'+(H-padB)+'" stroke="#FFC24B" stroke-width="1" stroke-dasharray="3 3" opacity=".7"/>'+
+             '<circle cx="'+ax.toFixed(1)+'" cy="'+Y(data[ANNOT.idx]).toFixed(1)+'" r="3.5" fill="#FFC24B"/>'+
+             '<text class="anno-label" x="'+(ax+8).toFixed(1)+'" y="'+(padT+4)+'">'+ANNOT.label+'</text>';
+    } else {
+      var lx=X(data.length-1), ly=Y(data[data.length-1]);
+      svg += '<circle cx="'+lx.toFixed(1)+'" cy="'+ly.toFixed(1)+'" r="3.5" fill="#FF5C1F">'+
+             '<animate attributeName="opacity" values="1;.35;1" dur="2.4s" repeatCount="indefinite"/></circle>';
+    }
+    var skip = range==="30d" ? 5 : 1;
+    var startDay = range==="30d" ? 1 : 15; // 7D = Dec 15–21
+    for(var i=0;i<data.length;i+=skip){
+      var anchor = i===0 ? "start" : (i>=data.length-skip ? "end" : "middle");
+      svg += '<text x="'+X(i).toFixed(1)+'" y="'+(H-8)+'" text-anchor="'+anchor+'" font-size="10.5" fill="#75755F">Dec '+(startDay+i)+'</text>';
+    }
+    svg += '</svg>';
+    document.getElementById("rev-chart").innerHTML = svg;
+  }
+
+  var FUNNEL = [
+    {lbl:"Product views", v:"128,440", pct:"100%"},
+    {lbl:"Add to cart",   v:"37,204",  pct:"29.0%", step:"29% pass"},
+    {lbl:"Checkout init", v:"9,971",   pct:"7.8%",  step:"27% pass"},
+    {lbl:"Purchase",      v:"8,643",   pct:"6.7%",  step:"87% pass"}
+  ];
+  function funnel(){
+    var el=document.getElementById("funnel"), html="";
+    FUNNEL.forEach(function(s,i){
+      var pctH = Math.max(8, (parseFloat(s.pct)/100)*100*2.4); // visual emphasis, floor 8%
+      pctH = Math.min(100, i===0?100:pctH);
+      html += '<div class="fstage">'+
+        '<div class="fnum">'+s.v+'</div>'+
+        '<div class="flbl">'+s.lbl+'</div>'+
+        '<div class="fbar"><i style="height:'+pctH+'%"></i></div>'+
+        '<div class="fpct">'+s.pct+' of views</div>'+
+      '</div>';
+      if(i<FUNNEL.length-1){
+        html += '<div class="fconn" aria-label="'+FUNNEL[i+1].step+'">'+
+          '<svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke-width="1.5" aria-hidden="true"><path d="M1 6h14M11 1.5 15.5 6 11 10.5"/></svg>'+
+          '<b>'+FUNNEL[i+1].step.split(" ")[0]+'</b></div>';
+      }
+    });
+    el.innerHTML=html;
+    requestAnimationFrame(function(){requestAnimationFrame(function(){
+      var bars=el.querySelectorAll(".fbar i");
+      for(var i=0;i<bars.length;i++) bars[i].style.transform="scaleY(1)";
+    });});
+  }
+
+  function render(range){
+    var cvr=D.cvr[range], aov=D.aov[range], rev=D.rev[range], rep=D.rep[range];
+    document.getElementById("k-cvr").innerHTML = cvr[cvr.length-1].toFixed(1)+"<small>%</small>";
+    document.getElementById("k-aov").innerHTML = "₹"+Math.round(aov[aov.length-1]).toLocaleString("en-IN");
+    var total = rev.reduce(function(a,b){return a+b;},0); // in ₹ lakh-days… values are ₹L/day
+    var totL = total; // ₹ lakh
+    var revTxt = totL>=100 ? "₹"+(totL/100).toFixed(2)+" Cr" : "₹"+totL.toFixed(1)+" L";
+    document.getElementById("k-rev").innerHTML = revTxt.replace(/(₹[\d.]+)\s*(Cr|L)/, "$1<small> $2</small>");
+    document.getElementById("k-rep").innerHTML = rep[rep.length-1].toFixed(1)+"<small>%</small>";
+    document.getElementById("rev-big").textContent = revTxt;
+    document.getElementById("rev-note").innerHTML = range==="30d"
+      ? 'vs ₹1.05 Cr prior 30 days · <span class="up">+18.4%</span>'
+      : 'vs ₹30.7L prior 7 days · <span class="up">+14.2%</span>';
+
+    delta(document.getElementById("d-cvr"), range==="30d"?"0.4 pts":"0.2 pts", true);
+    delta(document.getElementById("d-aov"), range==="30d"?"6.2%":"1.4%", true);
+    delta(document.getElementById("d-rev"), range==="30d"?"18.4%":"14.2%", true);
+    delta(document.getElementById("d-rep"), range==="30d"?"2.1 pts":"0.5 pts", true);
+
+    spark(document.getElementById("s-cvr"), cvr);
+    spark(document.getElementById("s-aov"), aov);
+    spark(document.getElementById("s-rev"), rev);
+    spark(document.getElementById("s-rep"), rep);
+    revChart(range);
+  }
+
+  // range toggle
+  var segBtns=document.querySelectorAll(".seg button");
+  segBtns.forEach(function(b){
+    b.addEventListener("click", function(){
+      segBtns.forEach(function(x){x.setAttribute("aria-pressed","false");});
+      b.setAttribute("aria-pressed","true");
+      render(b.dataset.range);
+    });
+  });
+
+  // flag button
+  var flag=document.getElementById("flag-btn");
+  flag.addEventListener("click", function(){
+    var on = flag.getAttribute("aria-pressed")==="true";
+    flag.setAttribute("aria-pressed", String(!on));
+    flag.textContent = on ? "Flag for review" : "Flagged — Arjun notified";
+  });
+
+  // export (demo affordance)
+  document.getElementById("export-btn").addEventListener("click", function(){
+    var b=document.getElementById("export-btn");
+    b.textContent="Queued — check email";
+    setTimeout(function(){b.textContent="Export CSV";},2200);
+  });
+
+  // live experiment ticker
+  var conf=81.2, lift=6.8;
+  setInterval(function(){
+    conf = Math.min(96.5, conf + Math.random()*0.25);
+    lift = Math.min(9.4, lift + Math.random()*0.06);
+    document.getElementById("live-conf").textContent = conf.toFixed(1)+"%";
+    document.getElementById("live-lift").textContent = "+"+lift.toFixed(1)+"% live";
+  }, 4000);
+
+  render("30d");
+  funnel();
+})();
+</script>
+</body>
+</html>

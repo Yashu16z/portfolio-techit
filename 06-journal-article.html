@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The anatomy of a high-converting mobile PDP — Tech it! The Journal</title>
+<meta name="description" content="Five levers that separate a 0.9% mobile conversion rate from a 2.4% one: sticky add-to-cart, bundle framing, proof placement, delivery promises, review density.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#ECEDE9;
+    --panel:#F6F6F2;
+    --ink:#1B1C19;
+    --ink-soft:#45473F;
+    --muted:#5F6157;
+    --vermilion:#D64B27;
+    --vermilion-deep:#B53C1C;
+    --hairline:1px solid #D3D4CC;
+    --sans:"Archivo",system-ui,sans-serif;
+    --serif:"Source Serif 4",Georgia,serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{color-scheme:light;scroll-behavior:smooth}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--serif);
+    font-size:1.1875rem;
+    line-height:1.68;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  ::selection{background:var(--vermilion);color:var(--paper)}
+  :focus-visible{outline:2px solid var(--vermilion);outline-offset:3px;border-radius:1px}
+  ::-webkit-scrollbar{width:12px}
+  ::-webkit-scrollbar-track{background:var(--paper)}
+  ::-webkit-scrollbar-thumb{background:#B9BBAF;border:3px solid var(--paper);border-radius:6px}
+  ::-webkit-scrollbar-thumb:hover{background:var(--muted)}
+
+  .wrap{max-width:71ch;margin-inline:auto;padding-inline:clamp(1.25rem,4vw,2rem);position:relative}
+  @media (min-width:900px){
+    .wrap::before{content:"";position:absolute;left:calc((100vw - 100%)/2);top:0;bottom:0;width:1px;background:#DFE0D6;pointer-events:none}
+  }
+
+  a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--vermilion);text-decoration-thickness:1.5px;text-underline-offset:3px;transition:color .15s ease}
+  a:hover{color:var(--vermilion-deep)}
+
+  /* ---------- header ---------- */
+  .site-header{
+    position:sticky;top:0;z-index:10;
+    background:var(--paper);
+    border-bottom:var(--hairline);
+  }
+  .site-header .bar{
+    max-width:1120px;margin-inline:auto;
+    display:flex;align-items:baseline;justify-content:space-between;gap:1rem;
+    padding:.85rem clamp(1.25rem,4vw,2rem);
+  }
+  .wordmark{font-family:var(--sans);font-weight:800;font-size:1.05rem;letter-spacing:-.01em;text-decoration:none;color:var(--ink)}
+  .wordmark .ex{color:var(--vermilion-deep)}
+  .journal{font-style:italic;font-weight:400;font-size:.95rem;color:var(--muted);margin-left:.55rem}
+  .header-nav{display:flex;gap:1.4rem;align-items:baseline;font-family:var(--sans)}
+  .header-nav a{font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--ink-soft)}
+  .header-nav a:hover{color:var(--vermilion-deep)}
+
+  /* ---------- article head ---------- */
+  .article-head{padding:clamp(3rem,8vw,5.5rem) 0 0}
+  .kicker{
+    font-family:var(--sans);font-size:.74rem;font-weight:700;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--vermilion-deep);
+    margin-bottom:1.4rem;
+  }
+  h1{
+    font-family:var(--sans);font-weight:800;
+    font-size:clamp(2.1rem,5.2vw,3.35rem);
+    line-height:1.05;letter-spacing:-.025em;text-wrap:balance;
+    margin-bottom:1.5rem;
+  }
+  .standfirst{
+    font-family:var(--serif);font-size:clamp(1.25rem,2.4vw,1.45rem);
+    line-height:1.5;color:var(--ink-soft);text-wrap:pretty;
+    max-width:60ch;margin-bottom:2.2rem;
+  }
+  .meta-row{
+    border-top:var(--hairline);border-bottom:var(--hairline);
+    padding:.8rem 0;margin-bottom:clamp(2.5rem,6vw,4rem);
+    font-family:var(--sans);font-size:.74rem;font-weight:600;
+    letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+    font-variant-numeric:tabular-nums;
+    display:flex;flex-wrap:wrap;gap:.4rem 0;
+  }
+  .meta-row span:not(:last-child)::after{content:"·";margin:0 .7em;color:var(--vermilion)}
+
+  /* ---------- body ---------- */
+  .article-body p{margin-bottom:1.55em;text-wrap:pretty}
+  .article-body p strong{font-weight:600}
+  .lede{font-size:1.3em;line-height:1.6;margin-bottom:1.9em}
+  .article-body h2{
+    font-family:var(--sans);font-weight:700;font-size:1.42rem;
+    letter-spacing:-.015em;line-height:1.2;text-wrap:balance;
+    margin:2.8em 0 .9em;
+  }
+  .article-body h2 .h2no{
+    font-family:var(--sans);font-weight:700;color:var(--vermilion-deep);
+    font-variant-numeric:tabular-nums;margin-right:.5em;
+  }
+
+  .pull{
+    margin:2.6em 0;padding-left:1.4em;
+    border-left:2px solid var(--vermilion);
+    font-style:italic;font-size:1.42em;line-height:1.42;
+    text-wrap:balance;color:var(--ink);
+  }
+  .pull p::before{content:"“";color:var(--vermilion);margin-right:.06em}
+  .pull p::after{content:"”";color:var(--vermilion)}
+
+  /* ---------- figure ---------- */
+  .article-body figure{
+    margin:2.8em 0;background:var(--panel);
+    border:var(--hairline);padding:clamp(1rem,3vw,1.8rem);
+  }
+  .article-body figure svg{display:block;width:100%;height:auto}
+  figcaption{
+    font-family:var(--sans);font-size:.82rem;line-height:1.55;color:var(--muted);
+    border-top:var(--hairline);margin-top:1.1rem;padding-top:.85rem;
+  }
+  figcaption .fno{font-weight:700;color:var(--vermilion-deep);letter-spacing:.06em}
+
+  /* ---------- checklist ---------- */
+  .checklist{
+    counter-reset:chk;list-style:none;
+    border-top:2px solid var(--ink);
+    margin:1.2em 0 1.6em;
+  }
+  .checklist li{
+    counter-increment:chk;
+    position:relative;padding:1em 0 1em 3.1rem;
+    border-bottom:var(--hairline);
+    font-size:1.02em;line-height:1.55;
+  }
+  .checklist li::before{
+    content:counter(chk,decimal-leading-zero);
+    position:absolute;left:0;top:1.05em;
+    font-family:var(--sans);font-weight:700;font-size:1.05rem;
+    color:var(--vermilion-deep);font-variant-numeric:tabular-nums;
+  }
+
+  /* ---------- end CTA ---------- */
+  .end-cta{
+    border-top:2px solid var(--ink);
+    margin:clamp(3rem,7vw,4.5rem) 0 0;padding-top:1.5rem;
+  }
+  .end-cta .cta-label{
+    font-family:var(--sans);font-size:.72rem;font-weight:700;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
+    margin-bottom:.7rem;
+  }
+  .end-cta p{font-size:1.12em;line-height:1.6;margin-bottom:.9rem}
+  .end-cta .cta-link{
+    font-family:var(--sans);font-weight:700;font-size:1.02rem;
+    letter-spacing:-.01em;text-decoration-thickness:2px;
+  }
+
+  /* ---------- byline ---------- */
+  .byline{
+    display:flex;gap:1.15rem;align-items:flex-start;
+    background:var(--panel);border:var(--hairline);
+    padding:1.3rem 1.4rem;margin:clamp(2.5rem,6vw,3.5rem) 0 0;
+  }
+  .monogram{
+    flex:none;width:52px;height:52px;
+    background:var(--vermilion-deep);color:var(--paper);
+    font-family:var(--sans);font-weight:700;font-size:1rem;letter-spacing:.04em;
+    display:grid;place-items:center;
+  }
+  .byline .by-name{font-family:var(--sans);font-weight:700;font-size:1rem;letter-spacing:-.01em}
+  .byline .by-role{
+    font-family:var(--sans);font-size:.72rem;font-weight:600;
+    letter-spacing:.12em;text-transform:uppercase;color:var(--vermilion-deep);
+    margin:.15rem 0 .45rem;
+  }
+  .byline .by-bio{font-size:.95em;line-height:1.55;color:var(--ink-soft);margin:0}
+
+  /* ---------- related ---------- */
+  .related{margin-top:clamp(3.5rem,8vw,5rem)}
+  .related .rel-kicker{
+    font-family:var(--sans);font-size:.72rem;font-weight:700;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
+    border-top:var(--hairline);padding-top:1.1rem;margin-bottom:1.6rem;
+  }
+  .related-grid{display:grid;gap:2rem}
+  @media (min-width:760px){.related-grid{grid-template-columns:1fr 1fr;gap:3rem}}
+  .rel-post h3{
+    font-family:var(--sans);font-weight:700;font-size:1.12rem;
+    letter-spacing:-.01em;line-height:1.3;text-wrap:balance;
+    margin-bottom:.5rem;
+  }
+  .rel-post p{font-size:.95em;line-height:1.55;color:var(--ink-soft);margin-bottom:.6rem}
+  .rel-post .rel-meta{
+    font-family:var(--sans);font-size:.72rem;font-weight:600;
+    letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+  }
+  .rel-post a{text-decoration:none}
+  .rel-post a:hover h3{color:var(--vermilion-deep)}
+
+  /* ---------- footer ---------- */
+  .site-footer{
+    border-top:var(--hairline);margin-top:clamp(3.5rem,8vw,5.5rem);
+    padding:1.6rem 0 2.4rem;
+    font-family:var(--sans);font-size:.78rem;color:var(--muted);
+  }
+  .site-footer .bar{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;justify-content:space-between}
+
+  @media (max-width:640px){
+    body{font-size:1.125rem}
+    .pull{font-size:1.24em;margin-left:0}
+    .journal{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition:none!important}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="bar">
+    <a class="wordmark" href="#">Tech it!<span class="ex">.</span><span class="journal">The Journal</span></a>
+    <nav class="header-nav" aria-label="Journal">
+      <a href="#">All posts</a>
+      <a href="#">Get an audit</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <article>
+    <header class="article-head">
+      <p class="kicker">CRO teardowns · Mobile PDP</p>
+      <h1>The anatomy of a high-converting mobile PDP</h1>
+      <p class="standfirst">Most mobile product pages lose the sale in the last 200 pixels of the screen and the first 200 pixels of the copy. Five fixes account for most of the lift we find in audits — and none of them need a redesign.</p>
+      <p class="meta-row"><span>November 14, 2025</span><span>9 min read</span><span>By Theo Marchetti</span></p>
+    </header>
+
+    <div class="article-body">
+      <p class="lede">A mobile product page is not a small desktop page. It is a different machine, and most stores run the desktop one anyway. Across the last dozen PDP audits we ran on D2C brands between $2M and $40M in revenue, the same five failures showed up almost every time. Fix them in order and the median mobile conversion rate moves from 0.9% to the 1.6–2.4% band their traffic quality actually supports.</p>
+
+      <h2 id="sticky-add-to-cart"><span class="h2no">01</span>Sticky add-to-cart, or: stop making people scroll</h2>
+      <p>A shopper reads your reviews at 60% scroll depth. The natural add-to-cart button died at 22%. So what do they do — scroll back up, or leave? They leave. The sticky bar exists to close that gap.</p>
+      <p>The rules are unglamorous. The sticky bar appears after the natural button scrolls out of view — never before, or it covers your own price. It sits in the bottom third of the screen, where the thumb already rests. It is at least 56px tall. And it never covers the delivery promise, because that promise is doing quiet work on the decision.</p>
+      <p>A DTC skincare brand we tested in early 2025 added a sticky bar with variant selection inside it and moved mobile conversion from 1.1% to 1.2% in three weeks. That is +9.4% relative on their biggest traffic source. One bar. Two weeks of build.</p>
+
+      <figure>
+        <svg viewBox="0 0 560 540" role="img" aria-labelledby="fig-title fig-desc" xmlns="http://www.w3.org/2000/svg">
+          <title id="fig-title">Thumb-zone map of a mobile product detail page</title>
+          <desc id="fig-desc">A wireframe of a phone showing a product page. A dashed arc marks the one-handed thumb reach zone across the bottom of the screen. The sticky add-to-cart bar sits inside the reach zone; the gallery and natural add-to-cart button sit above the fold line, outside it.</desc>
+          <defs>
+            <clipPath id="screen"><rect x="150" y="30" width="220" height="460" rx="26"/></clipPath>
+          </defs>
+
+          <!-- thumb reach fill -->
+          <g clip-path="url(#screen)">
+            <circle cx="180" cy="740" r="470" fill="#D64B27" fill-opacity="0.09" stroke="none"/>
+            <circle cx="180" cy="740" r="470" fill="none" stroke="#D64B27" stroke-width="1.5" stroke-dasharray="5 5"/>
+          </g>
+
+          <!-- phone chrome -->
+          <rect x="150" y="30" width="220" height="460" rx="26" fill="#F6F6F2" stroke="#1B1C19" stroke-width="2"/>
+          <rect x="238" y="42" width="44" height="8" rx="4" fill="#1B1C19"/>
+
+          <!-- gallery -->
+          <rect x="166" y="60" width="188" height="132" fill="#E4E5DD"/>
+          <circle cx="260" cy="126" r="18" fill="none" stroke="#B9BBAF" stroke-width="1.5"/>
+          <line x1="246" y1="126" x2="274" y2="126" stroke="#B9BBAF" stroke-width="1.5"/>
+          <line x1="260" y1="112" x2="260" y2="140" stroke="#B9BBAF" stroke-width="1.5"/>
+
+          <!-- fold line -->
+          <line x1="128" y1="212" x2="422" y2="212" stroke="#5F6157" stroke-width="1.2" stroke-dasharray="2 4"/>
+          <text x="120" y="216" text-anchor="end" font-family="Archivo, sans-serif" font-size="11" font-weight="600" letter-spacing="1.5" fill="#5F6157">FOLD</text>
+
+          <!-- title / price -->
+          <rect x="166" y="226" width="128" height="10" fill="#1B1C19"/>
+          <rect x="166" y="244" width="88" height="10" fill="#1B1C19"/>
+          <text x="166" y="278" font-family="Archivo, sans-serif" font-size="13" font-weight="700" fill="#1B1C19">$38.00</text>
+
+          <!-- delivery promise -->
+          <rect x="166" y="292" width="14" height="14" fill="#D64B27"/>
+          <rect x="188" y="295" width="140" height="8" fill="#5F6157"/>
+
+          <!-- natural add to cart (above fold, scrolls away) -->
+          <rect x="166" y="326" width="188" height="40" rx="6" fill="none" stroke="#1B1C19" stroke-width="1.5"/>
+          <text x="260" y="351" text-anchor="middle" font-family="Archivo, sans-serif" font-size="12" font-weight="600" fill="#1B1C19">Add to cart</text>
+
+          <!-- reviews -->
+          <path d="M171 386l2.1 4.3 4.7.7-3.4 3.3.8 4.7-4.2-2.2-4.2 2.2.8-4.7-3.4-3.3 4.7-.7z" fill="#D64B27"/>
+          <rect x="184" y="388" width="64" height="8" fill="#1B1C19"/>
+          <rect x="166" y="406" width="170" height="7" fill="#C9CBBF"/>
+          <rect x="166" y="419" width="120" height="7" fill="#C9CBBF"/>
+
+          <!-- sticky bar -->
+          <rect x="150" y="436" width="220" height="54" fill="#B53C1C"/>
+          <text x="168" y="458" font-family="Archivo, sans-serif" font-size="11" font-weight="700" letter-spacing="1" fill="#F6F6F2">ADD TO CART — $38.00</text>
+          <text x="168" y="476" font-family="Archivo, sans-serif" font-size="9.5" font-weight="500" fill="#F6F6F2" fill-opacity="0.85">Ships tomorrow · Free returns</text>
+
+          <!-- right annotations -->
+          <line x1="358" y1="96" x2="392" y2="96" stroke="#5F6157" stroke-width="1"/>
+          <text x="400" y="92" font-family="Archivo, sans-serif" font-size="12" font-weight="700" letter-spacing="0.5" fill="#1B1C19">GALLERY</text>
+          <text x="400" y="108" font-family="Archivo, sans-serif" font-size="11" fill="#5F6157">Scrolls away — fine.</text>
+
+          <line x1="358" y1="196" x2="392" y2="196" stroke="#5F6157" stroke-width="1"/>
+          <text x="400" y="192" font-family="Archivo, sans-serif" font-size="12" font-weight="700" letter-spacing="0.5" fill="#1B1C19">NATURAL CTA</text>
+          <text x="400" y="208" font-family="Archivo, sans-serif" font-size="11" fill="#5F6157">Above the fold —</text>
+          <text x="400" y="223" font-family="Archivo, sans-serif" font-size="11" fill="#5F6157">gone by scroll two.</text>
+
+          <line x1="358" y1="299" x2="392" y2="299" stroke="#5F6157" stroke-width="1"/>
+          <text x="400" y="295" font-family="Archivo, sans-serif" font-size="12" font-weight="700" letter-spacing="0.5" fill="#1B1C19">DELIVERY PROMISE</text>
+          <text x="400" y="311" font-family="Archivo, sans-serif" font-size="11" fill="#5F6157">A date, not a vibe.</text>
+
+          <line x1="358" y1="392" x2="392" y2="392" stroke="#5F6157" stroke-width="1"/>
+          <text x="400" y="388" font-family="Archivo, sans-serif" font-size="12" font-weight="700" letter-spacing="0.5" fill="#1B1C19">REVIEWS</text>
+          <text x="400" y="404" font-family="Archivo, sans-serif" font-size="11" fill="#5F6157">Reachable, never primary.</text>
+
+          <line x1="358" y1="463" x2="392" y2="463" stroke="#B53C1C" stroke-width="1"/>
+          <text x="400" y="459" font-family="Archivo, sans-serif" font-size="12" font-weight="700" letter-spacing="0.5" fill="#B53C1C">STICKY BAR</text>
+          <text x="400" y="475" font-family="Archivo, sans-serif" font-size="11" fill="#5F6157">In the zone, always.</text>
+
+          <!-- arc label -->
+          <text x="336" y="524" text-anchor="end" font-family="Archivo, sans-serif" font-size="10" font-weight="600" letter-spacing="1.5" fill="#B53C1C">THUMB REACH — ONE HAND, BOTTOM THIRD</text>
+        </svg>
+        <figcaption><span class="fno">Fig. 01</span> — The thumb-zone map. On a 390×844 screen held in one hand, the bottom third is the only place your CTA is guaranteed to be reachable. Everything above the fold is on borrowed time. (Schematic, not a screenshot.)</figcaption>
+      </figure>
+
+      <h2 id="bundle-framing"><span class="h2no">02</span>Bundle framing: the AOV lever nobody pulls</h2>
+      <p>Conversion rate gets the attention. Average order value pays the bills. A well-built bundle moves AOV 15–30% on stores with any catalog depth at all, and it does it without touching a single ad account.</p>
+      <p>The rules: two or three SKUs, not five. The bundle is the default selection, pre-ticked. The saving is stated as both a percent and a dollar amount — "$31.50 ($13.50 off)" beats "Save 15%". And the anchor price sits directly above the bundle price, never buried in a comparison table.</p>
+      <p>A DTC supplement brand restructured its PDP around a three-step pack — one month, two months, three months — with the two-month option pre-selected. AOV went from $54 to $68. Conversion barely moved, which is the point: the bundle sells to people already convinced.</p>
+
+      <h2 id="proof-placement"><span class="h2no">03</span>Proof placement: above the fold or not at all</h2>
+      <p>Social proof that requires a scroll is social proof you did not place. The first screenful should carry the star rating, the review count, and one short review quote next to the title. Not a carousel. Not a "verified by" badge wall. Three elements, one glance.</p>
+      <p>Below 25 reviews, stop paying for cold traffic and fix the product experience first. Below 25 reviews on the PDP, every ad dollar is buying hesitation. We have said this in four audits now; three of the four brands finally listened.</p>
+
+      <h2 id="delivery-promises"><span class="h2no">04</span>Delivery promises: dates beat discounts</h2>
+      <p>"Free shipping over $35" is a policy. "Arrives Tuesday, October 14" is a promise. Shoppers convert on promises. Put a specific delivery date — computed live, not hardcoded — above the add-to-cart button, and show the shipping cost before checkout, not after.</p>
+      <p>A supplement store changed one line, from "Free shipping on orders over $35" to "Order today, ships tomorrow — delivery Wed–Thu", and mobile conversion rose 6.8% relative over six weeks. The copy change took eleven minutes. The engineering, two days. That ratio is normal and worth paying for.</p>
+
+      <h2 id="review-density"><span class="h2no">05</span>Review density: the first screenful is the whole game</h2>
+      <p>Review count is a trust signal; review density is a comprehension signal. A shopper should see three to five reviews — with photos where the category allows it — within the first two scrolls. Below that, you are asking for trust on faith.</p>
+      <p>Two anti-patterns kill the section: reviews behind a "Load more" button, which reads as hiding, and a 4.9 average from twelve reviews presented like it came from twelve thousand. Show the count honestly. Small honest numbers out-convert big suspicious ones every time we have tested.</p>
+
+      <blockquote class="pull">
+        <p>Nobody buys from a page that argues with the shopper. Every element above should answer the question they are asking right now — not the question your brand team wishes they were asking.</p>
+      </blockquote>
+
+      <h2 id="the-discipline"><span class="h2no">06</span>The discipline that makes it stick</h2>
+      <p>Ship these five in order. One change at a time, two-week windows, and a held-out holdback so you know the lift is real. The lift compounds because each fix removes friction the next fix depends on — a sticky bar with no delivery promise just makes people scroll faster.</p>
+
+      <ol class="checklist">
+        <li>Sticky add-to-cart in the bottom third, appearing only after the natural button scrolls away.</li>
+        <li>Bundle as the pre-selected default, saving stated in percent and dollars.</li>
+        <li>Star rating, review count, and one quote above the fold — nothing else.</li>
+        <li>A live delivery date above the CTA, shipping cost shown before checkout.</li>
+        <li>Three to five reviews, photos included, visible within two scrolls.</li>
+        <li>One change per test window, with a holdback to prove the lift is real.</li>
+      </ol>
+
+      <p>That is the anatomy. None of it is clever, which is why most stores skip it. The brands that ship it treat the PDP like a machine with parts, not a poster to decorate — and the conversion rate behaves like a machine that has been tuned.</p>
+
+      <aside class="end-cta" aria-label="Next step">
+        <p class="cta-label">Next step</p>
+        <p>We run this teardown on real stores, every week. If you want the five levers mapped to your PDP — with the order of attack priced by lift — it is one audit away.</p>
+        <a class="cta-link" href="#">Want this done for your store? → Get a CRO audit</a>
+      </aside>
+    </div>
+
+    <aside class="byline" aria-label="About the author">
+      <div class="monogram" aria-hidden="true">TM</div>
+      <div>
+        <p class="by-name">Theo Marchetti</p>
+        <p class="by-role">Growth Designer, Tech it!</p>
+        <p class="by-bio">Draws the teardown, runs the tests, writes the numbers down. Previously conversion lead at two D2C brands that would rather not say which.</p>
+      </div>
+    </aside>
+  </article>
+
+  <section class="related" aria-label="More from the Journal">
+    <p class="rel-kicker">More from the Journal</p>
+    <div class="related-grid">
+      <article class="rel-post">
+        <p class="rel-meta">Testing · 7 min read</p>
+        <h3><a href="#">The complete Shopify CRO checklist for D2C brands</a></h3>
+        <p>The 41-point audit we run before touching a store: PDP, cart, checkout, post-purchase. Copy it, run it, report back with numbers.</p>
+      </article>
+      <article class="rel-post">
+        <p class="rel-meta">Personalization · 6 min read</p>
+        <h3><a href="#">Should every customer see the same homepage</a></h3>
+        <p>Segmented homepages beat universal ones on almost every metric we track — if you have the traffic to feed them. Here is the break-even math.</p>
+      </article>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="bar">
+      <span>Tech it! — CRO for D2C brands</span>
+      <span>The Journal · Portfolio piece. Illustrative figures; audit claims are synthetic.</span>
+    </div>
+  </footer>
+</main>
+
+</body>
+</html>
