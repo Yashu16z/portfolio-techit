@@ -75,7 +75,114 @@
 
   /* -- motion --------------------------------------------------- */
   --motion-press: 120ms cubic-bezier(.2,0,.2,1);
+  --motion-enter: 400ms cubic-bezier(.2,.6,.2,1);
+  --motion-enter-slow: 600ms cubic-bezier(.2,.6,.2,1);
+  --stagger-fast: 40ms;
+  --stagger-section: 80ms;
 }
+
+/* ============ entrance animations ============ */
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade-in-down {
+  from { opacity: 0; transform: translateY(-12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.masthead { animation: fade-in-down var(--motion-enter) forwards; }
+.titleblock { animation: fade-in-up var(--motion-enter-slow) forwards; animation-delay: calc(var(--stagger-section) * 1); opacity: 0; }
+section.spec { animation: fade-in-up var(--motion-enter) forwards; opacity: 0; }
+section.spec:nth-of-type(1)  { animation-delay: calc(var(--stagger-section) * 2); }
+section.spec:nth-of-type(2)  { animation-delay: calc(var(--stagger-section) * 3); }
+section.spec:nth-of-type(3)  { animation-delay: calc(var(--stagger-section) * 4); }
+section.spec:nth-of-type(4)  { animation-delay: calc(var(--stagger-section) * 5); }
+section.spec:nth-of-type(5)  { animation-delay: calc(var(--stagger-section) * 6); }
+section.spec:nth-of-type(6)  { animation-delay: calc(var(--stagger-section) * 7); }
+section.spec:nth-of-type(7)  { animation-delay: calc(var(--stagger-section) * 8); }
+section.spec:nth-of-type(8)  { animation-delay: calc(var(--stagger-section) * 9); }
+
+.color-table tbody tr { animation: fade-in-up var(--motion-enter) forwards; opacity: 0; }
+.color-table tbody tr:nth-child(1)  { animation-delay: calc(var(--stagger-fast) * 1); }
+.color-table tbody tr:nth-child(2)  { animation-delay: calc(var(--stagger-fast) * 2); }
+.color-table tbody tr:nth-child(3)  { animation-delay: calc(var(--stagger-fast) * 3); }
+.color-table tbody tr:nth-child(4)  { animation-delay: calc(var(--stagger-fast) * 4); }
+.color-table tbody tr:nth-child(5)  { animation-delay: calc(var(--stagger-fast) * 5); }
+.color-table tbody tr:nth-child(6)  { animation-delay: calc(var(--stagger-fast) * 6); }
+.color-table tbody tr:nth-child(7)  { animation-delay: calc(var(--stagger-fast) * 7); }
+.color-table tbody tr:nth-child(8)  { animation-delay: calc(var(--stagger-fast) * 8); }
+.color-table tbody tr:nth-child(9)  { animation-delay: calc(var(--stagger-fast) * 9); }
+.color-table tbody tr:nth-child(10) { animation-delay: calc(var(--stagger-fast) * 10); }
+
+.type-row { animation: fade-in-up var(--motion-enter) forwards; opacity: 0; }
+.type-row:nth-child(1) { animation-delay: calc(var(--stagger-fast) * 1); }
+.type-row:nth-child(2) { animation-delay: calc(var(--stagger-fast) * 2); }
+.type-row:nth-child(3) { animation-delay: calc(var(--stagger-fast) * 3); }
+.type-row:nth-child(4) { animation-delay: calc(var(--stagger-fast) * 4); }
+.type-row:nth-child(5) { animation-delay: calc(var(--stagger-fast) * 5); }
+.type-row:nth-child(6) { animation-delay: calc(var(--stagger-fast) * 6); }
+
+.space-row { animation: fade-in-up var(--motion-enter) forwards; opacity: 0; }
+.space-row:nth-child(1)  { animation-delay: calc(var(--stagger-fast) * 1); }
+.space-row:nth-child(2)  { animation-delay: calc(var(--stagger-fast) * 2); }
+.space-row:nth-child(3)  { animation-delay: calc(var(--stagger-fast) * 3); }
+.space-row:nth-child(4)  { animation-delay: calc(var(--stagger-fast) * 4); }
+.space-row:nth-child(5)  { animation-delay: calc(var(--stagger-fast) * 5); }
+.space-row:nth-child(6)  { animation-delay: calc(var(--stagger-fast) * 6); }
+.space-row:nth-child(7)  { animation-delay: calc(var(--stagger-fast) * 7); }
+.space-row:nth-child(8)  { animation-delay: calc(var(--stagger-fast) * 8); }
+.space-row:nth-child(9)  { animation-delay: calc(var(--stagger-fast) * 9); }
+
+.tile { animation: fade-in-up var(--motion-enter) forwards; opacity: 0; }
+.tile:nth-child(1) { animation-delay: calc(var(--stagger-fast) * 1); }
+.tile:nth-child(2) { animation-delay: calc(var(--stagger-fast) * 2); }
+.tile:nth-child(3) { animation-delay: calc(var(--stagger-fast) * 3); }
+.tile:nth-child(4) { animation-delay: calc(var(--stagger-fast) * 4); }
+.tile:nth-child(5) { animation-delay: calc(var(--stagger-fast) * 5); }
+.tile:nth-child(6) { animation-delay: calc(var(--stagger-fast) * 6); }
+
+.state-cell { animation: fade-in-up var(--motion-enter) forwards; opacity: 0; }
+.state-cell:nth-child(1)  { animation-delay: calc(var(--stagger-fast) * 1); }
+.state-cell:nth-child(2)  { animation-delay: calc(var(--stagger-fast) * 2); }
+.state-cell:nth-child(3)  { animation-delay: calc(var(--stagger-fast) * 3); }
+.state-cell:nth-child(4)  { animation-delay: calc(var(--stagger-fast) * 4); }
+.state-cell:nth-child(5)  { animation-delay: calc(var(--stagger-fast) * 5); }
+.state-cell:nth-child(6)  { animation-delay: calc(var(--stagger-fast) * 6); }
+.state-cell:nth-child(7)  { animation-delay: calc(var(--stagger-fast) * 7); }
+.state-cell:nth-child(8)  { animation-delay: calc(var(--stagger-fast) * 8); }
+.state-cell:nth-child(9)  { animation-delay: calc(var(--stagger-fast) * 9); }
+.state-cell:nth-child(10) { animation-delay: calc(var(--stagger-fast) * 10); }
+.state-cell:nth-child(11) { animation-delay: calc(var(--stagger-fast) * 11); }
+.state-cell:nth-child(12) { animation-delay: calc(var(--stagger-fast) * 12); }
+.state-cell:nth-child(13) { animation-delay: calc(var(--stagger-fast) * 13); }
+.state-cell:nth-child(14) { animation-delay: calc(var(--stagger-fast) * 14); }
+.state-cell:nth-child(15) { animation-delay: calc(var(--stagger-fast) * 15); }
+
+.field { animation: fade-in-up var(--motion-enter) forwards; opacity: 0; }
+.field:nth-child(1) { animation-delay: calc(var(--stagger-fast) * 1); }
+.field:nth-child(2) { animation-delay: calc(var(--stagger-fast) * 2); }
+
+.badge-row .badge { animation: fade-in-up var(--motion-enter) forwards; opacity: 0; }
+.badge-row .badge:nth-child(1) { animation-delay: calc(var(--stagger-fast) * 1); }
+.badge-row .badge:nth-child(2) { animation-delay: calc(var(--stagger-fast) * 2); }
+.badge-row .badge:nth-child(3) { animation-delay: calc(var(--stagger-fast) * 3); }
+.badge-row .badge:nth-child(4) { animation-delay: calc(var(--stagger-fast) * 4); }
+
+.badge-table tbody tr { animation: fade-in-up var(--motion-enter) forwards; opacity: 0; }
+.badge-table tbody tr:nth-child(1) { animation-delay: calc(var(--stagger-fast) * 1); }
+.badge-table tbody tr:nth-child(2) { animation-delay: calc(var(--stagger-fast) * 2); }
+.badge-table tbody tr:nth-child(3) { animation-delay: calc(var(--stagger-fast) * 3); }
+.badge-table tbody tr:nth-child(4) { animation-delay: calc(var(--stagger-fast) * 4); }
+
+.card { animation: fade-in-up var(--motion-enter-slow) forwards; opacity: 0; animation-delay: calc(var(--stagger-section) * 10); }
+.card-annot .notes { animation: fade-in-up var(--motion-enter-slow) forwards; opacity: 0; animation-delay: calc(var(--stagger-section) * 11); }
+
+.rationale { animation: fade-in var(--motion-enter-slow) forwards; opacity: 0; animation-delay: calc(var(--stagger-section) * 1); }
 
 /* ============ sheet chrome ============ */
 * { box-sizing: border-box; margin: 0; }
