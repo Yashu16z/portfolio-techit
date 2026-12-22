@@ -228,6 +228,7 @@
 
   /* ---------- projection ---------- */
   .proj-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:1rem;align-items:stretch}
+  @media (max-width: 640px) { .proj-grid { grid-template-columns: 1fr; } }
   .proj-panel{
     background:var(--asphalt);color:var(--on-dark);
     border-radius:6px;padding:1.4rem 1.4rem 1.2rem;
