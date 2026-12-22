@@ -301,38 +301,32 @@
   }
 
   /* stagger delays */
-  .vitals > li:nth-child(1){animation-delay:0ms}
   .vitals > li:nth-child(2){animation-delay:80ms}
   .vitals > li:nth-child(3){animation-delay:160ms}
 
-  section h2{animation-delay:0ms}
   .sec-note{animation-delay:60ms}
 
-  .weights .w-label,
-  .weights .w-track{
-    animation-delay:calc(40ms * var(--row-index, 0));
-  }
+  /* weight chart rows stagger via nth-of-type (label and track are siblings alternating) */
+  .weights .w-label:nth-of-type(1),.weights .w-track:nth-of-type(1){animation-delay:0ms}
+  .weights .w-label:nth-of-type(2),.weights .w-track:nth-of-type(2){animation-delay:40ms}
+  .weights .w-label:nth-of-type(3),.weights .w-track:nth-of-type(3){animation-delay:80ms}
+  .weights .w-label:nth-of-type(4),.weights .w-track:nth-of-type(4){animation-delay:120ms}
+  .weights .w-label:nth-of-type(5),.weights .w-track:nth-of-type(5){animation-delay:160ms}
 
-  .table-scroll tbody tr{
-    animation-delay:calc(40ms * var(--row-index, 0));
-  }
+  /* table rows stagger */
+  .table-scroll tbody tr{animation:enter-fade-up var(--motion-300) var(--ease-out) both}
+  .fix-plan tbody tr:nth-child(1),.proj-table tbody tr:nth-child(1){animation-delay:0ms}
+  .fix-plan tbody tr:nth-child(2),.proj-table tbody tr:nth-child(2){animation-delay:50ms}
+  .fix-plan tbody tr:nth-child(3),.proj-table tbody tr:nth-child(3){animation-delay:100ms}
+  .fix-plan tbody tr:nth-child(4),.proj-table tbody tr:nth-child(4){animation-delay:150ms}
+  .fix-plan tbody tr:nth-child(5){animation-delay:200ms}
+  .fix-plan tbody tr:nth-child(6){animation-delay:250ms}
 
-  .proj-panel{animation-delay:0ms}
   .proj-wrap{animation-delay:100ms}
-
-  .verdict{animation-delay:0ms}
 
   @media (prefers-reduced-motion:reduce){
     .animate-in,
-    .vitals > li,
-    section h2,
-    .sec-note,
-    .weights .w-label,
-    .weights .w-track,
-    .table-scroll tbody tr,
-    .proj-panel,
-    .proj-wrap,
-    .verdict{
+    .table-scroll tbody tr{
       animation:none !important;
       opacity:1;
       transform:none;
