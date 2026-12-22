@@ -17,8 +17,27 @@
     --acid: #D8F24B;
     --display: "Bricolage Grotesque", sans-serif;
     --body: "Public Sans", sans-serif;
-    --transition-standard: 160ms cubic-bezier(0.25, 0.1, 0.25, 1);
-    --transition-smooth: 240ms cubic-bezier(0.25, 0.1, 0.25, 1);
+
+    /* Typography tokens (VectorLab: 3 weights max, no >600) */
+    --font-regular: 400;
+    --font-medium: 500;
+    --font-semibold: 600;
+    --text-meta: 0.75rem;      /* 12px - meta only */
+    --text-secondary: 0.875rem; /* 14px - supporting */
+    --text-body: 1rem;          /* 16px - primary */
+
+    /* Line heights: tight for headings, open for body */
+    --leading-tight: 1.15;
+    --leading-body: 1.55;
+    --leading-meta: 1.4;
+
+    /* Motion tokens (VectorLab: 100/150/200/300ms only) */
+    --motion-100: 100ms;
+    --motion-150: 150ms;
+    --motion-200: 200ms;
+    --motion-300: 300ms;
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -29,12 +48,13 @@
     background: var(--paper);
     color: var(--ink);
     font-family: var(--body);
-    font-size: 1rem;
-    line-height: 1.6;
+    font-size: var(--text-body);
+    font-weight: var(--font-regular);
+    line-height: var(--leading-body);
     -webkit-font-smoothing: antialiased;
     opacity: 0;
     transform: translateY(12px);
-    animation: fadeInUp 0.7s ease-out 0.15s forwards;
+    animation: fadeInUp var(--motion-300) var(--ease-out) 0.15s forwards;
   }
 
   @keyframes fadeInUp {
@@ -49,6 +69,12 @@
       animation: none;
       opacity: 1;
       transform: none;
+    }
+    .piece, .piece .title .arrow, .statement h1, .statement .sub, .note h2, .note p, .work h2, .cta, .foot-links a {
+      animation: none !important;
+      transition: none !important;
+      transform: none !important;
+      opacity: 1 !important;
     }
   }
 
