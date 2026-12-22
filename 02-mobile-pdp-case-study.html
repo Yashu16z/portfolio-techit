@@ -618,13 +618,13 @@
 
     <!-- right annotations -->
     <div class="col col-right">
-      <article class="note">
+      <article class="note fade-in" data-delay="3">
         <span class="num">03</span>
         <h2>Bundle arrives pre-selected</h2>
         <p>The Buy-2 offer is the default state with per-unit maths shown inline — the shopper upgrades before deciding, not after. <strong>Intent: AOV and basket CVR, benchmark +72%.</strong></p>
         <i class="dot" aria-hidden="true"></i>
       </article>
-      <article class="note">
+      <article class="note fade-in" data-delay="4">
         <span class="num">04</span>
         <h2>Objections killed at the decision point</h2>
         <p>COD, returns and a dated delivery promise sit inside the sticky bar and trust row — answered where the finger hesitates, not buried in a footer. <strong>Intent: checkout completion.</strong></p>
@@ -634,7 +634,7 @@
 
   </main>
 
-  <footer class="results">
+  <footer class="results fade-in" data-delay="5">
     <ul>
       <li><b>+23%</b><span>PDP conversion</span></li>
       <li><b>+92%</b><span>Checkout initiation</span></li>
@@ -644,5 +644,18 @@
   </footer>
 
 </div>
+
+<script>
+  // Intersection Observer for scroll-triggered animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('animated');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
 </body>
 </html>
