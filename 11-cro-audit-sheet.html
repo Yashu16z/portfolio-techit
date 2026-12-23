@@ -11,25 +11,22 @@
 <style>
   @media (max-width: 720px) { * { animation: none !important; transition: none !important; } }
   :root {
-    --paper: #FAFAF7;
-    --ink: #0A0A09;
-    --accent: #C41E3A;
-    --accent-alt: #D8F24B;
-    --muted: #6B6B63;
+    --paper: #121316;
+    --paper-card: #1A1C23;
+    --ink: #F2F2F5;
+    --ink-muted: #9E9FA9;
+    --accent: #E63946;
+    --accent-tint: #2C1619;
+    --border: #2A2D35;
     --display: "Instrument Serif", serif;
     --body: "Archivo", sans-serif;
     --mono: "IBM Plex Mono", ui-monospace, monospace;
-    --motion-300: 300ms;
-    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-    --crit: #C41E3A;
-    --crit-bg: #FDEBE7;
-    --high: #E85D04;
-    --high-bg: #FFF3E0;
-    --med: #7A4E00;
-    --med-bg: #F8EFDA;
-    --line: #E5E5DF;
-    --line-soft: #C9C9C2;
-    --mist: #F5F5F0;
+    --crit: #FF4D4D;
+    --crit-bg: #331A1A;
+    --high: #FFA500;
+    --high-bg: #332B1A;
+    --med: #FFD166;
+    --med-bg: #33301A;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
@@ -39,89 +36,115 @@
     font-size: 1rem;
     line-height: 1.55;
     -webkit-font-smoothing: antialiased;
-    opacity: 1;
-    transform: translateY(12px);
-    animation: fadeInUp var(--motion-300) var(--ease-out) 0.15s forwards;
   }
-  @keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
-  ::selection { background: var(--accent); color: var(--paper); }
+  ::selection { background: var(--accent); color: #fff; }
   a { color: inherit; }
-  .wrap { max-width: 68rem; margin: 0 auto; padding: 0 1.5rem; }
-  header.site { padding: 1.75rem 0 0; }
+  .wrap { max-width: 72rem; margin: 0 auto; padding: 0 1.5rem; }
+
+  header.site {
+    background: var(--paper-card);
+    border-bottom: 1px solid var(--border);
+    padding: 1.5rem 0;
+  }
   .masthead {
     display: flex; justify-content: space-between; align-items: baseline;
-    gap: 1rem; flex-wrap: wrap; padding-bottom: 1.25rem;
-    border-bottom: 2px solid var(--ink);
+    gap: 1rem; flex-wrap: wrap; max-width: 72rem; margin: 0 auto; padding: 0 1.5rem;
   }
-  .masthead .name { font-family: var(--display); font-weight: 800; font-size: 1.125rem; text-decoration: none; }
-  .masthead .role { font-size: 0.875rem; color: #4A4A45; }
-  .statement { padding: clamp(3.5rem, 9vw, 7rem) 0 clamp(3rem, 7vw, 5.5rem); }
-  .statement h1 { font-family: var(--display); font-weight: 800; font-size: clamp(2.375rem, 6.4vw, 5rem); line-height: 1.02; max-width: 17ch; text-wrap: balance; }
-  .statement h1 mark { background: linear-gradient(to top, #D8F24B 0.32em, transparent 0.32em); color: inherit; padding: 0 0.06em; }
-  .statement .sub { margin-top: 2rem; max-width: 52ch; font-size: 1.0625rem; color: #4A4A45; }
-  .content-wrapper { padding: clamp(2rem, 5vw, 3.5rem); background: var(--paper); border-radius: 0 0 16px 16px; box-shadow: -4px 8px 24px rgba(0,0,0,0.04); margin-top: -2rem; }
-  .content-wrapper header { border-bottom: 1px solid #C9C9C2; padding: 2rem 0 1.5rem; }
-  .content-wrapper .head-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 1.5rem; flex-wrap: wrap; }
-  .content-wrapper h1 { font-family: var(--display); font-weight: 700; font-size: clamp(1.75rem, 4vw, 2.75rem); line-height: 1.08; text-wrap: balance; }
-  .content-wrapper .head-sub { color: #4A4A45; margin-top: 1rem; max-width: 58ch; font-size: 1.125rem; }
-  .content-wrapper .head-meta { font-family: var(--mono); font-size: 0.75rem; color: #6B6B63; text-align: right; line-height: 1.8; }
-  .content-wrapper .strip { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid #E5E5DF; margin-top: 1.75rem; }
-  .content-wrapper .strip > div { padding: 1rem 1.25rem 0.25rem 0; }
-  .content-wrapper .strip > div + div { padding-left: 1.5rem; border-left: 1px solid #E5E5DF; }
-  .content-wrapper .strip dt { font-size: 0.75rem; font-weight: 600; color: #6B6B63; }
-  .content-wrapper .strip dd { margin-top: 0.25rem; }
-  .content-wrapper .strip .v { font-family: var(--mono); font-size: 1.5rem; font-weight: 600; }
-  .content-wrapper .strip .d { font-family: var(--mono); font-size: 0.75rem; color: #6B6B63; }
-  .content-wrapper .strip .up { color: var(--accent); }
-  .content-wrapper .strip .down { color: #C41E3A; }
-  .content-wrapper section { padding: 3.25rem 0 0.5rem; }
-  .content-wrapper h2 { font-family: var(--display); font-weight: 700; font-size: 1.375rem; margin-bottom: 1rem; }
-  .content-wrapper p { color: #4A4A45; margin-bottom: 1rem; }
-  .content-wrapper .panel { background: #FFFFFF; border: 1px solid #E5E5DF; border-radius: 6px; padding: 2rem; margin-top: 1.5rem; }
-  .content-wrapper table { border-collapse: collapse; width: 100%; font-size: 0.9375rem; }
-  .content-wrapper th, .content-wrapper td { padding: 0.75rem 1rem; text-align: left; border-bottom: 1px solid #E5E5DF; }
-  .content-wrapper th { font-weight: 600; color: #4A4A45; background: #FAFAF7; }
-  .content-wrapper td { color: #4A4A45; }
-  .content-wrapper tr:last-child td { border-bottom: none; }
-  .chip { display: inline-flex; align-items: center; gap: 6px; font-family: var(--body); font-size: 10px; font-weight: 600; letter-spacing: 0.06em; padding: 2px 8px; border-radius: 999px; }
+  .masthead .name { font-family: var(--display); font-weight: 700; font-size: 1.4rem; text-decoration: none; color: var(--ink); }
+  .masthead .role { font-size: 0.85rem; color: var(--ink-muted); }
+
+  .statement { padding: 4rem 0 3rem; max-width: 48rem; }
+  .statement h1 {
+    font-family: var(--display); font-weight: 800;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    line-height: 1.05; letter-spacing: -0.02em;
+    margin-bottom: 1rem; color: var(--ink);
+  }
+  .statement h1 mark { background: var(--accent-tint); color: var(--accent); padding: 0 0.08em; }
+  .statement .sub { font-size: 1.1rem; color: var(--ink-muted); line-height: 1.6; }
+
+  .content-wrapper {
+    background: var(--paper-card);
+    border: 1px solid var(--border);
+    border-radius: 1.5rem;
+    padding: 2.5rem;
+    margin-bottom: 4rem;
+    box-shadow: 0 20px 40px -15px rgba(0,0,0,0.5);
+  }
+  .content-wrapper header { border-bottom: 1px solid var(--border); padding-bottom: 2rem; margin-bottom: 2.5rem; }
+  .head-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; flex-wrap: wrap; }
+  .content-wrapper h1 { font-family: var(--display); font-weight: 700; font-size: 2.2rem; line-height: 1.1; color: var(--ink); }
+  .head-sub { color: var(--ink-muted); margin-top: 0.75rem; font-size: 1.05rem; max-width: 54ch; }
+  .head-meta { font-family: var(--mono); font-size: 0.75rem; color: var(--ink-muted); text-align: right; line-height: 1.8; }
+  .head-meta strong { color: var(--ink); }
+
+  .strip {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--border); margin-top: 2rem; padding-top: 1.5rem; gap: 1rem;
+  }
+  @media (max-width: 880px) { .strip { grid-template-columns: 1fr 1fr; } }
+  .strip dt { font-size: 0.75rem; font-weight: 600; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.08em; }
+  .strip .v { font-family: var(--mono); font-size: 1.6rem; font-weight: 600; color: var(--ink); margin-top: 0.25rem; }
+  .strip .d { font-family: var(--mono); font-size: 0.75rem; color: var(--ink-muted); margin-top: 0.15rem; }
+  .strip .up { color: #4ECC6D; }
+  .strip .down { color: var(--accent); }
+
+  section { margin-bottom: 3rem; }
+  section h2 { font-family: var(--display); font-weight: 700; font-size: 1.75rem; margin-bottom: 1rem; color: var(--ink); }
+  .sec-note { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 1.5rem; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 0.95rem; background: #14161C; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+  th, td { padding: 1rem 1.25rem; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { font-family: var(--mono); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted); background: #111318; }
+  td { color: var(--ink); }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(255,255,255,0.015); }
+
+  .chip { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.06em; padding: 4px 10px; border-radius: 999px; text-transform: uppercase; }
   .chip.crit { color: var(--crit); background: var(--crit-bg); }
   .chip.high { color: var(--high); background: var(--high-bg); }
   .chip.med { color: var(--med); background: var(--med-bg); }
-  .chip.ghost { color: var(--muted); border: 1px solid var(--line-soft); background: var(--mist); }
-  footer.site { border-top: 2px solid var(--ink); padding: 2.5rem 0 3.5rem; }
+  .chip.ghost { color: var(--ink-muted); border: 1px solid var(--border); background: #14161C; }
+
+  .priority-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  @media (max-width: 980px) { .priority-grid { grid-template-columns: 1fr; } }
+  .qw {
+    border: 1px solid var(--border); background: #14161C;
+    padding: 1.75rem; border-radius: 12px; position: relative;
+  }
+  .qw h3 { font-family: var(--display); font-size: 1.35rem; font-weight: 700; margin: 0.75rem 0 0.5rem; color: var(--ink); }
+  .qw p { font-size: 0.9rem; color: var(--ink-muted); line-height: 1.5; margin-bottom: 1rem; }
+
+  footer.site { border-top: 1px solid var(--border); padding: 3rem 0; font-size: 0.85rem; color: var(--ink-muted); }
   .foot-grid { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; flex-wrap: wrap; }
-  .foot-grid .cta { font-family: var(--display); font-weight: 700; font-size: clamp(1.375rem, 3vw, 2rem); }
-  .foot-links { list-style: none; text-align: right; font-size: 0.9375rem; }
+  .foot-grid .cta { font-family: var(--display); font-weight: 700; font-size: 1.8rem; color: var(--ink); }
+  .foot-links { list-style: none; text-align: right; }
   .foot-links li + li { margin-top: 0.4rem; }
-  .colophon { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid #C9C9C2; font-size: 0.8125rem; color: #4A4A45; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
-  .badge { display: inline-block; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.25em 0.75em; border-radius: 999px; }
-  .badge.critical { background: var(--crit); color: var(--paper); }
-  .badge.high { background: var(--high-bg); color: var(--high); }
-  .badge.medium { background: var(--med-bg); color: var(--med); }
-  .dot { display: inline-grid; place-items: center; width: 22px; height: 22px; margin-right: 8px; vertical-align: middle; color: var(--paper); background: var(--ink); border-radius: 50%; font-size: 11px; }
-  .dot.crit { background: var(--crit); }
-  .dot.high { background: var(--high); }
-  .dot.med { background: var(--med); }
-  .eff { font-family: var(--body); font-weight: 600; border: 1px solid var(--line-soft); padding: 2px 7px; background: var(--paper); font-size: 11px; border-radius: 4px; }
+  .colophon { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); font-size: 0.8rem; color: var(--ink-muted); display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  .dot { display: inline-grid; place-items: center; width: 22px; height: 22px; margin-right: 8px; vertical-align: middle; color: #fff; background: #333; border-radius: 50%; font-size: 11px; font-family: var(--mono); }
+  .dot.crit { background: var(--crit); color: #000; }
+  .dot.high { background: var(--high); color: #000; }
+  .dot.med { background: var(--med); color: #000; }
+  .eff { font-family: var(--mono); font-weight: 600; border: 1px solid var(--border); padding: 2px 7px; background: #111; font-size: 11px; border-radius: 4px; }
 </style>
 </head>
 <body>
+
 <header class="site">
-  <div class="wrap">
-    <div class="masthead">
-      <a class="name" href="index.html">Yash Srivastava</a>
-      <span class="role">UI/UX designer · portfolio focused on e-commerce and CRO</span>
-    </div>
-    <div class="statement">
-      <h1>The <mark>audit, delivered</mark></h1>
-      <p class="sub">The actual service: a mobile PDP teardown with severity-rated findings and this-week fixes.</p>
-    </div>
+  <div class="masthead">
+    <a class="name" href="index.html">Yash Srivastava</a>
+    <span class="role">UI/UX Designer &middot; CRO Specialist</span>
   </div>
 </header>
 
-<div class="content-wrapper">
-  <header>
-    <div class="wrap">
+<div class="wrap">
+  <div class="statement">
+    <h1>The audit, <mark>delivered</mark></h1>
+    <p class="sub">The actual service: a mobile PDP teardown with severity-rated findings and this-week fixes.</p>
+  </div>
+
+  <div class="content-wrapper">
+    <header>
       <div class="head-row">
         <div>
           <h1>Audit Sheet 2611 — Mobile PDP Audit</h1>
@@ -146,8 +169,8 @@
         </div>
         <div>
           <dt>Est. revenue at stake</dt>
-          <dd class="v">₹10.8L</dd>
-          <dd class="d down">Monthly, if top 3 fixed</dd>
+          <dd class="v" style="color:var(--crit)">₹10.8L</dd>
+          <dd class="d">Monthly, if top 3 fixed</dd>
         </div>
         <div>
           <dt>Confidence threshold</dt>
@@ -155,155 +178,135 @@
           <dd class="d">For ship decision</dd>
         </div>
       </dl>
-    </div>
-  </header>
+    </header>
 
-  <main class="wrap">
-    <section>
-      <h2>Findings — Graded and Priced</h2>
-      <p class="sec-note">SORTED BY SEVERITY, THEN EFFORT</p>
-      <table>
-        <thead>
-          <tr>
-            <th>#</th>
-            <th>Region</th>
-            <th>What's Wrong</th>
-            <th>Sev</th>
-            <th>Effort</th>
-            <th>Impact (est.)</th>
-            <th>Fix</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><span class="dot crit" aria-hidden="true">1</span>01</td>
-            <td>Add to cart<br><small>Sits below the fold at 375×812</small></td>
-            <td>ATC below the fold — a buyer who decides above the screen is 2 scrolls and 1 re-orient from bailing. Recordings show 9 of 23 users never scroll that far without bouncing off the accordions first.</td>
-            <td><span class="chip crit">CRITICAL</span></td>
-            <td><span class="eff">S</span></td>
-            <td>+8–15% ATC rate<br><small>EST. — COMPARABLE PDP WORK</small></td>
-            <td><strong>Compress above-fold block:</strong> tighter carousel ratio, title and price on one breath, ATC lands above 812px.</td>
-          </tr>
-          <tr>
-            <td><span class="dot high" aria-hidden="true">2</span>02</td>
-            <td>Image carousel<br><small>6 product-on-white shots, no context image</small></td>
-            <td>Every frame is the pouch on white. Nothing shows the brewed cup, the pouch next to a hand, or what 250g makes. First-time buyers can't size the value — recordings show users zooming to read the label.</td>
-            <td><span class="chip high">HIGH</span></td>
-            <td><span class="eff">M</span></td>
-            <td>+5–10% add-to-cart<br><small>EST. — FIRST-SESSION USERS</small></td>
-            <td><strong>Reorder + add 2 frames:</strong> lifestyle brew shot second, "what's in the box" flat-lay third.</td>
-          </tr>
-          <tr>
-            <td><span class="dot crit" aria-hidden="true">3</span>03</td>
-            <td>Price block<br><small>₹549, no anchor</small></td>
-            <td>Price floats with no reference point: no strike-through, no per-cup math, no comparison to the café habit the brand itself sells. ₹549 reads expensive against nothing — the kit is 25 cups, and the page never says so near the price.</td>
-            <td><span class="chip crit">CRITICAL</span></td>
-            <td><span class="eff">S</span></td>
-            <td>+4–9% conversion<br><small>EST. — PAID TRAFFIC SEGMENT</small></td>
-            <td><strong>Anchor in one line:</strong> "₹549 · ₹22/cup · 25 cups" directly under the price.</td>
-          </tr>
-          <tr>
-            <td><span class="dot med" aria-hidden="true">4</span>04</td>
-            <td>Accordions<br><small>4 panels, all collapsed</small></td>
-            <td>Shipping, returns, ingredients and brewing all start collapsed. "When will it arrive?" is the #1 support question and it hides behind a tap — users who can't find it leave to ask WhatsApp instead of buying.</td>
-            <td><span class="chip med">MEDIUM</span></td>
-            <td><span class="eff">S</span></td>
-            <td>−30% support tickets<br><small>EST. — TICKET VOLUME, NOT CVR</small></td>
-            <td><strong>Default-open shipping panel</strong> with a one-line delivery estimate by pin code.</td>
-          </tr>
-          <tr>
-            <td><span class="dot high" aria-hidden="true">5</span>05</td>
-            <td>Reviews<br><small>starts at y ≈ 1,400px</small></td>
-            <td>Social proof lives at the bottom of a long scroll. The rating summary is visible above the fold but there is not one review word before the user has committed to a full scroll — trust arrives after the decision point, not before it.</td>
-            <td><span class="chip high">HIGH</span></td>
-            <td><span class="eff">M</span></td>
-            <td>+3–8% conversion<br><small>EST. — NEW-VS-RETURNING SPLIT</small></td>
-            <td><strong>Pull one 5-star quote</strong> with a photo up beside the price block; keep the full wall where it is.</td>
-          </tr>
-          <tr>
-            <td><span class="dot med" aria-hidden="true">6</span>06</td>
-            <td>Sticky bar<br><small>threshold: full page scroll</small></td>
-            <td>The sticky buy bar only appears after the user has scrolled the entire page and bounced back up — i.e., exactly when intent is highest, the bar is finally there, but half of recordings never trigger it because they bounce mid-page.</td>
-            <td><span class="chip med">MEDIUM</span></td>
-            <td><span class="eff">S</span></td>
-            <td>+2–5% mobile ATC<br><small>EST. — MOBILE SEGMENT ONLY</small></td>
-            <td><strong>Trigger after the fold</strong> (once ATC scrolls past), not after the full page.</td>
-          </tr>
-          <tr>
-            <td><span class="dot med" aria-hidden="true">7</span>07</td>
-            <td>Load weight<br><small>hero images, 1.9 MB</small></td>
-            <td>Six unoptimized hero PNGs/JPGs total 1.9 MB; LCP measures 4.2s on a mid-range Android over 4G. Every additional second of PDP load has been costing this brand roughly 4% of adds-to-cart in our comparable tests.</td>
-            <td><span class="chip med">MEDIUM</span></td>
-            <td><span class="eff">S</span></td>
-            <td>+3–6% mobile CVR<br><small>EST. — FROM LCP 4.2s → <2.5s</small></td>
-            <td><strong>Convert to WebP/AVIF</strong>, lazy-load frames 2–6, preload the first image only.</td>
-          </tr>
-        </tbody>
-      </table>
-      <p style="font-size:0.875rem;color:#6B6B63;border-left:2px solid #C9C9C2;padding-left:10px;max-width:80ch;margin-top:1rem;">Honest framing, once: none of these ranges are guarantees. They are planning numbers from comparable D2C PDP audits at similar traffic. The sheet's job is to rank bets by expected value per dev-day — the test plan decides what's true.</p>
-    </section>
+    <main>
+      <section>
+        <h2>Findings — Graded and Priced</h2>
+        <p class="sec-note">Sorted by severity, then effort</p>
+        <div style="overflow-x: auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Region</th>
+                <th>What's Wrong</th>
+                <th>Sev</th>
+                <th>Effort</th>
+                <th>Impact (est.)</th>
+                <th>Fix</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="dot crit">1</span>01</td>
+                <td><strong>Add to cart</strong><br><small style="color:var(--ink-muted);">Sits below the fold at 375×812</small></td>
+                <td>ATC below the fold — a buyer who decides above the screen is 2 scrolls and 1 re-orient from bailing. Recordings show 9 of 23 users never scroll that far without bouncing off the accordions first.</td>
+                <td><span class="chip crit">CRITICAL</span></td>
+                <td><span class="eff">S</span></td>
+                <td>+8–15% ATC rate<br><small style="color:var(--ink-muted);">EST. — COMPARABLE PDP WORK</small></td>
+                <td><strong>Compress above-fold block:</strong> tighter carousel ratio, title and price on one breath, ATC lands above 812px.</td>
+              </tr>
+              <tr>
+                <td><span class="dot high">2</span>02</td>
+                <td><strong>Image carousel</strong><br><small style="color:var(--ink-muted);">6 product-on-white shots</small></td>
+                <td>Every frame is the pouch on white. Nothing shows the brewed cup, the pouch next to a hand, or what 250g makes. First-time buyers can't size the value.</td>
+                <td><span class="chip high">HIGH</span></td>
+                <td><span class="eff">M</span></td>
+                <td>+5–10% add-to-cart<br><small style="color:var(--ink-muted);">EST. — FIRST-SESSION</small></td>
+                <td><strong>Reorder + add 2 frames:</strong> lifestyle brew shot second, "what's in the box" flat-lay third.</td>
+              </tr>
+              <tr>
+                <td><span class="dot crit">3</span>03</td>
+                <td><strong>Price block</strong><br><small style="color:var(--ink-muted);">₹549, no anchor</small></td>
+                <td>Price floats with no reference point: no strike-through, no per-cup math, no comparison to the café habit the brand itself sells.</td>
+                <td><span class="chip crit">CRITICAL</span></td>
+                <td><span class="eff">S</span></td>
+                <td>+4–9% conversion<br><small style="color:var(--ink-muted);">EST. — PAID TRAFFIC</small></td>
+                <td><strong>Anchor in one line:</strong> "₹549 · ₹22/cup · 25 cups" directly under the price.</td>
+              </tr>
+              <tr>
+                <td><span class="dot med">4</span>04</td>
+                <td><strong>Accordions</strong><br><small style="color:var(--ink-muted);">4 panels collapsed</small></td>
+                <td>Shipping, returns, ingredients and brewing all start collapsed. "When will it arrive?" is the #1 support question.</td>
+                <td><span class="chip med">MEDIUM</span></td>
+                <td><span class="eff">S</span></td>
+                <td>−30% support tickets<br><small style="color:var(--ink-muted);">EST. — VOLUME</small></td>
+                <td><strong>Default-open shipping panel</strong> with a one-line delivery estimate by pin code.</td>
+              </tr>
+              <tr>
+                <td><span class="dot high">5</span>05</td>
+                <td><strong>Reviews</strong><br><small style="color:var(--ink-muted);">y ≈ 1,400px</small></td>
+                <td>Social proof lives at the bottom of a long scroll. Trust arrives after the decision point, not before it.</td>
+                <td><span class="chip high">HIGH</span></td>
+                <td><span class="eff">M</span></td>
+                <td>+3–8% conversion<br><small style="color:var(--ink-muted);">EST. — SPLIT</small></td>
+                <td><strong>Pull one 5-star quote</strong> with a photo up beside the price block.</td>
+              </tr>
+              <tr>
+                <td><span class="dot med">6</span>06</td>
+                <td><strong>Sticky bar</strong><br><small style="color:var(--ink-muted);">full scroll trigger</small></td>
+                <td>The sticky buy bar only appears after the user has scrolled the entire page and bounced back up.</td>
+                <td><span class="chip med">MEDIUM</span></td>
+                <td><span class="eff">S</span></td>
+                <td>+2–5% mobile ATC<br><small style="color:var(--ink-muted);">EST. — MOBILE</small></td>
+                <td><strong>Trigger after the fold</strong> (once ATC scrolls past), not after full page.</td>
+              </tr>
+              <tr>
+                <td><span class="dot med">7</span>07</td>
+                <td><strong>Load weight</strong><br><small style="color:var(--ink-muted);">1.9 MB hero images</small></td>
+                <td>Six unoptimized hero PNGs total 1.9 MB; LCP measures 4.2s on mid-range Android over 4G.</td>
+                <td><span class="chip med">MEDIUM</span></td>
+                <td><span class="eff">S</span></td>
+                <td>+3–6% mobile CVR<br><small style="color:var(--ink-muted);">EST. — LCP LIFT</small></td>
+                <td><strong>Convert to WebP/AVIF</strong>, lazy-load frames 2–6.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size: 0.85rem; color: var(--ink-muted); margin-top: 1rem; border-left: 2px solid var(--accent); padding-left: 12px;">Honest framing: none of these ranges are guarantees. They are planning numbers from comparable D2C PDP audits at similar traffic.</p>
+      </section>
 
-    <section>
-      <h2>Priority — The Week-One Bets</h2>
-      <p class="sec-note">HIGH IMPACT · LOW EFFORT · NO DESIGN DEPENDENCY</p>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem;margin-top:1.5rem;">
-        <article style="border:1.5px solid var(--accent);background:var(--paper);padding:1.5rem;border-radius:6px;position:relative;">
-          <div style="position:absolute;top:-10px;left:12px;background:var(--accent);color:var(--paper);font-family:var(--body);font-size:9px;font-weight:600;letter-spacing:0.14em;padding:2px 8px;border-radius:4px;">SHIP THIS WEEK</div>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;"><span style="width:26px;height:26px;display:grid;place-items:center;font-family:var(--body);font-size:12px;font-weight:600;color:var(--paper);background:var(--ink);border-radius:50%;">1</span><span class="chip ghost">EFFORT S · 01</span></div>
-          <h3 style="font-family:var(--display);font-size:15px;font-weight:700;margin-bottom:0.5rem;">Move the add-to-cart button above the fold</h3>
-          <p style="font-size:13px;color:#6B6B63;margin-bottom:0.75rem;">Tighten the carousel to 4:5, collapse the rating line, lift title and price into one compact block. The primary action stops being a treasure hunt.</p>
-          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;"><span class="chip crit">CRITICAL</span><span class="chip ghost">+8–15% ATC (EST.)</span></div>
-        </article>
-        <article style="border:1.5px solid var(--accent);background:var(--paper);padding:1.5rem;border-radius:6px;position:relative;">
-          <div style="position:absolute;top:-10px;left:12px;background:var(--accent);color:var(--paper);font-family:var(--body);font-size:9px;font-weight:600;letter-spacing:0.14em;padding:2px 8px;border-radius:4px;">SHIP THIS WEEK</div>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;"><span style="width:26px;height:26px;display:grid;place-items:center;font-family:var(--body);font-size:12px;font-weight:600;color:var(--paper);background:var(--ink);border-radius:50%;">3</span><span class="chip ghost">EFFORT S · 03</span></div>
-          <h3 style="font-family:var(--display);font-size:15px;font-weight:700;margin-bottom:0.5rem;">Anchor the price with per-cup math</h3>
-          <p style="font-size:13px;color:#6B6B63;margin-bottom:0.75rem;">One line of copy — "₹549 · ₹22/cup · 25 cups" — does more for perceived value than a redesign of the whole block. Copy change, not a project.</p>
-          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;"><span class="chip crit">CRITICAL</span><span class="chip ghost">+4–9% CVR (EST.)</span></div>
-        </article>
-        <article style="border:1.5px solid var(--accent);background:var(--paper);padding:1.5rem;border-radius:6px;position:relative;">
-          <div style="position:absolute;top:-10px;left:12px;background:var(--accent);color:var(--paper);font-family:var(--body);font-size:9px;font-weight:600;letter-spacing:0.14em;padding:2px 8px;border-radius:4px;">SHIP THIS WEEK</div>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;"><span style="width:26px;height:26px;display:grid;place-items:center;font-family:var(--body);font-size:12px;font-weight:600;color:var(--paper);background:var(--ink);border-radius:50%;">7</span><span class="chip ghost">EFFORT S · 07</span></div>
-          <h3 style="font-family:var(--display);font-size:15px;font-weight:700;margin-bottom:0.5rem;">Compress the hero images</h3>
-          <p style="font-size:13px;color:#6B6B63;margin-bottom:0.75rem;">1.9 MB to under 400 KB with AVIF and lazy-loading the tail frames. The cheapest conversion lift on this sheet is a build task, not a design task.</p>
-          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;"><span class="chip med">MEDIUM</span><span class="chip ghost">+3–6% CVR (EST.)</span></div>
-        </article>
-      </div>
-    </section>
-
-    <section>
-      <h2>Then, In Order of Expected Value Per Dev-Day</h2>
-      <div style="border:1px solid #C9C9C2;background:var(--mist);padding:1.5rem;border-radius:6px;margin-top:1.5rem;">
-        <ol style="list-style:none;display:flex;flex-wrap:wrap;gap:0.5rem 0;font-family:var(--body);font-size:12px;">
-          <li style="display:flex;align-items:center;gap:0.5rem;"><span style="border:1px solid var(--line);background:var(--paper);padding:4px 10px;font-weight:600;border-radius:4px;">4 · shipping accordion <em style="font-style:normal;color:#6B6B63;font-weight:400;">S</em></span></li>
-          <li style="display:flex;align-items:center;gap:0.5rem;"><span style="border:1px solid var(--line);background:var(--paper);padding:4px 10px;font-weight:600;border-radius:4px;">6 · sticky bar threshold <em style="font-style:normal;color:#6B6B63;font-weight:400;">S</em></span></li>
-          <li style="display:flex;align-items:center;gap:0.5rem;"><span style="border:1px solid var(--line);background:var(--paper);padding:4px 10px;font-weight:600;border-radius:4px;">2 · carousel reorder <em style="font-style:normal;color:#6B6B63;font-weight:400;">M</em></span></li>
-          <li style="display:flex;align-items:center;gap:0.5rem;"><span style="border:1px solid var(--line);background:var(--paper);padding:4px 10px;font-weight:600;border-radius:4px;">5 · review quote pull-up <em style="font-style:normal;color:#6B6B63;font-weight:400;">M</em></span></li>
-        </ol>
-      </div>
-    </section>
-
-    <footer>
-      <span>Audit Sheet 2611 · Chai Day Co. concept · all metrics are illustrative projections</span>
-      <span class="num">Designed &amp; built by Yash — CRO portfolio piece</span>
-    </footer>
-  </main>
+      <section>
+        <h2>Priority — The Week-One Bets</h2>
+        <div class="priority-grid">
+          <article class="qw">
+            <span style="font-family:var(--mono); font-size:0.7rem; font-weight:700; color:var(--accent); letter-spacing:0.08em;">EFFORT S · 01</span>
+            <h3>Move add-to-cart above the fold</h3>
+            <p>Tighten the carousel to 4:5, collapse rating line, lift title and price into one compact block.</p>
+            <span class="chip crit">CRITICAL</span>
+          </article>
+          <article class="qw">
+            <span style="font-family:var(--mono); font-size:0.7rem; font-weight:700; color:var(--accent); letter-spacing:0.08em;">EFFORT S · 03</span>
+            <h3>Anchor price with per-cup math</h3>
+            <p>One line of copy does more for perceived value than a redesign of the whole block.</p>
+            <span class="chip crit">CRITICAL</span>
+          </article>
+          <article class="qw">
+            <span style="font-family:var(--mono); font-size:0.7rem; font-weight:700; color:var(--accent); letter-spacing:0.08em;">EFFORT S · 07</span>
+            <h3>Compress hero images</h3>
+            <p>1.9 MB to under 400 KB with AVIF and lazy-loading tail frames.</p>
+            <span class="chip med">MEDIUM</span>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
 </div>
 
-<footer class="site">
-  <div class="wrap">
-    <div class="foot-grid">
-      <p class="cta">Want the experiment plan for finding #1? Ask.</p>
-      <ul class="foot-links">
-        <li><a href="mailto:Yashsrivastava1602@gmail.com">Yashsrivastava1602@gmail.com</a></li>
-        <li><a href="https://www.linkedin.com/in/yash-srivastava1602/" rel="noopener">LinkedIn</a></li>
-      </ul>
-    </div>
-    <div class="colophon">
-      <span>&copy; 2026 Yash Srivastava</span>
-      <span>Concept work. Metrics are hypotheses until A/B tested — which is the point.</span>
-    </div>
+<footer class="site wrap">
+  <div class="foot-grid">
+    <p class="cta">Want the experiment plan for finding #1? Ask.</p>
+    <ul class="foot-links">
+      <li><a href="mailto:Yashsrivastava1602@gmail.com">Yashsrivastava1602@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/yash-srivastava1602/" rel="noopener">LinkedIn</a></li>
+    </ul>
+  </div>
+  <div class="colophon">
+    <span>&copy; 2026 Yash Srivastava</span>
+    <span>Audit Sheet 2611 · Chai Day Co. · Concept work</span>
   </div>
 </footer>
+
 </body>
 </html>
