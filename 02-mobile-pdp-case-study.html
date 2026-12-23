@@ -11,72 +11,166 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+/* Mobile optimization: disable staggered animations on small screens */
+@media (max-width: 720px) {
+  .piece { animation: none !important; opacity: 1 !important; transform: none !important; }
+}
+
 <style>
-  /* Animation styles */
-  .fade-in {
+  :root {
+    --paper: #FAFAF7;
+    --ink: #0A0A09;
+    --accent: #C41E3A;
+    --display: "Instrument Serif", serif;
+    --body: "Archivo", sans-serif;
+
+    /* Typography tokens (VectorLab: 3 weights max, no >600) */
+    --font-regular: 400;
+    --font-medium: 500;
+    --font-semibold: 600;
+    --text-meta: 0.75rem;
+    --text-secondary: 0.875rem;
+    --text-body: 1rem;
+
+    /* Line heights: tight for headings, open for body */
+    --leading-tight: 1.15;
+    --leading-body: 1.55;
+    --leading-meta: 1.4;
+
+    /* Motion tokens (VectorLab: 100/150/200/300ms only) */
+    --motion-100: 100ms;
+    --motion-200: 200ms;
+    --motion-300: 300ms;
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: var(--text-body);
+    font-weight: var(--font-regular);
+    line-height: var(--leading-body);
+    -webkit-font-smoothing: antialiased;
     opacity: 0;
-    transform: translateY(20px);
-    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    transform: translateY(12px);
+    animation: fadeInUp var(--motion-300) var(--ease-out) 0.15s forwards;
   }
 
-  .fade-in.animated {
-    opacity: 1;
-    transform: translateY(0);
+  @keyframes fadeInUp {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 
-  /* Staggered animation delays */
-  [data-delay="0"] { transition-delay: 0ms; }
-  [data-delay="1"] { transition-delay: 60ms; }
-  [data-delay="2"] { transition-delay: 120ms; }
-  [data-delay="3"] { transition-delay: 180ms; }
-  [data-delay="4"] { transition-delay: 240ms; }
-
-  :root{
-    --paper:#ECE7DA;          /* case-study frame ground */
-    --paper-line:#C9C2B0;     /* frame hairlines */
-    --cream:#FBF7EE;          /* PDP ground */
-    --cream-deep:#F3EDDE;     /* PDP panels */
-    --ink:#211D16;            /* PDP text */
-    --ink-soft:#5C5546;       /* PDP secondary, tinted from hue (>=4.5:1 on cream) */
-    --green:#1E3B2A;          /* committed accent */
-    --green-deep:#152C1F;
-    --green-tint:#E2E9DF;
-    --oxblood:#77291F;        /* price / save accent */
-    --gold:#A97F2C;           /* stars */
-    --bezel:#191610;
-    --frame-ink:#3A3428;
-    --frame-soft:#6E6653;
-    font-size:16px;
+  @media (prefers-reduced-motion: reduce) {
+    body {
+      animation: none;
+      opacity: 1;
+      transform: none;
+    }
+    .piece, .piece .title .arrow, .statement h1, .statement .sub, .note h2, .note p, .work h2, .cta, .foot-links a {
+      animation: none !important;
+      transition: none !important;
+      transform: none !important;
+      opacity: 1 !important;
+    }
   }
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{
-    background:var(--paper);
-    color:var(--frame-ink);
-    font-family:"Archivo",sans-serif;
-    -webkit-font-smoothing:antialiased;
-    line-height:1.5;
-  }
-  ::selection{background:var(--green);color:var(--cream)}
-  :focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:2px}
 
-  .wrap{max-width:1280px;margin:0 auto;padding:clamp(20px,4vw,56px) clamp(16px,4vw,48px) 72px}
+  ::selection { background: var(--accent); color: var(--ink); }
+
+  a { color: inherit; }
+
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+    border-radius: 1px;
+  }
+
+  .wrap {
+    max-width: 68rem;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  /* ---------- header ---------- */
+
+  header.site {
+    padding: 1.75rem 0 0;
+  }
+
+  .masthead {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding-bottom: 1.25rem;
+    border-bottom: 2px solid var(--ink);
+  }
+
+  .masthead .name {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 1.125rem;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+
+  .masthead .role {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--ink-soft);
+  }
+
+  .statement {
+    padding: clamp(3.5rem, 9vw, 7rem) 0 clamp(3rem, 7vw, 5.5rem);
+  }
+
+  .statement h1 {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(2.375rem, 6.4vw, 5rem);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    max-width: 17ch;
+    text-wrap: balance;
+  }
+
+  .statement h1 mark {
+    background: linear-gradient(to top, #D8F24B 0.32em, transparent 0.32em);
+    color: inherit;
+    padding: 0 0.06em;
+  }
+
+  .statement .sub {
+    margin-top: 2rem;
+    max-width: 52ch;
+    font-size: 1.0625rem;
+    color: #4A4A45;
+  }
 
   /* ---------- case-study frame (quiet) ---------- */
   .case-head{
     display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;
-    padding-bottom:18px;border-bottom:1px solid var(--paper-line);
+    padding-bottom:18px;border-bottom:1px solid #C9C9C2;
   }
   .case-head h1{
     font-family:"Instrument Serif",serif;font-weight:400;
-    font-size:clamp(1.6rem,3.2vw,2.4rem);letter-spacing:-0.01em;color:var(--frame-ink);
+    font-size:clamp(1.6rem,3.2vw,2.4rem);letter-spacing:-0.01em;color:var(--ink);
   }
-  .case-head h1 em{font-style:italic;color:var(--oxblood)}
+  .case-head h1 em{font-style:italic;color:#77291F}
   .case-head p{
-    font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--frame-soft);
+    font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#4A4A45;
   }
   .case-sub{
-    margin-top:14px;max-width:62ch;font-size:.95rem;color:var(--frame-soft);
+    margin-top:14px;max-width:62ch;font-size:.95rem;color:#4A4A45;
   }
 
   /* ---------- board: annotations around phone ---------- */

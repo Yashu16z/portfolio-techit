@@ -5,8 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
 <title>Checkout Funnel Optimization — Shyle Case Study</title>
 <style>
-  /* Mobile optimization: disable complex animations on small screens */
-  @media (max-width: 720px) { * { animation: none !important; transition: none !important; } }
+  /* Mobile optimization: disable staggered animations on small screens */
+  @media (max-width: 720px) {
+    .piece { animation: none !important; opacity: 1 !important; transform: none !important; }
+  }
   </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

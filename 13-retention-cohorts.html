@@ -4,603 +4,1360 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
 <title>Retention Ledger — Cohort & LTV Review</title>
+<meta name="description" content="A retention analyst's Monday surface: cohort grid, repeat-rate trend, LTV by channel, at-risk flags with owners. Concept work by Yash Srivastava.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   /* Mobile optimization: disable complex animations on small screens */
   @media (max-width: 720px) { * { animation: none !important; transition: none !important; } }
   </style>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Libre+Franklin:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
 <style>
-  /* Entrance animations for retention cohorts page */
-  @keyframes slideUpFade {
-    from {
-      opacity: 0;
-      transform: translateY(20px);
-    }
+  :root {
+    --paper: #FAFAF7;
+    --ink: #0A0A09;
+    --accent: #C41E3A;
+    --display: "Instrument Serif", serif;
+    --body: "Archivo", sans-serif;
+
+    /* Typography tokens (VectorLab: 3 weights max, no >600) */
+    --font-regular: 400;
+    --font-medium: 500;
+    --font-semibold: 600;
+    --text-meta: 0.75rem;
+    --text-secondary: 0.875rem;
+    --text-body: 1rem;
+
+    /* Line heights: tight for headings, open for body */
+    --leading-tight: 1.15;
+    --leading-body: 1.55;
+    --leading-meta: 1.4;
+
+    /* Motion tokens (VectorLab: 100/150/200/300ms only) */
+    --motion-100: 100ms;
+    --motion-150: 150ms;
+    --motion-200: 200ms;
+    --motion-300: 300ms;
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: var(--text-body);
+    font-weight: var(--font-regular);
+    line-height: var(--leading-body);
+    -webkit-font-smoothing: antialiased;
+    opacity: 0;
+    transform: translateY(12px);
+    animation: fadeInUp var(--motion-300) var(--ease-out) 0.15s forwards;
+  }
+
+  @keyframes fadeInUp {
     to {
       opacity: 1;
       transform: translateY(0);
     }
   }
 
-  @keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
-  }
-
-  /* Header and KPIs - immediate fade in */
-  header {
-    animation: fadeIn 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-  }
-
-  .strip > div {
-    animation: fadeIn 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-  }
-
-  /* Cohort grid - staggered table rows */
-  .cohorts tbody tr {
-    opacity: 0;
-    animation: slideUpFade 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-  }
-
-  .cohorts tbody tr:nth-child(1) { animation-delay: 0.05s; }
-  .cohorts tbody tr:nth-child(2) { animation-delay: 0.1s; }
-
-  /* Staggered 50ms per row as requested */
-  .cohorts tbody tr:nth-child(3) { animation-delay: 0.15s; }
-  .cohorts tbody tr:nth-child(4) { animation-delay: 0.2s; }
-
-  .cohorts tbody tr:nth-child(5) { animation-delay: 0.25s; }
-
-  .cohorts tbody tr:nth-child(6) { animation-delay: 0.3s; }
-
-  /* Trend chart elements - fade in with slight delay */
-  .trend-fig svg * {
-    animation: fadeIn 0.4s cubic-bezier(0.4, 0, 0.2, 1) 0.5s forwards;
-  }
-
-  /* Risk table rows - staggered */
-  .risk tbody tr {
-    opacity: 0;
-    animation: slideUpFade 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-  }
-
-  .risk tbody tr:nth-child(1) { animation-delay: 0.05s; }
-  .risk tbody tr:nth-child(2) { animation-delay: 0.1s; }
-
-  /* Callout section - delayed fade in */
-  .callout {
-    animation: fadeIn 0.5s cubic-bezier(0.4, 0, 0.2, 1) 0.6s forwards;
-  }
-
-  /* Reduced motion support */
   @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
+    body {
+      animation: none;
+      opacity: 1;
+      transform: none;
+    }
+    .piece, .piece .title .arrow, .statement h1, .statement .sub, .note h2, .note p, .work h2, .cta, .foot-links a, .content-wrapper * {
       animation: none !important;
       transition: none !important;
+      transform: none !important;
+      opacity: 1 !important;
     }
   }
-  /* Cold slate review room. Lime is rationed: cohort-health verdicts only. */
-  :root{
-    --bg:#181C22;
-    --panel:#1F252D;
-    --panel-2:#232A33;
-    --line:#39424E;
-    --line-soft:#2B323B;
-    --ink:#E9ECEF;
-    --ink-2:#B3BCC6;
-    --ink-3:#8D97A3;
-    --lime:#C8F04B;
-    --lime-ink:#16200A;
-    --flag:#F0A35C;
-    --flag-ink:#2A1806;
-    /* ramp keyed to retention band: lighter = healthier */
-    --cell:#E4E9EE;      /* 34–41% */
-    --cell-2:#C3CBD4;    /* 29–33% */
-    --cell-3:#A2ABB6;    /* 25–28% */
-    --cell-4:#8F98A3;    /* 21–24% */
-    --cell-5:#7E8792;    /* 18–20% */
-    --cell-6:#6E7783;    /* ≤17% */
-    --sans:"Libre Franklin",system-ui,sans-serif;
-    --mono:"IBM Plex Mono",ui-monospace,monospace;
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{
-    background:var(--bg);
-    color:var(--ink);
-    font-family:var(--sans);
-    font-size:15px;
-    line-height:1.55;
-    -webkit-font-smoothing:antialiased;
-  }
-  ::selection{background:var(--lime);color:var(--lime-ink)}
-  :focus-visible{outline:2px solid var(--lime);outline-offset:3px;border-radius:2px}
-  a{color:var(--ink-2);text-underline-offset:3px}
-  a:hover{color:var(--ink)}
 
-  .num{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-0.01em}
+  ::selection { background: var(--accent); color: var(--paper); }
 
-  .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+  a { color: inherit; }
+
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+    border-radius: 1px;
+  }
+
+  .wrap {
+    max-width: 68rem;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
 
   /* ---------- header ---------- */
-  header{
-    border-bottom:1px solid var(--line);
-    padding:34px 0 30px;
-  }
-  .head-row{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
-  h1{
-    font-size:clamp(1.7rem,3.4vw,2.5rem);
-    font-weight:700;
-    letter-spacing:-0.03em;
-    line-height:1.08;
-    text-wrap:balance;
-  }
-  .head-sub{color:var(--ink-2);margin-top:10px;max-width:58ch}
-  .head-meta{
-    font-family:var(--mono);
-    font-size:12.5px;
-    color:var(--ink-3);
-    text-align:right;
-    line-height:1.8;
-    white-space:nowrap;
-  }
-  .head-meta strong{color:var(--ink-2);font-weight:500}
 
-  /* week strip: four verdict figures, ledger rule under */
-  .strip{
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    border-top:1px solid var(--line-soft);
-    margin-top:28px;
-  }
-  .strip > div{padding:16px 20px 4px 0}
-  .strip > div + div{padding-left:24px;border-left:1px solid var(--line-soft)}
-  .strip dt{font-size:12.5px;font-weight:600;color:var(--ink-3);letter-spacing:0.01em}
-  .strip dd{margin-top:4px}
-  .strip .v{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:1.55rem;font-weight:600;letter-spacing:-0.02em}
-  .strip .d{font-family:var(--mono);font-size:12px;color:var(--ink-3);margin-top:2px}
-  .strip .up{color:var(--lime)}
-  .strip .down{color:var(--flag)}
-
-  /* ---------- sections ---------- */
-  section{padding:52px 0 8px}
-  .sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap;margin-bottom:22px}
-  h2{font-size:1.3rem;font-weight:700;letter-spacing:-0.02em}
-  .sec-note{font-size:13px;color:var(--ink-3);max-width:52ch}
-
-  .panel{
-    background:var(--panel);
-    border:1px solid var(--line-soft);
-    border-radius:6px;
-    overflow:hidden;
+  header.site {
+    padding: 1.75rem 0 0;
   }
 
-  /* ---------- cohort grid ---------- */
-  .grid-scroll{overflow-x:auto}
-  table.cohorts{
-    border-collapse:collapse;
-    width:100%;
-    min-width:840px;
-    font-family:var(--mono);
-    font-variant-numeric:tabular-nums;
-    font-size:13px;
-  }
-  .cohorts caption{
-    caption-side:top;text-align:left;
-    padding:14px 16px 12px;
-    font-family:var(--sans);font-size:13px;color:var(--ink-3);
-  }
-  .cohorts th,.cohorts td{padding:9px 12px;text-align:right;white-space:nowrap}
-  .cohorts thead th{
-    font-weight:500;color:var(--ink-3);font-size:11.5px;
-    border-bottom:1px solid var(--line);
-    letter-spacing:0.02em;
-  }
-  .cohorts tbody th{
-    font-weight:500;color:var(--ink-2);text-align:left;
-  }
-  .cohorts tbody tr{border-bottom:1px solid var(--line-soft)}
-  .cohorts tbody tr:last-child{border-bottom:none}
-  .cohorts td{color:var(--ink-2)}
-  .cohorts .m0{background:var(--lime);color:var(--lime-ink);font-weight:600}
-  .cohorts .b1{background:var(--cell);color:#1A1F25}
-  .cohorts .b2{background:var(--cell-2);color:#1A1F25}
-  .cohorts .b3{background:var(--cell-3);color:#14181D}
-  .cohorts .b4{background:var(--cell-4);color:#12161B}
-  .cohorts .b5{background:var(--cell-5);color:#0F1317}
-  .cohorts .b6{background:var(--cell-6);color:#0D1013}
-  .cohorts td.dim{color:var(--ink-3)}
-  .cohorts .at-risk td, .cohorts .at-risk th{box-shadow:inset 0 -2px 0 0 var(--flag)}
-  .cohorts tbody tr:hover td:not(.m0){filter:brightness(1.06)}
-  .cohorts tbody tr:hover th{color:var(--ink)}
-
-  .legend{
-    display:flex;gap:22px;flex-wrap:wrap;align-items:center;
-    padding:12px 16px 14px;
-    font-size:12px;color:var(--ink-3);
-    border-top:1px solid var(--line-soft);
-  }
-  .legend .key{display:inline-flex;align-items:center;gap:7px}
-  .swatch{width:13px;height:13px;border-radius:2px;display:inline-block}
-  .sw-lime{background:var(--lime)}
-  .sw-flag{height:3px;width:16px;background:var(--flag);border-radius:0}
-
-  /* ---------- lower two-column ---------- */
-  .duo{display:grid;grid-template-columns:1.15fr 1fr;gap:22px;align-items:start}
-  .panel-head{padding:16px 18px 0}
-  .panel-head h3{font-size:1.02rem;font-weight:700;letter-spacing:-0.01em}
-  .panel-head p{font-size:12.5px;color:var(--ink-3);margin-top:3px}
-
-  /* trend chart */
-  .trend-fig{padding:10px 14px 14px}
-  .trend-fig svg{width:100%;height:auto;display:block}
-  .trend-fig figcaption{font-size:12px;color:var(--ink-3);padding:8px 4px 0}
-
-  /* LTV bars */
-  .ltv{padding:18px 18px 16px}
-  .ltv-row{display:grid;grid-template-columns:86px 1fr 92px;gap:12px;align-items:center;padding:9px 0}
-  .ltv-row + .ltv-row{border-top:1px solid var(--line-soft)}
-  .ltv-name{font-size:13px;font-weight:600}
-  .ltv-name small{display:block;font-weight:400;color:var(--ink-3);font-size:11.5px;margin-top:1px}
-  .ltv-track{background:var(--panel-2);border-radius:3px;height:26px;position:relative}
-  .ltv-bar{height:100%;border-radius:3px 0 0 3px;background:var(--ink-3);min-width:2px}
-  .ltv-bar.organic{background:var(--cell-2)}
-  .ltv-bar.referral{background:var(--cell-4)}
-  .ltv-val{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:13.5px;text-align:right;color:var(--ink)}
-  .ltv-foot{
-    margin-top:14px;padding-top:12px;border-top:1px solid var(--line);
-    font-size:12.5px;color:var(--ink-3);max-width:60ch;
-  }
-  .ltv-foot .num{color:var(--ink-2)}
-
-  /* ---------- callout ---------- */
-  .callout{
-    background:var(--panel);
-    border:1px solid var(--line-soft);
-    border-radius:6px;
-    padding:26px 28px;
-    display:grid;
-    grid-template-columns:220px 1fr;
-    gap:26px;
-  }
-  .callout .big{
-    font-family:var(--mono);font-variant-numeric:tabular-nums;
-    font-size:2.6rem;font-weight:600;letter-spacing:-0.03em;line-height:1;
-  }
-  .callout .big span{font-size:1.1rem;color:var(--ink-3);font-weight:400}
-  .callout .who{font-size:12.5px;color:var(--ink-3);margin-top:8px;line-height:1.7}
-  .callout blockquote{
-    font-size:1.02rem;line-height:1.65;color:var(--ink-2);
-    border-left:2px solid var(--line);padding-left:22px;
-    max-width:66ch;
-  }
-  .callout blockquote strong{color:var(--ink);font-weight:600}
-  .callout cite{
-    display:block;margin-top:14px;font-style:normal;
-    font-family:var(--mono);font-size:12px;color:var(--ink-3);
+  .masthead {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding-bottom: 1.25rem;
+    border-bottom: 2px solid var(--ink);
   }
 
-  /* ---------- at-risk table ---------- */
-  table.risk{border-collapse:collapse;width:100%;font-size:13.5px}
-  .risk th{
-    text-align:left;font-size:11.5px;font-weight:500;color:var(--ink-3);
-    padding:12px 14px;border-bottom:1px solid var(--line);letter-spacing:0.02em;
+  .masthead .name {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 1.125rem;
+    letter-spacing: -0.02em;
+    text-decoration: none;
   }
-  .risk td{padding:13px 14px;border-bottom:1px solid var(--line-soft);vertical-align:top;color:var(--ink-2)}
-  .risk tr:last-child td{border-bottom:none}
-  .risk td:first-child{font-family:var(--mono);font-variant-numeric:tabular-nums;color:var(--ink);font-weight:500;white-space:nowrap}
-  .risk .num{color:var(--ink)}
-  .risk .why{max-width:46ch}
-  .risk tbody tr:hover td{background:var(--panel-2)}
-  .pill{
-    display:inline-block;font-family:var(--mono);font-size:11px;font-weight:600;
-    padding:2px 8px;border-radius:3px;white-space:nowrap;
-  }
-  .pill-flag{background:var(--flag);color:var(--flag-ink)}
-  .pill-lime{background:var(--lime);color:var(--lime-ink)}
 
-  footer{
-    margin-top:56px;border-top:1px solid var(--line);
-    padding:22px 0 40px;
-    font-size:12px;color:var(--ink-3);
-    display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  .masthead .role {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #4A4A45;
   }
-  footer .num{color:var(--ink-3)}
 
-  @media (max-width:880px){
-    .duo{grid-template-columns:1fr}
-    .callout{grid-template-columns:1fr;gap:18px}
-    .strip{grid-template-columns:1fr 1fr}
-    .strip > div:nth-child(3){border-left:none;padding-left:0}
-    .strip > div:nth-child(n+3){border-top:1px solid var(--line-soft);margin-top:12px;padding-top:14px}
-    .head-meta{text-align:left;white-space:normal}
-    .risk .why{max-width:none}
+  .statement {
+    padding: clamp(3.5rem, 9vw, 7rem) 0 clamp(3rem, 7vw, 5.5rem);
+  }
+
+  .statement h1 {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(2.375rem, 6.4vw, 5rem);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    max-width: 17ch;
+    text-wrap: balance;
+  }
+
+  .statement h1 mark {
+    background: linear-gradient(to top, #D8F24B 0.32em, transparent 0.32em);
+    color: inherit;
+    padding: 0 0.06em;
+  }
+
+  .statement .sub {
+    margin-top: 2rem;
+    max-width: 52ch;
+    font-size: 1.0625rem;
+    color: #4A4A45;
+  }
+
+  /* ---------- index ---------- */
+
+  .work {
+    border-top: 2px solid var(--ink);
+    padding: clamp(2.5rem, 6vw, 4rem) 0 clamp(3.5rem, 8vw, 6rem);
+  }
+
+  .work h2 {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    letter-spacing: -0.03em;
+    margin-bottom: 2.25rem;
+  }
+
+  .index-list {
+    list-style: none;
+  }
+
+  .index-list li + li { border-top: 1px solid #C9C9C2; }
+
+  .piece {
+    display: grid;
+    grid-template-columns: 3.5rem 1fr auto;
+    grid-template-areas:
+      "num title tag"
+      "num desc  tag";
+    column-gap: 1.5rem;
+    align-items: baseline;
+    padding: 1.5rem 0.75rem;
+    margin: 0 -0.75rem;
+    text-decoration: none;
+    transition: background-color var(--motion-150) ease-out, transform var(--motion-150) ease-out, opacity var(--motion-150) ease-out;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp var(--motion-300) var(--ease-out) forwards;
+  }
+
+  .piece:nth-child(1) { animation-delay: 0.15s; }
+  .piece:nth-child(2) { animation-delay: 0.20s; }
+  .piece:nth-child(3) { animation-delay: 0.25s; }
+  .piece:nth-child(4) { animation-delay: 0.30s; }
+  .piece:nth-child(5) { animation-delay: 0.35s; }
+  .piece:nth-child(6) { animation-delay: 0.40s; }
+  .piece:nth-child(7) { animation-delay: 0.45s; }
+  .piece:nth-child(8) { animation-delay: 0.50s; }
+  .piece:nth-child(9) { animation-delay: 0.55s; }
+  .piece:nth-child(10) { animation-delay: 0.60s; }
+  .piece:nth-child(11) { animation-delay: 0.65s; }
+  .piece:nth-child(12) { animation-delay: 0.70s; }
+  .piece:nth-child(13) { animation-delay: 0.75s; }
+  .piece:nth-child(14) { animation-delay: 0.80s; }
+  .piece:nth-child(15) { animation-delay: 0.85s; }
+  .piece:nth-child(16) { animation-delay: 0.90s; }
+
+  .piece:hover { background: #ECECE6; }
+  .piece:hover { transform: translateY(-2px); }
+
+  .piece .num {
+    grid-area: num;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 0.9375rem;
+    color: #4A4A45;
+    font-variant-numeric: tabular-nums;
+    align-self: start;
+    padding-top: 0.3em;
+  }
+
+  .piece .title {
+    grid-area: title;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+
+  .piece .title .arrow {
+    width: 1.1em;
+    height: 0.7em;
+    flex: none;
+    transform: translateX(-0.4em);
+    opacity: 0;
+    transition: transform var(--motion-150) ease-out, opacity var(--motion-150) ease-out;
+  }
+
+  .piece:hover .title .arrow,
+  .piece:focus-visible .title .arrow {
+    transform: translateX(0);
+    opacity: 1;
+  }
+
+  .piece .desc {
+    grid-area: desc;
+    max-width: 58ch;
+    margin-top: 0.35rem;
+    color: #4A4A45;
+    font-size: 0.9375rem;
+  }
+
+  .piece .tag {
+    grid-area: tag;
+    align-self: center;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    padding: 0.3em 0.85em;
+    white-space: nowrap;
+  }
+
+  .piece:hover .tag { background: var(--accent); border-color: var(--ink); }
+
+  /* ---------- footer ---------- */
+
+  footer.site {
+    border-top: 2px solid var(--ink);
+    padding: 2.5rem 0 3.5rem;
+  }
+
+  .foot-grid {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .foot-grid .cta {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(1.375rem, 3vw, 2rem);
+    letter-spacing: -0.025em;
+    max-width: 22ch;
+    line-height: 1.15;
+  }
+
+  .foot-links {
+    list-style: none;
+    text-align: right;
+    font-size: 0.9375rem;
+  }
+
+  .foot-links li + li { margin-top: 0.4rem; }
+
+  .foot-links a {
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  .foot-links a:hover {
+    background: var(--accent);
+    text-decoration: none;
+  }
+
+  .colophon {
+    margin-top: 3rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid #C9C9C2;
+    font-size: 0.8125rem;
+    color: #4A4A45;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  /* ---------- content wrapper ---------- */
+
+  .content-wrapper {
+    padding: clamp(2rem, 5vw, 3.5rem);
+    background: var(--paper);
+    border-radius: 0 0 16px 16px;
+    box-shadow: -4px 8px 24px rgba(0,0,0,0.04);
+    margin-top: -2rem;
+  }
+
+  /* Retention-specific styles within content-wrapper */
+  .content-wrapper .num {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+  }
+
+  .content-wrapper header {
+    border-bottom: 1px solid #C9C9C2;
+    padding: 2rem 0 1.5rem;
+  }
+
+  .content-wrapper .head-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .content-wrapper h1 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(1.75rem, 4vw, 2.75rem);
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+
+  .content-wrapper .head-sub {
+    color: #4A4A45;
+    margin-top: 1rem;
+    max-width: 58ch;
+    font-size: 1.125rem;
+  }
+
+  .content-wrapper .head-meta {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 0.75rem;
+    color: #6B6B63;
+    text-align: right;
+    line-height: 1.8;
+    white-space: nowrap;
+  }
+
+  .content-wrapper .head-meta strong {
+    color: #4A4A45;
+    font-weight: 500;
+  }
+
+  .content-wrapper .strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid #E5E5DF;
+    margin-top: 1.75rem;
+  }
+
+  .content-wrapper .strip > div {
+    padding: 1rem 1.25rem 0.25rem 0;
+  }
+
+  .content-wrapper .strip > div + div {
+    padding-left: 1.5rem;
+    border-left: 1px solid #E5E5DF;
+  }
+
+  .content-wrapper .strip dt {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #6B6B63;
+    letter-spacing: 0.01em;
+  }
+
+  .content-wrapper .strip dd {
+    margin-top: 0.25rem;
+  }
+
+  .content-wrapper .strip .v {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .content-wrapper .strip .d {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 0.75rem;
+    color: #6B6B63;
+    margin-top: 0.125rem;
+  }
+
+  .content-wrapper .strip .up {
+    color: var(--accent);
+  }
+
+  .content-wrapper .strip .down {
+    color: #C41E3A;
+  }
+
+  .content-wrapper section {
+    padding: 3.25rem 0 0.5rem;
+  }
+
+  .content-wrapper .sec-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.375rem;
+  }
+
+  .content-wrapper h2 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 1.375rem;
+    letter-spacing: -0.02em;
+  }
+
+  .content-wrapper .sec-note {
+    font-size: 0.875rem;
+    color: #6B6B63;
+    max-width: 52ch;
+  }
+
+  .content-wrapper .panel {
+    background: #FFFFFF;
+    border: 1px solid #E5E5DF;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .content-wrapper .grid-scroll {
+    overflow-x: auto;
+  }
+
+  .content-wrapper table.cohorts {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 840px;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+    font-size: 0.8125rem;
+  }
+
+  .content-wrapper .cohorts caption {
+    caption-side: top;
+    text-align: left;
+    padding: 0.875rem 1rem 0.75rem;
+    font-family: var(--body);
+    font-size: 0.8125rem;
+    color: #6B6B63;
+  }
+
+  .content-wrapper .cohorts th,
+  .content-wrapper .cohorts td {
+    padding: 0.5625rem 0.75rem;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .content-wrapper .cohorts thead th {
+    font-weight: 500;
+    color: #6B6B63;
+    font-size: 0.71875rem;
+    border-bottom: 1px solid #C9C9C2;
+    letter-spacing: 0.02em;
+  }
+
+  .content-wrapper .cohorts tbody th {
+    font-weight: 500;
+    color: #4A4A45;
+    text-align: left;
+  }
+
+  .content-wrapper .cohorts tbody tr {
+    border-bottom: 1px solid #E5E5DF;
+  }
+
+  .content-wrapper .cohorts tbody tr:last-child {
+    border-bottom: none;
+  }
+
+  .content-wrapper .cohorts td {
+    color: #4A4A45;
+  }
+
+  .content-wrapper .cohorts .m0 {
+    background: #D8F24B;
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .content-wrapper .cohorts .b1 { background: #E4E9EE; color: #1A1F25; }
+  .content-wrapper .cohorts .b2 { background: #C3CBD4; color: #1A1F25; }
+  .content-wrapper .cohorts .b3 { background: #A2ABB6; color: #14181D; }
+  .content-wrapper .cohorts .b4 { background: #8F98A3; color: #12161B; }
+  .content-wrapper .cohorts .b5 { background: #7E8792; color: #0F1317; }
+  .content-wrapper .cohorts .b6 { background: #6E7783; color: #0D1013; }
+  .content-wrapper .cohorts td.dim { color: #6B6B63; }
+  .content-wrapper .cohorts .at-risk td,
+  .content-wrapper .cohorts .at-risk th {
+    box-shadow: inset 0 -2px 0 0 var(--accent);
+  }
+  .content-wrapper .cohorts tbody tr:hover td:not(.m0) { filter: brightness(1.06); }
+  .content-wrapper .cohorts tbody tr:hover th { color: var(--ink); }
+
+  .content-wrapper .legend {
+    display: flex;
+    gap: 1.375rem;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 0.75rem 1rem 0.875rem;
+    font-size: 0.75rem;
+    color: #6B6B63;
+    border-top: 1px solid #E5E5DF;
+  }
+
+  .content-wrapper .legend .key {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4375rem;
+  }
+
+  .content-wrapper .swatch {
+    width: 0.8125rem;
+    height: 0.8125rem;
+    border-radius: 2px;
+    display: inline-block;
+  }
+
+  .content-wrapper .sw-lime { background: #D8F24B; }
+  .content-wrapper .sw-flag { height: 0.1875rem; width: 1rem; background: var(--accent); border-radius: 0; }
+
+  .content-wrapper .duo {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 1.375rem;
+    align-items: start;
+  }
+
+  .content-wrapper .panel-head {
+    padding: 1rem 1.125rem 0;
+  }
+
+  .content-wrapper .panel-head h3 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 1.0625rem;
+    letter-spacing: -0.01em;
+  }
+
+  .content-wrapper .panel-head p {
+    font-size: 0.78125rem;
+    color: #6B6B63;
+    margin-top: 0.1875rem;
+  }
+
+  .content-wrapper .trend-fig {
+    padding: 0.625rem 0.875rem 0.875rem;
+  }
+
+  .content-wrapper .trend-fig svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .content-wrapper .trend-fig figcaption {
+    font-size: 0.75rem;
+    color: #6B6B63;
+    padding: 0.5rem 0.25rem 0;
+  }
+
+  .content-wrapper .ltv {
+    padding: 1.125rem 1.125rem 1rem;
+  }
+
+  .content-wrapper .ltv-row {
+    display: grid;
+    grid-template-columns: 5.375rem 1fr 5.75rem;
+    gap: 0.75rem;
+    align-items: center;
+    padding: 0.5625rem 0;
+  }
+
+  .content-wrapper .ltv-row + .ltv-row {
+    border-top: 1px solid #E5E5DF;
+  }
+
+  .content-wrapper .ltv-name {
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+
+  .content-wrapper .ltv-name small {
+    display: block;
+    font-weight: 400;
+    color: #6B6B63;
+    font-size: 0.71875rem;
+    margin-top: 0.0625rem;
+  }
+
+  .content-wrapper .ltv-track {
+    background: #F5F5F0;
+    border-radius: 3px;
+    height: 1.625rem;
+    position: relative;
+  }
+
+  .content-wrapper .ltv-bar {
+    height: 100%;
+    border-radius: 3px 0 0 3px;
+    background: #6B6B63;
+    min-width: 2px;
+  }
+
+  .content-wrapper .ltv-bar.organic { background: #C3CBD4; }
+  .content-wrapper .ltv-bar.referral { background: #8F98A3; }
+
+  .content-wrapper .ltv-val {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+    font-size: 0.84375rem;
+    text-align: right;
+    color: var(--ink);
+  }
+
+  .content-wrapper .ltv-foot {
+    margin-top: 0.875rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid #C9C9C2;
+    font-size: 0.78125rem;
+    color: #6B6B63;
+    max-width: 60ch;
+  }
+
+  .content-wrapper .ltv-foot .num {
+    color: #4A4A45;
+  }
+
+  .content-wrapper .callout {
+    background: #FFFFFF;
+    border: 1px solid #E5E5DF;
+    border-radius: 6px;
+    padding: 1.625rem 1.75rem;
+    display: grid;
+    grid-template-columns: 13.75rem 1fr;
+    gap: 1.625rem;
+  }
+
+  .content-wrapper .callout .big {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+    font-size: 2.25rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  .content-wrapper .callout .big span {
+    font-size: 1.125rem;
+    color: #6B6B63;
+    font-weight: 400;
+  }
+
+  .content-wrapper .callout .who {
+    font-size: 0.78125rem;
+    color: #6B6B63;
+    margin-top: 0.5rem;
+    line-height: 1.7;
+  }
+
+  .content-wrapper .callout blockquote {
+    font-size: 1rem;
+    line-height: 1.65;
+    color: #4A4A45;
+    border-left: 2px solid #C9C9C2;
+    padding-left: 1.375rem;
+    max-width: 66ch;
+  }
+
+  .content-wrapper .callout blockquote strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .content-wrapper .callout cite {
+    display: block;
+    margin-top: 0.875rem;
+    font-style: normal;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 0.75rem;
+    color: #6B6B63;
+  }
+
+  .content-wrapper table.risk {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 0.84375rem;
+  }
+
+  .content-wrapper .risk th {
+    text-align: left;
+    font-size: 0.71875rem;
+    font-weight: 500;
+    color: #6B6B63;
+    padding: 0.75rem 0.875rem;
+    border-bottom: 1px solid #C9C9C2;
+    letter-spacing: 0.02em;
+  }
+
+  .content-wrapper .risk td {
+    padding: 0.8125rem 0.875rem;
+    border-bottom: 1px solid #E5E5DF;
+    vertical-align: top;
+    color: #4A4A45;
+  }
+
+  .content-wrapper .risk tr:last-child td {
+    border-bottom: none;
+  }
+
+  .content-wrapper .risk td:first-child {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .content-wrapper .risk .num {
+    color: var(--ink);
+  }
+
+  .content-wrapper .risk .why {
+    max-width: 46ch;
+  }
+
+  .content-wrapper .risk tbody tr:hover td {
+    background: #FAFAF7;
+  }
+
+  .content-wrapper .pill {
+    display: inline-block;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    padding: 0.125rem 0.5rem;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+
+  .content-wrapper .pill-flag {
+    background: var(--accent);
+    color: var(--paper);
+  }
+
+  .content-wrapper .pill-lime {
+    background: #D8F24B;
+    color: var(--ink);
+  }
+
+  .content-wrapper footer {
+    margin-top: 3.5rem;
+    border-top: 1px solid #C9C9C2;
+    padding: 1.375rem 0 2.5rem;
+    font-size: 0.75rem;
+    color: #6B6B63;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .content-wrapper footer .num {
+    color: #6B6B63;
+  }
+
+  @media (max-width: 880px) {
+    .content-wrapper .duo { grid-template-columns: 1fr; }
+    .content-wrapper .callout { grid-template-columns: 1fr; gap: 1.125rem; }
+    .content-wrapper .strip { grid-template-columns: 1fr 1fr; }
+    .content-wrapper .strip > div:nth-child(3) { border-left: none; padding-left: 0; }
+    .content-wrapper .strip > div:nth-child(n+3) { border-top: 1px solid #E5E5DF; margin-top: 0.75rem; padding-top: 0.875rem; }
+    .content-wrapper .head-meta { text-align: left; white-space: normal; }
+    .content-wrapper .risk .why { max-width: none; }
+  }
+
+  /* ---------- responsive ---------- */
+
+  @media (max-width: 720px) {
+    .note { grid-template-columns: 1fr; gap: 1rem; }
+
+    .piece {
+      grid-template-columns: 2.5rem 1fr;
+      grid-template-areas:
+        "num title"
+        "num desc"
+        "num tag";
+      row-gap: 0;
+    }
+
+    .piece .tag {
+      justify-self: start;
+      margin-top: 0.9rem;
+      align-self: start;
+    }
+
+    .foot-grid { align-items: flex-start; }
+    .foot-links { text-align: left; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .piece, .piece .title .arrow { transition: none; }
   }
 </style>
 </head>
 <body>
 
-<header>
+<header class="site">
   <div class="wrap">
-    <div class="head-row">
-      <div>
-        <h1>Retention &amp; LTV — weekly cohort review</h1>
-        <p class="head-sub">Repurchase is the only growth that doesn't get re-priced every quarter. This is the standing Monday surface: who came back, who didn't, and what each customer is worth by where they came from.</p>
-      </div>
-      <div class="head-meta" aria-label="Report metadata">
-        <strong>Brand:</strong> D2C grooming &nbsp;·&nbsp; markets: IN<br>
-        <strong>Week:</strong> 2026-W01 (05 Jan)<br>
-        <strong>Window:</strong> cohorts Jul '25 – Dec '25
-      </div>
+    <div class="masthead">
+      <a class="name" href="index.html">Yash Srivastava</a>
+      <span class="role">UI/UX designer &middot; portfolio focused on e-commerce and CRO</span>
     </div>
-
-    <dl class="strip">
-      <div>
-        <dt>M1 repeat rate (blended)</dt>
-        <dd class="v">36.3%</dd>
-        <dd class="d down">▼ 0.6 pts vs W50</dd>
-      </div>
-      <div>
-        <dt>M3 repeat rate (matured cohorts)</dt>
-        <dd class="v">21.0%</dd>
-        <dd class="d up">▲ 0.7 pts vs W50</dd>
-      </div>
-      <div>
-        <dt>Median cohort LTV (M12)</dt>
-        <dd class="v">₹1,860</dd>
-        <dd class="d">blended, 12-month projection</dd>
-      </div>
-      <div>
-        <dt>Cohorts flagged this week</dt>
-        <dd class="v">3</dd>
-        <dd class="d down">of 6 matured · see risk ledger</dd>
-      </div>
-    </dl>
+    <div class="statement">
+      <h1>The repeat business<mark>&ldquo;interested&rdquo;</mark>and<mark>&ldquo;paid.&rdquo;</mark></h1>
+      <p class="sub">A retention analyst's Monday surface: cohort grid, repeat-rate trend, LTV by channel, at-risk flags with owners.</p>
+    </div>
   </div>
 </header>
 
-<main class="wrap">
+<main>
+  <div class="wrap">
 
-  <!-- ============ COHORT GRID ============ -->
-  <section aria-labelledby="grid-h">
-    <div class="sec-head">
-      <h2 id="grid-h">Cohort retention grid</h2>
-      <p class="sec-note">Share of each month's first-time buyers who placed a second (or later) order in month N after purchase. Shading is linear from 100% down; nothing is smoothed.</p>
-    </div>
+    <section class="work" aria-label="Selected work">
+      <h2>Sixteen pieces, one funnel</h2>
+      <ul class="index-list">
 
-    <div class="panel grid-scroll">
-      <table class="cohorts">
-        <caption>Retention by first-purchase month. Rows are cohorts; columns are months since first order. Cell shading tracks the value band — lighter is healthier; the ramp keys off value, not column position.</caption>
-        <thead>
-          <tr>
-            <th scope="col">Cohort</th>
-            <th scope="col">Buyers</th>
-            <th scope="col">M0</th>
-            <th scope="col">M1</th>
-            <th scope="col">M2</th>
-            <th scope="col">M3</th>
-            <th scope="col">M4</th>
-            <th scope="col">M5</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th scope="row">Jul '25</th>
-            <td>1,860</td>
-            <td class="m0">100%</td>
-            <td class="b1">38%</td>
-            <td class="b3">27%</td>
-            <td class="b4">22%</td>
-            <td class="b5">19%</td>
-            <td class="b6">17%</td>
-          </tr>
-          <tr>
-            <th scope="row">Aug '25</th>
-            <td>2,140</td>
-            <td class="m0">100%</td>
-            <td class="b1">37%</td>
-            <td class="b3">26%</td>
-            <td class="b4">21%</td>
-            <td class="b5">18%</td>
-            <td class="dim">—</td>
-          </tr>
-          <tr>
-            <th scope="row">Sep '25</th>
-            <td>1,975</td>
-            <td class="m0">100%</td>
-            <td class="b1">36%</td>
-            <td class="b3">25%</td>
-            <td class="b5">20%</td>
-            <td class="dim">—</td>
-            <td class="dim">—</td>
-          </tr>
-          <tr class="at-risk">
-            <th scope="row">Oct '25 <span class="pill pill-flag" style="margin-left:8px">FLAG</span></th>
-            <td>2,430</td>
-            <td class="m0">100%</td>
-            <td class="b2">31%</td>
-            <td class="b4">21%</td>
-            <td class="dim">—</td>
-            <td class="dim">—</td>
-            <td class="dim">—</td>
-          </tr>
-          <tr>
-            <th scope="row">Nov '25 <span class="pill pill-lime" style="margin-left:8px">BEST</span></th>
-            <td>2,705</td>
-            <td class="m0">100%</td>
-            <td class="b1">41%</td>
-            <td class="b2">29%</td>
-            <td class="dim">—</td>
-            <td class="dim">—</td>
-            <td class="dim">—</td>
-          </tr>
-          <tr>
-            <th scope="row">Dec '25</th>
-            <td>1,540</td>
-            <td class="m0">100%</td>
-            <td class="b1">34%</td>
-            <td class="dim">—</td>
-            <td class="dim">—</td>
-            <td class="dim">—</td>
-            <td class="dim">—</td>
-          </tr>
-        </tbody>
-      </table>
-      <div class="legend">
-        <span class="key"><span class="swatch sw-lime"></span> M0 = 100%, purchase month</span>
-        <span class="key">Shade bands: 34%+ · 29–33% · 25–28% · 21–24% · 18–20% · ≤17%</span>
-        <span class="key"><span class="swatch sw-flag"></span> amber underline — cohort flagged for action (see risk ledger)</span>
-      </div>
-    </div>
-  </section>
+        <li>
+          <a class="piece" href="01-dashboard-insights.html">
+            <span class="num" aria-hidden="true">01</span>
+            <span class="title">Techit Insights
+              <svg class="arrow" viewBox="0 0 20 14" fill="none" aria-hidden="true"><path d="M0 7h20M14 1l6 6-6 6" stroke="currentColor" stroke-width="2"/></svg>
+            </span>
+            <span class="desc">A CRO analytics surface built to answer one question first: which page is losing money right now.</span>
+            <span class="tag">Dashboard</span>
+          </a>
+        </li>
 
-  <!-- ============ TREND + LTV ============ -->
-  <section aria-labelledby="trend-h" class="duo">
-    <div>
-      <div class="sec-head">
-        <h2 id="trend-h">Repeat-rate trend, M1 by cohort week</h2>
-      </div>
-      <div class="panel trend-fig">
-        <svg viewBox="0 0 560 250" role="img" aria-label="Line chart: M1 repeat rate across cohort weeks from July 2025 to December 2025. Values run 38, 37, 36, 31, 41, 34 percent. The series dips to 31 percent in October 2025, recovers to 41 percent in November, and settles at 34 percent in December.">
-          <!-- gridlines: 20/30/40/50% mapped y=210,160,110,60 -->
-          <g stroke="#2B323B" stroke-width="1">
-            <line x1="46" y1="210" x2="546" y2="210"/>
-            <line x1="46" y1="160" x2="546" y2="160"/>
-            <line x1="46" y1="110" x2="546" y2="110"/>
-            <line x1="46" y1="60" x2="546" y2="60"/>
-          </g>
-          <g font-family="IBM Plex Mono, monospace" font-size="11" fill="#8D97A3" text-anchor="end">
-            <text x="40" y="214">20%</text>
-            <text x="40" y="164">30%</text>
-            <text x="40" y="114">40%</text>
-            <text x="40" y="64">50%</text>
-          </g>
-          <!-- 25% threshold -->
-          <line x1="46" y1="185" x2="546" y2="185" stroke="#F0A35C" stroke-width="1" stroke-dasharray="4 4"/>
-          <text x="546" y="199" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#F0A35C" text-anchor="end">flag line · 25%</text>
-          <!-- series: x at 96,186,276,366,456,536 ; y = 210-(v-20)*5 -->
-          <polyline points="96,100 186,105 276,110 366,135 456,85 536,120"
-                    fill="none" stroke="#C3CBD4" stroke-width="2" stroke-linejoin="round"/>
-          <g fill="#1F252D" stroke="#C3CBD4" stroke-width="2">
-            <circle cx="96" cy="100" r="3.5"/>
-            <circle cx="186" cy="105" r="3.5"/>
-            <circle cx="276" cy="110" r="3.5"/>
-            <circle cx="456" cy="85" r="3.5"/>
-            <circle cx="536" cy="120" r="3.5"/>
-          </g>
-          <!-- Oct dip and Nov peak marked -->
-          <circle cx="366" cy="135" r="4.5" fill="#F0A35C"/>
-          <circle cx="456" cy="85" r="4.5" fill="#C8F04B"/>
-          <g font-family="IBM Plex Mono, monospace" font-size="11" fill="#E9ECEF" text-anchor="middle">
-            <text x="96" y="86">38</text>
-            <text x="186" y="91">37</text>
-            <text x="276" y="96">36</text>
-            <text x="366" y="153">31</text>
-            <text x="456" y="71">41</text>
-            <text x="536" y="106">34</text>
-          </g>
-          <g font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#8D97A3" text-anchor="middle">
-            <text x="96" y="232">Jul</text>
-            <text x="186" y="232">Aug</text>
-            <text x="276" y="232">Sep</text>
-            <text x="366" y="232">Oct</text>
-            <text x="456" y="232">Nov</text>
-            <text x="536" y="232">Dec</text>
-          </g>
-        </svg>
-        <figcaption>M1 is the stickiness number Tech it! steers on: one repeat inside 30 days, measured for every cohort old enough to have one. Oct is one bad month, not a trend — the cause is in the risk ledger below.</figcaption>
-      </div>
-    </div>
+        <li>
+          <a class="piece" href="02-mobile-pdp-case-study.html">
+            <span class="num" aria-hidden="true">02</span>
+            <span class="title">The thumb decides
+              <svg class="arrow" viewBox="0 0 20 14" fill="none" aria-hidden="true"><path d="M0 7h20M14 1l6 6-6 6" stroke="currentColor" stroke-width="2"/></svg>
+            </span>
+            <span class="desc">A mobile PDP redesign for a D2C skincare brand &mdash; the case where the decision actually happens, one-handed.</span>
+            <span class="tag">Mobile</span>
+          </a>
+        </li>
 
-    <div>
-      <div class="sec-head">
-        <h2>LTV by acquisition channel</h2>
-      </div>
-      <div class="panel ltv" role="img" aria-label="Bar chart of 12-month lifetime value by channel: organic ₹2,140, referral ₹1,980, paid ₹1,310. Organic runs 63 percent above paid.">
-        <div class="ltv-row">
-          <div class="ltv-name">Organic<small>SEO, direct, CRM</small></div>
-          <div class="ltv-track"><div class="ltv-bar organic" style="width:100%"></div></div>
-          <div class="ltv-val">₹2,140</div>
-        </div>
-        <div class="ltv-row">
-          <div class="ltv-name">Referral<small>affiliate, word-of-mouth</small></div>
-          <div class="ltv-track"><div class="ltv-bar referral" style="width:92.5%"></div></div>
-          <div class="ltv-val">₹1,980</div>
-        </div>
-        <div class="ltv-row">
-          <div class="ltv-name">Paid<small>Meta, Google, marketplaces</small></div>
-          <div class="ltv-track"><div class="ltv-bar" style="width:61.2%"></div></div>
-          <div class="ltv-val">₹1,310</div>
-        </div>
-        <p class="ltv-foot">Blended 12-month LTV is <span class="num">₹1,860</span> against a blended CAC of <span class="num">₹540</span> — LTV:CAC of <span class="num">3.4</span>. Paid alone sits near <span class="num">2.2</span> and only clears the bar because repeat rate on paid cohorts runs within 2 points of organic. That is the whole retention argument in one line: repeat rate is what keeps paid acquisition profitable.</p>
-      </div>
-    </div>
-  </section>
+        <li>
+          <a class="piece" href="03-agency-landing-concept.html">
+            <span class="num" aria-hidden="true">03</span>
+            <span class="title">Agency Landing — redesign
+              <svg class="arrow" viewBox="0 0 20 14" fill="none" aria-hidden="true"><path d="M0 7h20M14 1l6 6-6 6" stroke="currentColor" stroke-width="2"/></svg>
+            </span>
+            <span class="desc">A speculative landing page rebuild: the offer legible in five seconds, the fluff cut to zero.</span>
+            <span class="tag">Landing</span>
+          </a>
+        </li>
 
-  <!-- ============ COHORT OF THE MONTH ============ -->
-  <section aria-labelledby="cotm-h">
-    <div class="sec-head">
-      <h2 id="cotm-h">Cohort of the month — Nov '25</h2>
-    </div>
-    <div class="callout">
-      <div>
-        <div class="big">41<span>%</span></div>
-        <p class="who">M1 repeat rate<br>2,705 buyers · AOV ₹1,180<br>largest and stickiest cohort on record</p>
-      </div>
-      <blockquote>
-        <p>Nov bought the most buyers and kept the most of them, which never happens together. The 11.11 sale pulled 2,705 first-timers in at a CAC we can live with, and the post-purchase flow — the day-14 refill SMS, the bundle cross-sell at day 30 — did the rest. M1 at <strong>41%</strong> is 4 points over the Jul–Sep baseline, and M2 at <strong>29%</strong> says these aren't deal-hunters vanishing after one discount. One caution: M2 is still two months provisional. If it holds at 27%+ when M3 lands in February, we raise the sale-cohort LTV assumption and the paid budget follows.</p>
-        <cite>— weekly review note, W01. M2 provisional until Feb maturity.</cite>
-      </blockquote>
-    </div>
-  </section>
+        <li>
+          <a class="piece" href="04-design-system-storekit.html">
+            <span class="num" aria-hidden="true">04</span>
+            <span class="title">Storekit
+              <svg class="arrow" viewBox="0 0 20 14" fill="none" aria-hidden="true"><path d="M0 7h20M14 1l6 6-6 6" stroke="currentColor" stroke-width="2"/></svg>
+            </span>
+            <span class="desc">Shopify theme design tokens, so every store decision ships as a variable instead of a debate.</span>
+            <span class="tag">Design System</span>
+          </a>
+        </li>
 
-  <!-- ============ AT-RISK ============ -->
-  <section aria-labelledby="risk-h">
-    <div class="sec-head">
-      <h2 id="risk-h">At-risk cohorts — flagged, owned, dated</h2>
-      <p class="sec-note">A cohort is flagged when M1 lands under 25% or drops more than 4 points below the trailing three-cohort average. Flags clear when the follow-up ships and the next cohort proves it worked.</p>
-    </div>
-    <div class="panel">
-      <table class="risk">
-        <thead>
-          <tr>
-            <th scope="col">Cohort</th>
-            <th scope="col">Signal</th>
-            <th scope="col">Diagnosis</th>
-            <th scope="col">Action &amp; owner</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Oct '25</td>
-            <td><span class="num">31%</span> M1 · <span class="pill pill-flag">FLAG</span><br><span style="font-size:12px">5 pts below Sep</span></td>
-            <td class="why">Diwali-week push bought gift buyers, not users. Gift orders don't refill; the day-14 SMS went to the wrong intent.</td>
-            <td class="why">Segment gift vs self-use in CRM before next festival push. Owner: lifecycle. Due: 09 Jan.</td>
-          </tr>
-          <tr>
-            <td>Aug '25</td>
-            <td><span class="num">18%</span> M4 · <span class="pill pill-flag">WATCH</span><br><span style="font-size:12px">lowest M4 on the grid</span></td>
-            <td class="why">M4 at 18% trails Jul's 19% on a steeper M2→M3 slide. Refill cycle for the core beard-oil SKU is ~90 days; this cohort aged out of the reminder window.</td>
-            <td class="why">Extend refill SMS window from 75 to 105 days for 90-day-cycle SKUs. Owner: CRM. Due: 16 Jan.</td>
-          </tr>
-          <tr>
-            <td>Dec '25</td>
-            <td><span class="num">34%</span> M1 · <span class="pill pill-flag">WATCH</span><br><span style="font-size:12px">7 pts under Nov</span></td>
-            <td class="why">Post-sale hangover, expected. Half the cohort arrived on 40–50% discount codes with no follow-on offer queued.</td>
-            <td class="why">Queue day-30 cross-sell for all code-acquired buyers automatically. Owner: lifecycle. Due: 23 Jan.</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
+        <li>
+          <a class="piece" href="05-checkout-funnel.html">
+            <span class="num" aria-hidden="true">05</span>
+            <span class="title">Leak audit
+              <svg class="arrow" viewBox="0 0 20 14" fill="none" aria-hidden="true"><path d="M0 7h20M14 1l6 6-6 6" stroke="currentColor" stroke-width="2"/></svg>
+            </span>
+            <span class="desc">An annotated teardown of a five-step checkout, marking every field that leaks a buyer.</span>
+            <span class="tag">Funnel</span>
+          </a>
+        </li>
 
-  <footer>
-    <span>Retention Ledger · internal weekly surface · figures are synthetic demonstration data, not client actuals</span>
-    <span class="num">refresh: Mon 06:00 IST · source: orders warehouse v4</span>
-  </footer>
+        <li>
+          <a class="piece" href="06-journal-article.html">
+            <span class="num" aria-hidden="true">06</span>
+            <span class="title">The Journal
+              <svg class="arrow" viewBox="0 0 20 14" fill="none" aria-hidden="true"><path d="M0 7h20M14 1l6 6-6 6" stroke="currentColor" stroke-width="2"/></svg>
+            </span>
+            <span class="desc">An editorial layout for CRO content &mdash; because insight nobody finishes converts nobody.</span>
+            <span class="tag">Editorial</span>
+          </a>
+        </li>
 
+        <li>
+          <a class="piece" href="07-experiment-report.html">
+            <span class="num" aria-hidden="true">07</span>
+            <span class="title">The verdict page
+              <svg class="arrow" viewBox="0 0 20 14" fill="none" aria-hidden="true"><path d="M0 7h20M14 1l6 6-6 6" stroke="currentColor" stroke-width="2"/></svg>
+            </span>
+            <span class="desc">A completed A/B test report: hypothesis, lift, confidence, and a ship decision readable in three seconds.</span>
+            <span class="tag">Experiment</span>
+          </a>
+        </li>
+
+        <li>
+          <a class="piece" href="08-quiz-funnel.html">
+            <span class="num" aria-hidden="true">08</span>
+            <span class="title">The trade
+              <svg class="arrow" viewBox="0 0 20 14" fill="none" aria-hidden="true"><path d="M0 7h20M14 1l6 6-6 6" stroke="currentColor" stroke-width="2"/></svg>
+            </span>
+            <span class="desc">A three-step quiz funnel that trades a discount for an email, then makes the answers do work.</span>
+            <span class="tag">Onboarding</span>
+          </a>
+        </li>
+
+        <li>
+          <a class="piece" href="09-email-lifecycle.html">
+            <span class="num" aria-hidden="true">09</span>
+            <span class="title">The inbox sequence
+              <svg class="arrow" viewBox="0 0 20 14" fill="none" aria-hidden="true"><path d="M0 7h20M14 1l6 6-6 6" stroke="currentColor" stroke-width="2"/></svg>
+            </span>
+            <span class="desc">Cart, shipping, win-back: one brand voice across the lifecycle, one CTA per email, no begging.</span>
+            <span class="tag">Lifecycle</span>
+          </a>
+        </li>
+
+        <li>
+          <a class="piece" href="10-storefront-homepage.html">
+            <span class="num" aria-hidden="true">10</span>
+            <span class="title">The full canvas
+              <svg class="arrow" viewBox="0 0 20 14" fill="none" aria-hidden="true"><path d="M0 7h20M14 1l6 6-6 6" stroke="currentColor" stroke-width="2"/></svg>
+            </span>
+            <span class="desc">A premium D2C tea storefront homepage where every section has a job and none of them shout.</span>
+            <span class="tag">Storefront</span>
+          </a>
+        </li>
+
+        <li>
+          <a class="piece" href="11-cro-audit-sheet.html">
+            <span class="num" aria-hidden="true">11</span>
+            <span class="title">The audit, delivered
+              <svg class="arrow" viewBox="0 0 20 14" fill="none" aria-hidden="true"><path d="M0 7h20M14 1l6 6-6 6" stroke="currentColor" stroke-width="2"/></svg>
+            </span>
+            <span class="desc">The actual service: a mobile PDP teardown with severity-rated findings and this-week fixes.</span>
+            <span class="tag">Audit</span>
+          </a>
+        </li>
+
+        <li>
+          <a class="piece" href="12-funnel-scroll.html">
+            <span class="num" aria-hidden="true">12</span>
+            <span class="title">The funnel, scroll by scroll
+              <svg class="arrow" viewBox="0 0 20 14" fill="none" aria-hidden="true"><path d="M0 7h20M14 1l6 6-6 6" stroke="currentColor" stroke-width="2"/></svg>
+            </span>
+            <span class="desc">A scroll-driven narrative: the funnel arrives, leaks, gets fixed, and proves it while your hand drives.</span>
+            <span class="tag">Motion</span>
+          </a>
+        </li>
+
+        <li>
+          <a class="piece" href="13-retention-cohorts.html">
+            <span class="num" aria-hidden="true">13</span>
+            <span class="title">The repeat business
+              <svg class="arrow" viewBox="0 0 20 14" fill="none" aria-hidden="true"><path d="M0 7h20M14 1l6 6-6 6" stroke="currentColor" stroke-width="2"/></svg>
+            </span>
+            <span class="desc">A retention analyst's Monday surface: cohort grid, repeat-rate trend, LTV by channel, at-risk flags with owners.</span>
+            <span class="tag">Retention</span>
+          </a>
+        </li>
+
+        <li>
+          <a class="piece" href="14-search-plp.html">
+            <span class="num" aria-hidden="true">14</span>
+            <span class="title">The shelf that sells
+              <svg class="arrow" viewBox="0 0 20 14" fill="none" aria-hidden="true"><path d="M0 7h20M14 1l6 6-6 6" stroke="currentColor" stroke-width="2"/></svg>
+            </span>
+            <span class="desc">Search results and a product listing with filters, quick-add, and a zero-results state that still sells.</span>
+            <span class="tag">Search / PLP</span>
+          </a>
+        </li>
+
+        <li>
+          <a class="piece" href="15-app-companion.html">
+            <span class="num" aria-hidden="true">15</span>
+            <span class="title">The pocket routine
+              <svg class="arrow" viewBox="0 0 20 14" fill="none" aria-hidden="true"><path d="M0 7h20M14 1l6 6-6 6" stroke="currentColor" stroke-width="2"/></svg>
+            </span>
+            <span class="desc">A skincare brand's app: home, routine tracker, loyalty wallet. Retention mechanics annotated.</span>
+            <span class="tag">Mobile app</span>
+          </a>
+        </li>
+
+        <li>
+          <a class="piece" href="16-speed-audit.html">
+            <span class="num" aria-hidden="true">16</span>
+            <span class="title">The stopwatch test
+              <svg class="arrow" viewBox="0 0 20 14" fill="none" aria-hidden="true"><path d="M0 7h20M14 1l6 6-6 6" stroke="currentColor" stroke-width="2"/></svg>
+            </span>
+            <span class="desc">A page-speed audit deliverable: vitals, where the weight is, and a fix plan a founder can fund.</span>
+            <span class="tag">Performance</span>
+          </a>
+        </li>
+
+      </ul>
+    </section>
+
+  </div>
 </main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <p class="cta">Want the third piece walked through, screen by screen? Ask.</p>
+      <ul class="foot-links">
+        <li><a href="mailto:Yashsrivastava1602@gmail.com">Yashsrivastava1602@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/yash-srivastava1602/" rel="noopener">LinkedIn</a></li>
+      </ul>
+    </div>
+    <div class="colophon">
+      <span>&copy; 2026 Yash Srivastava</span>
+      <span>Concept work. Metrics are hypotheses until A/B tested &mdash; which is the point.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="content-wrapper">
+  <!-- ============ COHORT GRID ============ -->
+  <header>
+    <div class="wrap">
+      <div class="head-row">
+        <div>
+          <h1>Retention &amp; LTV — weekly cohort review</h1>
+          <p class="head-sub">Repurchase is the only growth that doesn't get re-priced every quarter. This is the standing Monday surface: who came back, who didn't, and what each customer is worth by where they came from.</p>
+        </div>
+        <div class="head-meta" aria-label="Report metadata">
+          <strong>Brand:</strong> D2C grooming &nbsp;·&nbsp; markets: IN<br>
+          <strong>Week:</strong> 2026-W01 (05 Jan)<br>
+          <strong>Window:</strong> cohorts Jul '25 – Dec '25
+        </div>
+      </div>
+
+      <dl class="strip">
+        <div>
+          <dt>M1 repeat rate (blended)</dt>
+          <dd class="v">36.3%</dd>
+          <dd class="d down">▼ 0.6 pts vs W50</dd>
+        </div>
+        <div>
+          <dt>M3 repeat rate (matured cohorts)</dt>
+          <dd class="v">21.0%</dd>
+          <dd class="d up">▲ 0.7 pts vs W50</dd>
+        </div>
+        <div>
+          <dt>Median cohort LTV (M12)</dt>
+          <dd class="v">₹1,860</dd>
+          <dd class="d">blended, 12-month projection</dd>
+        </div>
+        <div>
+          <dt>Cohorts flagged this week</dt>
+          <dd class="v">3</dd>
+          <dd class="d down">of 6 matured · see risk ledger</dd>
+        </div>
+      </dl>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <section aria-labelledby="grid-h">
+      <div class="sec-head">
+        <h2 id="grid-h">Cohort retention grid</h2>
+        <p class="sec-note">Share of each month's first-time buyers who placed a second (or later) order in month N after purchase. Shading is linear from 100% down; nothing is smoothed.</p>
+      </div>
+
+      <div class="panel grid-scroll">
+        <table class="cohorts">
+          <caption>Retention by first-purchase month. Rows are cohorts; columns are months since first order. Cell shading tracks the value band — lighter is healthier; the ramp keys off value, not column position.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Cohort</th>
+              <th scope="col">Buyers</th>
+              <th scope="col">M0</th>
+              <th scope="col">M1</th>
+              <th scope="col">M2</th>
+              <th scope="col">M3</th>
+              <th scope="col">M4</th>
+              <th scope="col">M5</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Jul '25</th>
+              <td>1,860</td>
+              <td class="m0">100%</td>
+              <td class="b1">38%</td>
+              <td class="b3">27%</td>
+              <td class="b4">22%</td>
+              <td class="b5">19%</td>
+              <td class="b6">17%</td>
+            </tr>
+            <tr>
+              <th scope="row">Aug '25</th>
+              <td>2,140</td>
+              <td class="m0">100%</td>
+              <td class="b1">37%</td>
+              <td class="b3">26%</td>
+              <td class="b4">21%</td>
+              <td class="b5">18%</td>
+              <td class="dim">—</td>
+            </tr>
+            <tr>
+              <th scope="row">Sep '25</th>
+              <td>1,975</td>
+              <td class="m0">100%</td>
+              <td class="b1">36%</td>
+              <td class="b3">25%</td>
+              <td class="b5">20%</td>
+              <td class="dim">—</td>
+              <td class="dim">—</td>
+            </tr>
+            <tr class="at-risk">
+              <th scope="row">Oct '25 <span class="pill pill-flag" style="margin-left:8px">FLAG</span></th>
+              <td>2,430</td>
+              <td class="m0">100%</td>
+              <td class="b2">31%</td>
+              <td class="b4">21%</td>
+              <td class="dim">—</td>
+              <td class="dim">—</td>
+              <td class="dim">—</td>
+            </tr>
+            <tr>
+              <th scope="row">Nov '25 <span class="pill pill-lime" style="margin-left:8px">BEST</span></th>
+              <td>2,705</td>
+              <td class="m0">100%</td>
+              <td class="b1">41%</td>
+              <td class="b2">29%</td>
+              <td class="dim">—</td>
+              <td class="dim">—</td>
+              <td class="dim">—</td>
+            </tr>
+            <tr>
+              <th scope="row">Dec '25</th>
+              <td>1,540</td>
+              <td class="m0">100%</td>
+              <td class="b1">34%</td>
+              <td class="dim">—</td>
+              <td class="dim">—</td>
+              <td class="dim">—</td>
+              <td class="dim">—</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="legend">
+          <span class="key"><span class="swatch sw-lime"></span> M0 = 100%, purchase month</span>
+          <span class="key">Shade bands: 34%+ · 29–33% · 25–28% · 21–24% · 18–20% · ≤17%</span>
+          <span class="key"><span class="swatch sw-flag"></span> amber underline — cohort flagged for action (see risk ledger)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TREND + LTV ============ -->
+    <section aria-labelledby="trend-h" class="duo">
+      <div>
+        <div class="sec-head">
+          <h2 id="trend-h">Repeat-rate trend, M1 by cohort week</h2>
+        </div>
+        <div class="panel trend-fig">
+          <svg viewBox="0 0 560 250" role="img" aria-label="Line chart: M1 repeat rate across cohort weeks from July 2025 to December 2025. Values run 38, 37, 36, 31, 41, 34 percent. The series dips to 31 percent in October 2025, recovers to 41 percent in November, and settles at 34 percent in December.">
+            <!-- gridlines: 20/30/40/50% mapped y=210,160,110,60 -->
+            <g stroke="#C9C9C2" stroke-width="1">
+              <line x1="46" y1="210" x2="546" y2="210"/>
+              <line x1="46" y1="160" x2="546" y2="160"/>
+              <line x1="46" y1="110" x2="546" y2="110"/>
+              <line x1="46" y1="60" x2="546" y2="60"/>
+            </g>
+            <g font-family="IBM Plex Mono, monospace" font-size="11" fill="#6B6B63" text-anchor="end">
+              <text x="40" y="214">20%</text>
+              <text x="40" y="164">30%</text>
+              <text x="40" y="114">40%</text>
+              <text x="40" y="64">50%</text>
+            </g>
+            <!-- 25% threshold -->
+            <line x1="46" y1="185" x2="546" y2="185" stroke="var(--accent)" stroke-width="1" stroke-dasharray="4 4"/>
+            <text x="546" y="199" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="var(--accent)" text-anchor="end">flag line · 25%</text>
+            <!-- series: x at 96,186,276,366,456,536 ; y = 210-(v-20)*5 -->
+            <polyline points="96,100 186,105 276,110 366,135 456,85 536,120"
+                      fill="none" stroke="#C3CBD4" stroke-width="2" stroke-linejoin="round"/>
+            <g fill="#FFFFFF" stroke="#C3CBD4" stroke-width="2">
+              <circle cx="96" cy="100" r="3.5"/>
+              <circle cx="186" cy="105" r="3.5"/>
+              <circle cx="276" cy="110" r="3.5"/>
+              <circle cx="456" cy="85" r="3.5"/>
+              <circle cx="536" cy="120" r="3.5"/>
+            </g>
+            <!-- Oct dip and Nov peak marked -->
+            <circle cx="366" cy="135" r="4.5" fill="var(--accent)"/>
+            <circle cx="456" cy="85" r="4.5" fill="#D8F24B"/>
+            <g font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--ink)" text-anchor="middle">
+              <text x="96" y="86">38</text>
+              <text x="186" y="91">37</text>
+              <text x="276" y="96">36</text>
+              <text x="366" y="153">31</text>
+              <text x="456" y="71">41</text>
+              <text x="536" y="106">34</text>
+            </g>
+            <g font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#6B6B63" text-anchor="middle">
+              <text x="96" y="232">Jul</text>
+              <text x="186" y="232">Aug</text>
+              <text x="276" y="232">Sep</text>
+              <text x="366" y="232">Oct</text>
+              <text x="456" y="232">Nov</text>
+              <text x="536" y="232">Dec</text>
+            </g>
+          </svg>
+          <figcaption>M1 is the stickiness number Tech it! steers on: one repeat inside 30 days, measured for every cohort old enough to have one. Oct is one bad month, not a trend — the cause is in the risk ledger below.</figcaption>
+        </div>
+      </div>
+
+      <div>
+        <div class="sec-head">
+          <h2>LTV by acquisition channel</h2>
+        </div>
+        <div class="panel ltv" role="img" aria-label="Bar chart of 12-month lifetime value by channel: organic ₹2,140, referral ₹1,980, paid ₹1,310. Organic runs 63 percent above paid.">
+          <div class="ltv-row">
+            <div class="ltv-name">Organic<small>SEO, direct, CRM</small></div>
+            <div class="ltv-track"><div class="ltv-bar organic" style="width:100%"></div></div>
+            <div class="ltv-val">₹2,140</div>
+          </div>
+          <div class="ltv-row">
+            <div class="ltv-name">Referral<small>affiliate, word-of-mouth</small></div>
+            <div class="ltv-track"><div class="ltv-bar referral" style="width:92.5%"></div></div>
+            <div class="ltv-val">₹1,980</div>
+          </div>
+          <div class="ltv-row">
+            <div class="ltv-name">Paid<small>Meta, Google, marketplaces</small></div>
+            <div class="ltv-track"><div class="ltv-bar" style="width:61.2%"></div></div>
+            <div class="ltv-val">₹1,310</div>
+          </div>
+          <p class="ltv-foot">Blended 12-month LTV is <span class="num">₹1,860</span> against a blended CAC of <span class="num">₹540</span> — LTV:CAC of <span class="num">3.4</span>. Paid alone sits near <span class="num">2.2</span> and only clears the bar because repeat rate on paid cohorts runs within 2 points of organic. That is the whole retention argument in one line: repeat rate is what keeps paid acquisition profitable.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ COHORT OF THE MONTH ============ -->
+    <section aria-labelledby="cotm-h">
+      <div class="sec-head">
+        <h2 id="cotm-h">Cohort of the month — Nov '25</h2>
+      </div>
+      <div class="callout">
+        <div>
+          <div class="big">41<span>%</span></div>
+          <p class="who">M1 repeat rate<br>2,705 buyers · AOV ₹1,180<br>largest and stickiest cohort on record</p>
+        </div>
+        <blockquote>
+          <p>Nov bought the most buyers and kept the most of them, which never happens together. The 11.11 sale pulled 2,705 first-timers in at a CAC we can live with, and the post-purchase flow — the day-14 refill SMS, the bundle cross-sell at day 30 — did the rest. M1 at <strong>41%</strong> is 4 points over the Jul–Sep baseline, and M2 at <strong>29%</strong> says these aren't deal-hunters vanishing after one discount. One caution: M2 is still two months provisional. If it holds at 27%+ when M3 lands in February, we raise the sale-cohort LTV assumption and the paid budget follows.</p>
+          <cite>— weekly review note, W01. M2 provisional until Feb maturity.</cite>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- ============ AT-RISK ============ -->
+    <section aria-labelledby="risk-h">
+      <div class="sec-head">
+        <h2 id="risk-h">At-risk cohorts — flagged, owned, dated</h2>
+        <p class="sec-note">A cohort is flagged when M1 lands under 25% or drops more than 4 points below the trailing three-cohort average. Flags clear when the follow-up ships and the next cohort proves it worked.</p>
+      </div>
+      <div class="panel">
+        <table class="risk">
+          <thead>
+            <tr>
+              <th scope="col">Cohort</th>
+              <th scope="col">Signal</th>
+              <th scope="col">Diagnosis</th>
+              <th scope="col">Action &amp; owner</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Oct '25</td>
+              <td><span class="num">31%</span> M1 · <span class="pill pill-flag">FLAG</span><br><span style="font-size:12px">5 pts below Sep</span></td>
+              <td class="why">Diwali-week push bought gift buyers, not users. Gift orders don't refill; the day-14 SMS went to the wrong intent.</td>
+              <td class="why">Segment gift vs self-use in CRM before next festival push. Owner: lifecycle. Due: 09 Jan.</td>
+            </tr>
+            <tr>
+              <td>Aug '25</td>
+              <td><span class="num">18%</span> M4 · <span class="pill pill-flag">WATCH</span><br><span style="font-size:12px">lowest M4 on the grid</span></td>
+              <td class="why">M4 at 18% trails Jul's 19% on a steeper M2→M3 slide. Refill cycle for the core beard-oil SKU is ~90 days; this cohort aged out of the reminder window.</td>
+              <td class="why">Extend refill SMS window from 75 to 105 days for 90-day-cycle SKUs. Owner: CRM. Due: 16 Jan.</td>
+            </tr>
+            <tr>
+              <td>Dec '25</td>
+              <td><span class="num">34%</span> M1 · <span class="pill pill-flag">WATCH</span><br><span style="font-size:12px">7 pts under Nov</span></td>
+              <td class="why">Post-sale hangover, expected. Half the cohort arrived on 40–50% discount codes with no follow-on offer queued.</td>
+              <td class="why">Queue day-30 cross-sell for all code-acquired buyers automatically. Owner: lifecycle. Due: 23 Jan.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      <span>Retention Ledger · internal weekly surface · figures are synthetic demonstration data, not client actuals</span>
+      <span class="num">refresh: Mon 06:00 IST · source: orders warehouse v4</span>
+    </footer>
+
+  </main>
+</div>
+
 </body>
 </html>

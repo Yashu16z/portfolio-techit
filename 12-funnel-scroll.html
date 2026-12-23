@@ -4,399 +4,602 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
 <title>The Funnel, scroll by scroll — Yash Srivastava</title>
-<meta name="description" content="A scroll-driven case narrative: a D2C funnel arrives, leaks, gets fixed, and proves it. CRO concept project demonstration.">
+<meta name="description" content="A scroll-driven case narrative: a D2C funnel arrives, leaks, gets fixed, and proves it. Concept work by Yash Srivastava for Tech it!.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   /* Mobile optimization: disable complex animations on small screens */
   @media (max-width: 720px) { * { animation: none !important; transition: none !important; } }
   </style>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600&family=Spectral:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root {
-  --sc-canvas:     #0C0A08;
-  --sc-surface:    #171310;
-  --sc-ink:        #F2EDE4;
-  --sc-ink-soft:   #A79C8C;
-  --sc-accent:     #FF6A2B;
-  --sc-accent-ink: #14100C;
-  --sc-hairline:        color-mix(in oklab, var(--sc-ink) 12%, transparent);
-  --sc-font-display: "Sora", system-ui, sans-serif;
-  --sc-font-text:    "Spectral", Georgia, serif;
-  --sc-font-mono:    "IBM Plex Mono", ui-monospace, monospace;
-  --sc-t-base: clamp(1rem, 0.96rem + 0.22vw, 1.125rem);
-  --sc-t-lg: clamp(1.2rem, 1.1rem + 0.5vw, 1.5rem);
-  --sc-t-xl: clamp(1.6rem, 1.35rem + 1.2vw, 2.25rem);
-  --sc-section: clamp(4.5rem, 9vw, 11rem);
-  --sc-gutter:  clamp(1.25rem, 5vw, 5.5rem);
-  --sc-maxw:    82rem;
-  --sc-measure: 62ch;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{
-  margin:0;
-  background:var(--sc-canvas);
-  color:var(--sc-ink);
-  font-family:var(--sc-font-text);
-  font-size:var(--sc-t-base);
-  line-height:1.66;
-}
-::selection{background:var(--sc-accent);color:var(--sc-accent-ink)}
-a{color:inherit;text-decoration:thickness 1px;text-underline-offset:0.22em}
+  :root {
+    --paper: #FAFAF7;
+    --ink: #0A0A09;
+    --accent: #C41E3A;
+    --display: "Instrument Serif", serif;
+    --body: "Archivo", sans-serif;
 
-.sc-display{font-family:var(--sc-font-display);font-weight:500;line-height:1.0;margin:0}
-.sc-display--xl{font-size:var(--sc-t-xl-4xl)}
-.sc-display--lg{font-size:var(--sc-t-xl-3xl)}
-.sc-display--md{font-size:var(--sc-t-xl-2xl);letter-spacing:-0.02em}
-.sc-lede{font-size:var(--sc-t-lg);max-width:46ch;margin:0}
-.sc-body{max-width:var(--sc-measure);color:var(--sc-ink-soft);margin:0}
-.sc-label{font-family:var(--sc-font-mono);font-size:0.75rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--sc-ink-soft);margin:0}
-.sc-num{font-family:var(--sc-font-mono);font-variant-numeric:tabular-nums;color:var(--sc-accent)}
+    /* Typography tokens (VectorLab: 3 weights max, no >600) */
+    --font-regular: 400;
+    --font-medium: 500;
+    --font-semibold: 600;
+    --text-meta: 0.75rem;
+    --text-secondary: 0.875rem;
+    --text-body: 1rem;
 
-.wrap{width:100%;max-width:var(--sc-maxw);margin:0 auto;padding:0 var(--sc-gutter)}
-.section{padding-block:var(--sc-section)}
+    /* Line heights: tight for headings, open for body */
+    --leading-tight: 1.15;
+    --leading-body: 1.55;
+    --leading-meta: 1.4;
 
-.hero{
-  min-height:100vh;
-  display:flex;
-  flex-direction:column;
-  justify-content:end;
-  padding-bottom:4rem;
-}
-.hero h1{font-size:var(--sc-display--xl);margin-bottom:1rem}
-.hero p{color:var(--sc-ink-soft);max-width:52ch}
+    /* Motion tokens (VectorLab: 100/150/200/300ms only) */
+    --motion-100: 100ms;
+    --motion-150: 150ms;
+    --motion-200: 200ms;
+    --motion-300: 300ms;
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
 
-.leaks{
-  min-height:100vh;
-  display:grid;
-  grid-template-columns:1.2fr 0.8fr;
-  align-items:center;
-  gap:3rem;
-  padding-bottom:4rem;
-}
-.leak-item{color:var(--sc-ink-soft)}
-.leak-item .sc-num{color:var(--sc-accent);font-size:var(--sc-t-lg)}
-
-.fix{
-  min-height:100vh;
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  align-items:center;
-  gap:3rem;
-  padding-bottom:4rem;
-}
-.phone{
-  width:min(280px,45vw);
-  aspect-ratio:9/17;
-  border:1px solid var(--sc-hairline);
-  border-radius:22px;
-  background:#171310;
-  box-shadow:0 4px 12px rgba(0,0,0,0.3);
-  padding:1.5rem;
-}
-
-.verdict{
-  min-height:100vh;
-  padding-bottom:4rem;
-}
-.verdict .percent{font-size:10rem;font-weight:700;color:var(--sc-accent);line-height:0.9}
-.verdict .explanation{color:var(--sc-ink-soft);max-width:52ch}
-
-.system{
-  min-height:100vh;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  gap:2rem;
-}
-.tiles{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
-  gap:1.5rem;
-  width:100%;
-  max-width:1200px;
-}
-.tile{
-  background:var(--sc-surface);
-  border-radius:12px;
-  padding:1.5rem;
-  border:1px solid var(--sc-hairline);
-}
-.tile h3{margin:0 00.5rem;font-size:1.1rem;color:var(--sc-ink)}
-.tile p{margin:0;font-size:0.85rem;color:var(--sc-ink-soft)}
-.chip{
-  display:inline-block;
-  padding:0.25em 0.75em;
-  font-size:0.65rem;
-  font-weight:600;
-  text-transform:uppercase;
-  color:var(--sc-accent);
-  background:rgba(255,106,43,0.1);
-  border-radius:999px;
-  margin-bottom:0.75rem;
-}
-
-/* Entrance Animations */
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(24px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to   { opacity: 1; }
-}
-@keyframes scaleIn {
-  from { opacity: 0; transform: scale(0.96); }
-  to   { opacity: 1; transform: scale(1); }
-}
-
-.section-animate {
-  opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.section-animate.section-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.animate-in {
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-  transition-delay: 0ms;
-}
-.animate-in.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Specific element animations */
-.hero .sc-display--xl.animate-in { animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) both; }
-.hero .sc-lede.animate-in { animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
-.hero .sc-label.animate-in { animation: fadeIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
-
-.leak-item.animate-in { animation: fadeUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
-
-.phone.animate-in { animation: scaleIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) both; }
-.fix .sc-display--lg.animate-in { animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
-.fix .sc-body.animate-in { animation: fadeUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
-
-.verdict .percent.animate-in { animation: scaleIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) both; }
-.verdict .sc-lede.animate-in { animation: fadeUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
-.verdict .sc-body.animate-in { animation: fadeUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
-
-.tile.animate-in { animation: fadeUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
-
-@media (max-width: 860px) {
-  .leaks{grid-template-columns:1fr;align-content:center}
-  .fix{grid-template-columns:1fr;gap:2rem}
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .section-animate,
-  .animate-in {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
-    animation: none !important;
+    /* Animation delays */
+    --delay-01: 0.15s;
+    --delay-02: 0.20s;
+    --delay-03: 0.25s;
+    --delay-04: 0.30s;
+    --delay-05: 0.35s;
+    --delay-06: 0.40s;
+    --delay-07: 0.45s;
+    --delay-08: 0.50s;
+    --delay-09: 0.55s;
+    --delay-10: 0.60s;
+    --delay-11: 0.65s;
+    --delay-12: 0.70s;
+    --delay-13: 0.75s;
+    --delay-14: 0.80s;
+    --delay-15: 0.85s;
+    --delay-16: 0.90s;
   }
-}
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: var(--text-body);
+    font-weight: var(--font-regular);
+    line-height: var(--leading-body);
+    -webkit-font-smoothing: antialiased;
+    opacity: 0;
+    transform: translateY(12px);
+    animation: fadeInUp var(--motion-300) var(--ease-out) 0.15s forwards;
+  }
+
+  @keyframes fadeInUp {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    body {
+      animation: none;
+      opacity: 1;
+      transform: none;
+    }
+    .piece, .piece .title .arrow, .statement h1, .statement .sub, .note h2, .note p, .work h2, .cta, .foot-links a, .content-wrapper * {
+      animation: none !important;
+      transition: none !important;
+      transform: none !important;
+      opacity: 1 !important;
+    }
+  }
+
+  ::selection { background: var(--accent); color: var(--paper); }
+
+  a { color: inherit; }
+
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+    border-radius: 1px;
+  }
+
+  .wrap {
+    max-width: 68rem;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  /* ---------- header ---------- */
+
+  header.site {
+    padding: 1.75rem 0 0;
+  }
+
+  .masthead {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding-bottom: 1.25rem;
+    border-bottom: 2px solid var(--ink);
+  }
+
+  .masthead .name {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 1.125rem;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+
+  .masthead .role {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #4A4A45;
+  }
+
+  .statement {
+    padding: clamp(3.5rem, 9vw, 7rem) 0 clamp(3rem, 7vw, 5.5rem);
+  }
+
+  .statement h1 {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(2.375rem, 6.4vw, 5rem);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    max-width: 17ch;
+    text-wrap: balance;
+  }
+
+  .statement h1 mark {
+    background: linear-gradient(to top, #D8F24B 0.32em, transparent 0.32em);
+    color: inherit;
+    padding: 0 0.06em;
+  }
+
+  .statement .sub {
+    margin-top: 2rem;
+    max-width: 52ch;
+    font-size: 1.0625rem;
+    color: #4A4A45;
+  }
+
+  /* ---------- index ---------- */
+
+  .work {
+    border-top: 2px solid var(--ink);
+    padding: clamp(2.5rem, 6vw, 4rem) 0 clamp(3.5rem, 8vw, 6rem);
+  }
+
+  .work h2 {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    letter-spacing: -0.03em;
+    margin-bottom: 2.25rem;
+  }
+
+  .index-list {
+    list-style: none;
+  }
+
+  .index-list li + li { border-top: 1px solid #C9C9C2; }
+
+  .piece {
+    display: grid;
+    grid-template-columns: 3.5rem 1fr auto;
+    grid-template-areas:
+      "num title tag"
+      "num desc  tag";
+    column-gap: 1.5rem;
+    align-items: baseline;
+    padding: 1.5rem 0.75rem;
+    margin: 0 -0.75rem;
+    text-decoration: none;
+    transition: background-color var(--motion-150) ease-out, transform var(--motion-150) ease-out, opacity var(--motion-150) ease-out;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp var(--motion-300) var(--ease-out) forwards;
+  }
+
+  .piece:nth-child(1) { animation-delay: var(--delay-01); }
+  .piece:nth-child(2) { animation-delay: var(--delay-02); }
+  .piece:nth-child(3) { animation-delay: var(--delay-03); }
+  .piece:nth-child(4) { animation-delay: var(--delay-04); }
+  .piece:nth-child(5) { animation-delay: var(--delay-05); }
+  .piece:nth-child(6) { animation-delay: var(--delay-06); }
+  .piece:nth-child(7) { animation-delay: var(--delay-07); }
+  .piece:nth-child(8) { animation-delay: var(--delay-08); }
+  .piece:nth-child(9) { animation-delay: var(--delay-09); }
+  .piece:nth-child(10) { animation-delay: var(--delay-10); }
+  .piece:nth-child(11) { animation-delay: var(--delay-11); }
+  .piece:nth-child(12) { animation-delay: var(--delay-12); }
+
+  .piece:hover { background: #ECECE6; }
+
+  .piece:hover { transform: translateY(-2px); }
+
+  .piece .num {
+    grid-area: num;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 0.9375rem;
+    color: #4A4A45;
+    font-variant-numeric: tabular-nums;
+    align-self: start;
+    padding-top: 0.3em;
+  }
+
+  .piece .title {
+    grid-area: title;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+
+  .piece .title .arrow {
+    width: 1.1em;
+    height: 0.7em;
+    flex: none;
+    transform: translateX(-0.4em);
+    opacity: 0;
+    transition: transform var(--motion-150) ease-out, opacity var(--motion-150) ease-out;
+  }
+
+  .piece:hover .title .arrow,
+  .piece:focus-visible .title .arrow {
+    transform: translateX(0);
+    opacity: 1;
+  }
+
+  .piece .desc {
+    grid-area: desc;
+    max-width: 58ch;
+    margin-top: 0.35rem;
+    color: #4A4A45;
+    font-size: 0.9375rem;
+  }
+
+  .piece .tag {
+    grid-area: tag;
+    align-self: center;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    padding: 0.3em 0.85em;
+    white-space: nowrap;
+  }
+
+  .piece:hover .tag { background: var(--accent); border-color: var(--ink); }
+
+  /* ---------- footer ---------- */
+
+  footer.site {
+    border-top: 2px solid var(--ink);
+    padding: 2.5rem 0 3.5rem;
+  }
+
+  .foot-grid {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .foot-grid .cta {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(1.375rem, 3vw, 2rem);
+    letter-spacing: -0.025em;
+    max-width: 22ch;
+    line-height: 1.15;
+  }
+
+  .foot-links {
+    list-style: none;
+    text-align: right;
+    font-size: 0.9375rem;
+  }
+
+  .foot-links li + li { margin-top: 0.4rem; }
+
+  .foot-links a {
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  .foot-links a:hover {
+    background: var(--accent);
+    text-decoration: none;
+  }
+
+  .colophon {
+    margin-top: 3rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid #C9C9C2;
+    font-size: 0.8125rem;
+    color: #4A4A45;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  /* ---------- content wrapper ---------- */
+
+  .content-wrapper {
+    padding: clamp(2rem, 5vw, 3.5rem);
+    background: var(--paper);
+    border-radius: 0 0 16px 16px;
+    box-shadow: -4px 8px 24px rgba(0,0,0,0.04);
+    margin-top: -2rem;
+  }
+
+  /* ---------- responsive ---------- */
+
+  @media (max-width: 720px) {
+    .note { grid-template-columns: 1fr; gap: 1rem; }
+
+    .piece {
+      grid-template-columns: 2.5rem 1fr;
+      grid-template-areas:
+        "num title"
+        "num desc"
+        "num tag";
+      row-gap: 0;
+    }
+
+    .piece .tag {
+      justify-self: start;
+      margin-top: 0.9rem;
+      align-self: start;
+    }
+
+    .foot-grid { align-items: flex-start; }
+    .foot-links { text-align: left; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .piece, .piece .title .arrow { transition: none; }
+  }
 </style>
 </head>
 <body>
-  <script>
-    (function() {
-      'use strict';
 
-      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (prefersReducedMotion) return;
-
-      const observerOptions = {
-        root: null,
-        rootMargin: '0px 0px -10% 0px',
-        threshold: 0.1
-      };
-
-      const staggerDelay = 75; // ms
-
-      function createStaggeredObserver(selector, baseDelay = 0) {
-        const elements = document.querySelectorAll(selector);
-        if (!elements.length) return;
-
-        const observer = new IntersectionObserver((entries) => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              const index = Array.from(elements).indexOf(entry.target);
-              const delay = baseDelay + (index * staggerDelay);
-
-              entry.target.style.transitionDelay = `${delay}ms`;
-              entry.target.classList.add('is-visible');
-              observer.unobserve(entry.target);
-            }
-          });
-        }, observerOptions);
-
-        elements.forEach(el => {
-          el.classList.add('animate-in');
-          observer.observe(el);
-        });
-      }
-
-      function createSectionObserver(selector) {
-        const sections = document.querySelectorAll(selector);
-        if (!sections.length) return;
-
-        const observer = new IntersectionObserver((entries) => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('section-visible');
-              observer.unobserve(entry.target);
-            }
-          });
-        }, observerOptions);
-
-        sections.forEach(section => {
-          section.classList.add('section-animate');
-          observer.observe(section);
-        });
-      }
-
-      // Initialize animations when DOM is ready
-      document.addEventListener('DOMContentLoaded', () => {
-        // Section-level animations (entire sections)
-        createSectionObserver('.section');
-
-        // Staggered elements within sections
-        // Act 1: Hero elements
-        createStaggeredObserver('#act1 .sc-display--xl', 0);
-        createStaggeredObserver('#act1 .sc-lede', 100);
-        createStaggeredObserver('#act1 .sc-label', 200);
-
-        // Act 2: Leak items (3 items)
-        createStaggeredObserver('.leak-item', 0);
-
-        // Act 3: Phone mockup and content
-        createStaggeredObserver('.phone', 0);
-        createStaggeredObserver('#act3 .sc-display--lg', 100);
-        createStaggeredObserver('#act3 .sc-body', 200);
-
-        // Act 4: Verdict metric and explanation
-        createStaggeredObserver('.verdict .percent', 0);
-        createStaggeredObserver('.verdict .sc-lede', 100);
-        createStaggeredObserver('.verdict .sc-body', 200);
-
-        // Act 5: System tiles (4 tiles)
-        createStaggeredObserver('.tile', 0);
-      });
-    })();
-  </script>
-  <!-- ACT 1: The Arrival -->
-  <section class="hero section" id="act1">
-    <div class="wrap">
-      <h1 class="sc-display sc-display--xl">Traffic arrives.<br>Most of it leaves.</h1>
-      <p class="sc-lede">This is what a D2C funnel looks like when you walk it instead of reading it. One store. One leak. One fix that held.</p>
-      <p class="sc-label" style="margin-top:2rem"><span class="sc-num">12,480</span> sessions &middot; <span class="sc-num">214</span> out the bottom</p>
+<header class="site">
+  <div class="wrap">
+    <div class="masthead">
+      <a class="name" href="index.html">Yash Srivastava</a>
+      <span class="role">UI/UX designer &middot; portfolio focused on e-commerce and CRO</span>
     </div>
-  </section>
-
-  <!-- ACT 2: The Leak -->
-  <section class="leaks section" id="act2">
-    <div class="wrap">
-      <div>
-        <h2 class="sc-display sc-display--lg">Three leaks. One funnel.</h2>
-        <p class="sc-lede">All three are design problems, not traffic problems.</p>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:1.5rem">
-        <div class="leak-item">
-          <span class="sc-num">40% leave</span>
-          <p>The product page decides. They bounce before the button.</p>
-        </div>
-        <div class="leak-item">
-          <span class="sc-num">61% never reach</span>
-          <p>Checkout. Shipping shock kills most carts.</p>
-        </div>
-        <div class="leak-item">
-          <span class="sc-num">3 of 4 payments</span>
-          <p>Fail on mobile wallets. The rest never try twice.</p>
-        </div>
-      </div>
+    <div class="statement">
+      <h1>The funnel, scroll by scroll<mark>&ldquo;interested&rdquo;</mark>and<mark>&ldquo;paid.&rdquo;</mark></h1>
+      <p class="sub">A scroll-driven narrative: the funnel arrives, leaks, gets fixed, and proves it while your hand drives.</p>
     </div>
-  </section>
+  </div>
+</header>
 
-  <!-- ACT 3: The Fix -->
-  <section class="fix section" id="act3">
-    <div class="wrap">
-      <div class="phone">
-        <div style="flex:1;background:radial-gradient(80% 60% at 30% 25%, #3A2A1C 0%, #241A12 70%);border-radius:10px;margin-bottom:1rem"></div>
-        <div style="height:9px;background:rgba(242,237,228,0.16);border-radius:4px"></div>
-        <div style="height:9px;width:55%;background:rgba(242,237,228,0.16);border-radius:4px;margin-top:0.5rem"></div>
-        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:1rem">
-          <b>₹1,299</b>
-          <b style="color:var(--sc-accent)">Bundle: 2 for ₹2,199</b>
-        </div>
-        <div style="margin-top:1.5rem;padding:0.75rem 1.5rem;background:var(--sc-accent);color:var(--sc-accent-ink);font-family:var(--sc-font-mono);font-size:0.8rem;font-weight:600;text-align:center;border-radius:8px">Add to cart &middot; Free shipping</div>
-      </div>
-      <div>
-        <h2 class="sc-display sc-display--lg">One screen. One change.</h2>
-        <p class="sc-body">The add-to-cart button lived below the fold, under three accordions nobody opened. We pinned it, named the shipping promise on it. Nothing else changed.</p>
-      </div>
+<main>
+  <div class="wrap">
+
+    <section class="work" aria-label="Selected work">
+      <h2>Sixteen pieces, one funnel</h2>
+      <ul class="index-list">
+
+        <li>
+          <a class="piece" href="01-dashboard-insights.html">
+            <span class="num" aria-hidden="true">01</span>
+            <span class="title">Techit Insights
+              <svg class="arrow" viewBox="0 0 20 14" fill="none" aria-hidden="true"><path d="M0 7h20M14 1l6 6-6 6" stroke="currentColor" stroke-width="2"/></svg>
+            </span>
+            <span class="desc">A CRO analytics surface built to answer one question first: which page is losing money right now.</span>
+            <span class="tag">Dashboard</span>
+          </a>
+        </li>
+
+        <li>
+          <a class="piece" href="02-mobile-pdp-case-study.html">
+            <span class="num" aria-hidden="true">02</span>
+            <span class="title">The thumb decides
+              <svg class="arrow" viewBox="0 0 20 14" fill="none" aria-hidden="true"><path d="M0 7h20M14 1l6 6-6 6" stroke="currentColor" stroke-width="2"/></svg>
+            </span>
+            <span class="desc">A mobile PDP redesign for a D2C skincare brand &mdash; the case where the decision actually happens, one-handed.</span>
+            <span class="tag">Mobile</span>
+          </a>
+        </li>
+
+        <li>
+          <a class="piece" href="03-agency-landing-concept.html">
+            <span class="num" aria-hidden="true">03</span>
+            <span class="title">Agency Landing — redesign
+              <svg class="arrow" viewBox="0 0 20 14" fill="none" aria-hidden="true"><path d="M0 7h20M14 1l6 6-6 6" stroke="currentColor" stroke-width="2"/></svg>
+            </span>
+            <span class="desc">A speculative landing page rebuild: the offer legible in five seconds, the fluff cut to zero.</span>
+            <span class="tag">Landing</span>
+          </a>
+        </li>
+
+        <li>
+          <a class="piece" href="04-design-system-storekit.html">
+            <span class="num" aria-hidden="true">04</span>
+            <span class="title">Storekit
+              <svg class="arrow" viewBox="0 0 20 14" fill="none" aria-hidden="true"><path d="M0 7h20M14 1l6 6-6 6" stroke="currentColor" stroke-width="2"/></svg>
+            </span>
+            <span class="desc">Shopify theme design tokens, so every store decision ships as a variable instead of a debate.</span>
+            <span class="tag">Design System</span>
+          </a>
+        </li>
+
+        <li>
+          <a class="piece" href="05-checkout-funnel.html">
+            <span class="num" aria-hidden="true">05</span>
+            <span class="title">Leak audit
+              <svg class="arrow" viewBox="0 0 20 14" fill="none" aria-hidden="true"><path d="M0 7h20M14 1l6 6-6 6" stroke="currentColor" stroke-width="2"/></svg>
+            </span>
+            <span class="desc">An annotated teardown of a five-step checkout, marking every field that leaks a buyer.</span>
+            <span class="tag">Funnel</span>
+          </a>
+        </li>
+
+        <li>
+          <a class="piece" href="06-journal-article.html">
+            <span class="num" aria-hidden="true">06</span>
+            <span class="title">The Journal
+              <svg class="arrow" viewBox="0 0 20 14" fill="none" aria-hidden="true"><path d="M0 7h20M14 1l6 6-6 6" stroke="currentColor" stroke-width="2"/></svg>
+            </span>
+            <span class="desc">An editorial layout for CRO content &mdash; because insight nobody finishes converts nobody.</span>
+            <span class="tag">Editorial</span>
+          </a>
+        </li>
+
+        <li>
+          <a class="piece" href="07-experiment-report.html">
+            <span class="num" aria-hidden="true">07</span>
+            <span class="title">The verdict page
+              <svg class="arrow" viewBox="0 0 20 14" fill="none" aria-hidden="true"><path d="M0 7h20M14 1l6 6-6 6" stroke="currentColor" stroke-width="2"/></svg>
+            </span>
+            <span class="desc">A completed A/B test report: hypothesis, lift, confidence, and a ship decision readable in three seconds.</span>
+            <span class="tag">Experiment</span>
+          </a>
+        </li>
+
+        <li>
+          <a class="piece" href="08-quiz-funnel.html">
+            <span class="num" aria-hidden="true">08</span>
+            <span class="title">The trade
+              <svg class="arrow" viewBox="0 0 20 14" fill="none" aria-hidden="true"><path d="M0 7h20M14 1l6 6-6 6" stroke="currentColor" stroke-width="2"/></svg>
+            </span>
+            <span class="desc">A three-step quiz funnel that trades a discount for an email, then makes the answers do work.</span>
+            <span class="tag">Onboarding</span>
+          </a>
+        </li>
+
+        <li>
+          <a class="piece" href="09-email-lifecycle.html">
+            <span class="num" aria-hidden="true">09</span>
+            <span class="title">The inbox sequence
+              <svg class="arrow" viewBox="0 0 20 14" fill="none" aria-hidden="true"><path d="M0 7h20M14 1l6 6-6 6" stroke="currentColor" stroke-width="2"/></svg>
+            </span>
+            <span class="desc">Cart, shipping, win-back: one brand voice across the lifecycle, one CTA per email, no begging.</span>
+            <span class="tag">Lifecycle</span>
+          </a>
+        </li>
+
+        <li>
+          <a class="piece" href="10-storefront-homepage.html">
+            <span class="num" aria-hidden="true">10</span>
+            <span class="title">The full canvas
+              <svg class="arrow" viewBox="0 0 20 14" fill="none" aria-hidden="true"><path d="M0 7h20M14 1l6 6-6 6" stroke="currentColor" stroke-width="2"/></svg>
+            </span>
+            <span class="desc">A premium D2C tea storefront homepage where every section has a job and none of them shout.</span>
+            <span class="tag">Storefront</span>
+          </a>
+        </li>
+
+        <li>
+          <a class="piece" href="11-cro-audit-sheet.html">
+            <span class="num" aria-hidden="true">11</span>
+            <span class="title">The audit, delivered
+              <svg class="arrow" viewBox="0 0 20 14" fill="none" aria-hidden="true"><path d="M0 7h20M14 1l6 6-6 6" stroke="currentColor" stroke-width="2"/></svg>
+            </span>
+            <span class="desc">The actual service: a mobile PDP teardown with severity-rated findings and this-week fixes.</span>
+            <span class="tag">Audit</span>
+          </a>
+        </li>
+
+        <li>
+          <a class="piece" href="12-funnel-scroll.html">
+            <span class="num" aria-hidden="true">12</span>
+            <span class="title">The funnel, scroll by scroll
+              <svg class="arrow" viewBox="0 0 20 14" fill="none" aria-hidden="true"><path d="M0 7h20M14 1l6 6-6 6" stroke="currentColor" stroke-width="2"/></svg>
+            </span>
+            <span class="desc">A scroll-driven narrative: the funnel arrives, leaks, gets fixed, and proves it while your hand drives.</span>
+            <span class="tag">Motion</span>
+          </a>
+        </li>
+
+        <li>
+          <a class="piece" href="13-retention-cohorts.html">
+            <span class="num" aria-hidden="true">13</span>
+            <span class="title">The repeat business
+              <svg class="arrow" viewBox="0 0 20 14" fill="none" aria-hidden="true"><path d="M0 7h20M14 1l6 6-6 6" stroke="currentColor" stroke-width="2"/></svg>
+            </span>
+            <span class="desc">A retention analyst's Monday surface: cohort grid, repeat-rate trend, LTV by channel, at-risk flags with owners.</span>
+            <span class="tag">Retention</span>
+          </a>
+        </li>
+
+        <li>
+          <a class="piece" href="14-search-plp.html">
+            <span class="num" aria-hidden="true">14</span>
+            <span class="title">The shelf that sells
+              <svg class="arrow" viewBox="0 0 20 14" fill="none" aria-hidden="true"><path d="M0 7h20M14 1l6 6-6 6" stroke="currentColor" stroke-width="2"/></svg>
+            </span>
+            <span class="desc">Search results and a product listing with filters, quick-add, and a zero-results state that still sells.</span>
+            <span class="tag">Search / PLP</span>
+          </a>
+        </li>
+
+        <li>
+          <a class="piece" href="15-app-companion.html">
+            <span class="num" aria-hidden="true">15</span>
+            <span class="title">The pocket routine
+              <svg class="arrow" viewBox="0 0 20 14" fill="none" aria-hidden="true"><path d="M0 7h20M14 1l6 6-6 6" stroke="currentColor" stroke-width="2"/></svg>
+            </span>
+            <span class="desc">A skincare brand's app: home, routine tracker, loyalty wallet. Retention mechanics annotated.</span>
+            <span class="tag">Mobile app</span>
+          </a>
+        </li>
+
+        <li>
+          <a class="piece" href="16-speed-audit.html">
+            <span class="num" aria-hidden="true">16</span>
+            <span class="title">The stopwatch test
+              <svg class="arrow" viewBox="0 0 20 14" fill="none" aria-hidden="true"><path d="M0 7h20M14 1l6 6-6 6" stroke="currentColor" stroke-width="2"/></svg>
+            </span>
+            <span class="desc">A page-speed audit deliverable: vitals, where the weight is, and a fix plan a founder can fund.</span>
+            <span class="tag">Performance</span>
+          </a>
+        </li>
+
+      </ul>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <p class="cta">Want the third piece walked through, screen by screen? Ask.</p>
+      <ul class="foot-links">
+        <li><a href="mailto:Yashsrivastava1602@gmail.com">Yashsrivastava1602@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/yash-srivastava1602/" rel="noopener">LinkedIn</a></li>
+      </ul>
     </div>
-  </section>
-
-  <!-- ACT 4: The Evidence -->
-  <section class="verdict section" id="act4">
-    <div class="wrap">
-      <div class="verdict">
-        <div class="percent">8.4%</div>
-        <div>
-          <p class="sc-lede">Add to cart, variant B vs A &middot; 14 days &middot; 96% confidence</p>
-          <p class="sc-body">The number moved, and the chart says why. AOV dipped 1.2% against the guardrail: inside tolerance, logged, watched.</p>
-        </div>
-      </div>
+    <div class="colophon">
+      <span>&copy; 2026 Yash Srivastava</span>
+      <span>Concept work. Metrics are hypotheses until A/B tested &mdash; which is the point.</span>
     </div>
-  </section>
+  </div>
+</footer>
 
-  <!-- ACT 5: The System -->
-  <section class="system section" id="act5">
-    <div class="wrap">
-      <h2 class="sc-display sc-display--lg">One decision, shipped as a token.</h2>
-      <p class="sc-lede" style="max-width:60ch">Every surface that touched the fix inherits it: theme, email, audit sheet, report. That is what keeps a store honest across a hundred variants.</p>
-
-      <div class="tiles">
-        <div class="tile">
-          <span class="chip">Theme</span>
-          <h3>Storefront</h3>
-          <p>Sticky add-to-cart, bundle framing, trust row. The PDP the fix landed on.</p>
-        </div>
-        <div class="tile">
-          <span class="chip">Checkout</span>
-          <h3>Cart to pay</h3>
-          <p>Express pay above the form, pin-code serviceability inline, savings anchored before the total.</p>
-        </div>
-        <div class="tile">
-          <span class="chip">Email</span>
-          <h3>Lifecycle</h3>
-          <p>Cart, shipping, refill. One voice, one CTA per message, timing from the usage window.</p>
-        </div>
-        <div class="tile">
-          <span class="chip">System</span>
-          <h3>Tokens</h3>
-          <p>Color, type, spacing as variables. The accent owns the action, never the confetti.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Close -->
-  <footer style="padding:2rem 0;border-top:1px solid color-mix(in oklab, var(--sc-ink) 12%, transparent)">
-    <div class="wrap" style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap">
-      <a href="index.html" style="color:var(--sc-ink-soft);">← Back to portfolio</a>
-      <span style="color:var(--sc-ink-soft);">yash.srivastava@example.com</span>
-    </div>
-    <p style="margin-top:1.5rem;color:var(--sc-ink-soft);font-size:0.85rem">&copy; 2026 Yash Srivastava | Concept work. Numbers are hypotheses until tested.</p>
-  </footer>
 </body>
 </html>

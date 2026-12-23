@@ -5,48 +5,38 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Quiz funnel — D2C onboarding for beauty brands</title>
 <meta name="description" content="Three-step product quiz for a D2C skincare brand: email capture with an honest discount, a max-2 concern picker, and a personalized routine payoff.">
-<style>
-  /* Mobile optimization: disable complex animations on small screens */
-  @media (max-width: 720px) { * { animation: none !important; transition: none !important; } }
-  </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0,1&family=Archivo:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --plum:#3d1230;
-    --plum-deep:#2b0c22;
-    --plum-ink:#5a2547;
-    --sand:#f1e4cd;
-    --screen:#f9f1e2;
-    --card:#fffaf0;
-    --accent:#e8623d;
-    --accent-deep:#b03e1e;
-    --rose:#e8c8c4;
-    --line:#d9c3a5;
-    --radius:1.4rem;
-    --display:"Bricolage Grotesque",sans-serif;
-    --body:"Karla",sans-serif;
+    --paper:#FAFAF7;
+    --ink:#0A0A09;
+    --accent:#C41E3A;
+    --display:"Instrument Serif",serif;
+    --body:"Archivo",sans-serif;
+    --motion-100:100ms;
+    --motion-200:200ms;
+    --motion-300:300ms;
   }
   *{box-sizing:border-box;margin:0}
   html{scroll-behavior:smooth}
   body{
-    background:var(--sand);
-    color:var(--plum);
+    background:var(--paper);
+    color:var(--ink);
     font-family:var(--body);
     font-size:1rem;
     line-height:1.55;
     -webkit-font-smoothing:antialiased;
   }
-  ::selection{background:var(--plum);color:var(--sand)}
+  ::selection{background:var(--accent);color:var(--paper)}
   :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:.4rem}
-  input::placeholder{color:var(--plum-ink)}
-  input{caret-color:var(--accent)}
+  input::placeholder{color:var(--ink);opacity:.7}
 
   .wrap{max-width:72rem;margin:0 auto;padding:3rem 1.25rem 4rem}
 
-  /* ---------- header ---------- */
-  header.masthead{max-width:46rem}
+  /* ---------- header / masthead ---------- */
+  .masthead{max-width:46rem}
   .brandline{
     display:flex;align-items:center;gap:.6rem;
     font-family:var(--display);font-weight:700;font-size:1.05rem;
@@ -59,9 +49,9 @@
     line-height:1.04;letter-spacing:-.03em;
     text-wrap:balance;margin-bottom:1rem;
   }
-  h1 em{font-style:normal;color:var(--accent-deep)}
+  h1 em{font-style:normal;color:var(--accent)}
   .masthead p{max-width:62ch;font-size:1.06rem}
-  .masthead .fine{font-size:.85rem;color:var(--plum-ink);margin-top:.9rem}
+  .masthead .fine{font-size:.85rem;color:var(--ink);opacity:.7;margin-top:.9rem}
 
   /* ---------- phones ---------- */
   .steps{
@@ -74,35 +64,35 @@
     font-family:var(--display);font-weight:700;font-size:1.12rem;
     letter-spacing:-.01em;
   }
-  .stepcol h2 span{display:block;font-family:var(--body);font-weight:400;font-size:.9rem;color:var(--plum-ink)}
+  .stepcol h2 span{display:block;font-family:var(--body);font-weight:400;font-size:.9rem;color:var(--ink);opacity:.7}
 
   .phone{
-    background:var(--plum);
+    background:var(--paper);
     border-radius:2.6rem;
     padding:.7rem;
-    box-shadow:0 2px 0 rgba(61,18,48,.25),0 24px 48px -24px rgba(43,12,34,.55);
+    box-shadow:0 2px 0 rgba(10,10,9,.15),0 24px 48px -24px rgba(0,0,0,.25);
   }
   .screen{
-    background:var(--screen);
+    background:var(--paper);
     border-radius:2rem;
     overflow:hidden;
     display:flex;flex-direction:column;
     min-height:38rem;
   }
   .statusbar{
-    background:var(--plum-deep);color:var(--sand);
+    background:var(--ink);color:var(--paper);
     display:flex;justify-content:space-between;align-items:center;
     padding:.55rem 1.2rem .5rem;
     font-size:.72rem;letter-spacing:.04em;
   }
-  .notch{width:4.6rem;height:.55rem;border-radius:99px;background:var(--plum);opacity:.9}
+  .notch{width:4.6rem;height:.55rem;border-radius:99px;background:var(--ink);opacity:.9}
   .screen-body{padding:1.3rem 1.25rem 1.4rem;display:flex;flex-direction:column;gap:1rem;flex:1}
 
   .quiz-head{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem}
-  .quiz-brand{font-family:var(--display);font-weight:700;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-deep)}
-  .quiz-count{font-size:.78rem;color:var(--plum-ink)}
+  .quiz-brand{font-family:var(--display);font-weight:700;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+  .quiz-count{font-size:.78rem;color:var(--ink);opacity:.7}
 
-  .bar{height:.4rem;border-radius:99px;background:var(--rose);overflow:hidden}
+  .bar{height:.4rem;border-radius:99px;background:rgba(0,0,0,.08);overflow:hidden}
   .bar i{display:block;height:100%;border-radius:inherit;background:var(--accent)}
 
   .screen-body h3{
@@ -110,42 +100,42 @@
     font-size:1.42rem;line-height:1.12;letter-spacing:-.02em;
     text-wrap:balance;
   }
-  .micro{font-size:.85rem;color:var(--plum-ink)}
+  .micro{font-size:.85rem;color:var(--ink);opacity:.7}
 
   .options{list-style:none;padding:0;display:grid;gap:.6rem}
   .option{
     display:flex;align-items:center;gap:.8rem;
-    background:var(--card);
-    border:1.5px solid var(--line);
+    background:var(--paper);
+    border:1.5px solid rgba(0,0,0,.08);
     border-radius:var(--radius);
     padding:.72rem .85rem;
     font-weight:500;font-size:.95rem;
     transition:border-color .15s ease,background-color .15s ease;
   }
-  .option:hover{border-color:var(--plum)}
+  .option:hover{border-color:rgba(0,0,0,.15)}
   .option .glyph{
     flex:none;width:2.4rem;height:2.4rem;border-radius:.85rem;
-    background:var(--rose);display:grid;place-items:center;color:var(--plum);
+    background:rgba(0,0,0,.05);display:grid;place-items:center;color:var(--ink);
   }
-  .option small{display:block;font-weight:400;font-size:.78rem;color:var(--plum-ink)}
-  .option.selected{border-color:var(--plum);background:#fff;border-width:2px}
-  .option.selected .glyph{background:var(--plum);color:var(--sand)}
+  .option small{display:block;font-weight:400;font-size:.78rem;color:var(--ink);opacity:.7}
+  .option.selected{border-color:var(--ink);background:#fff;border-width:2px}
+  .option.selected .glyph{background:var(--ink);color:var(--paper)}
   .tick{
     margin-left:auto;flex:none;width:1.35rem;height:1.35rem;border-radius:99px;
-    border:1.5px solid var(--line);display:grid;place-items:center;color:transparent;
+    border:1.5px solid rgba(0,0,0,.08);display:grid;place-items:center;color:transparent;
   }
   .selected .tick{background:var(--accent);border-color:var(--accent);color:#fff}
   .counter{
     align-self:flex-start;
-    background:var(--plum);color:var(--sand);
+    background:var(--ink);color:var(--paper);
     border-radius:99px;padding:.3rem .8rem;
     font-size:.8rem;font-weight:700;letter-spacing:.02em;
   }
-  .counter strong{color:var(--rose)}
+  .counter strong{color:var(--accent)}
 
   .hook{
     margin-top:auto;
-    background:var(--plum);color:var(--sand);
+    background:var(--ink);color:var(--paper);
     border-radius:var(--radius);
     padding:.85rem 1rem;
     display:flex;gap:.7rem;align-items:center;
@@ -155,8 +145,8 @@
   .hook svg{flex:none;color:var(--accent)}
 
   .navrow{display:flex;justify-content:space-between;align-items:center;font-size:.88rem}
-  .navrow a{color:var(--plum-ink);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
-  .navrow a:hover{color:var(--accent-deep)}
+  .navrow a{color:var(--ink);opacity:.7;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+  .navrow a:hover{color:var(--accent)}
 
   .btn{
     display:block;text-align:center;text-decoration:none;
@@ -164,47 +154,47 @@
     font-family:var(--display);font-weight:700;font-size:1.02rem;letter-spacing:-.01em;
     border-radius:var(--radius);
     padding:.85rem 1rem;
-    box-shadow:0 2px 0 var(--accent-deep),0 10px 20px -10px rgba(201,78,44,.6);
+    box-shadow:0 2px 0 var(--accent),0 10px 20px -10px rgba(196,30,58,.4);
     transition:transform .12s ease,box-shadow .12s ease;
   }
-  .btn:hover{transform:translateY(-1px);box-shadow:0 3px 0 var(--accent-deep),0 14px 24px -10px rgba(201,78,44,.65)}
-  .btn:active{transform:translateY(1px);box-shadow:0 1px 0 var(--accent-deep)}
+  .btn:hover{transform:translateY(-1px);box-shadow:0 3px 0 var(--accent),0 14px 24px -10px rgba(196,30,58,.5)}
+  .btn:active{transform:translateY(1px);box-shadow:0 1px 0 var(--accent)}
 
   .email-field{display:flex;flex-direction:column;gap:.35rem}
   .email-field label{font-weight:700;font-size:.88rem}
   .email-field input{
-    font:inherit;border:1.5px solid var(--line);border-radius:var(--radius);
-    background:var(--card);padding:.7rem .9rem;color:var(--plum);
+    font:inherit;border:1.5px solid rgba(0,0,0,.08);border-radius:var(--radius);
+    background:var(--paper);padding:.7rem .9rem;color:var(--ink);
   }
-  .email-field input:hover{border-color:var(--plum)}
+  .email-field input:hover{border-color:rgba(0,0,0,.15)}
 
   .coupon{
-    border:2px dashed var(--accent-deep);
+    border:2px dashed var(--accent);
     border-radius:var(--radius);
-    background:#fdeede;
+    background:rgba(196,30,58,.08);
     padding:.8rem 1rem;
     display:flex;justify-content:space-between;align-items:center;gap:.6rem;
   }
   .coupon .code{
     font-family:var(--display);font-weight:800;font-size:1.25rem;
-    letter-spacing:.06em;color:var(--accent-deep);
+    letter-spacing:.06em;color:var(--accent);
   }
-  .coupon .meta{font-size:.78rem;color:var(--plum-ink);text-align:right}
+  .coupon .meta{font-size:.78rem;color:var(--ink);opacity:.7;text-align:right}
 
   .teaser{
-    background:var(--plum);color:var(--sand);
+    background:var(--ink);color:var(--paper);
     border-radius:var(--radius);padding:1rem;
   }
-  .teaser .label{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--rose);margin-bottom:.3rem}
+  .teaser .label{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--paper);opacity:.7;margin-bottom:.3rem}
   .teaser .routine{font-family:var(--display);font-weight:700;font-size:1.18rem;line-height:1.2;letter-spacing:-.01em;color:#fff}
   .teaser .steps-row{display:flex;gap:.45rem;margin-top:.7rem}
   .teaser .steps-row span{
     flex:1;text-align:center;font-size:.72rem;font-weight:700;
-    background:rgba(241,228,205,.14);border-radius:.7rem;padding:.45rem .2rem;
+    background:rgba(10,10,9,.08);border-radius:.7rem;padding:.45rem .2rem;
   }
 
-  .proof{display:flex;align-items:center;gap:.55rem;font-size:.82rem;color:var(--plum-ink)}
-  .proof .stars{color:var(--accent-deep);letter-spacing:.1em;font-size:.8rem}
+  .proof{display:flex;align-items:center;gap:.55rem;font-size:.82rem;color:var(--ink);opacity:.7}
+  .proof .stars{color:var(--accent);letter-spacing:.1em;font-size:.8rem}
 
   /* ---------- annotation strip ---------- */
   .annot{margin-top:4.5rem}
@@ -218,42 +208,66 @@
     display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6rem;
   }
   .annot-grid li{
-    background:var(--card);
-    border:1px solid var(--line);
+    background:var(--paper);
+    border:1px solid rgba(0,0,0,.08);
     border-radius:var(--radius);
     padding:1.2rem 1.2rem 1.3rem;
   }
   .mark{
     display:inline-grid;place-items:center;
     width:1.6rem;height:1.6rem;border-radius:99px;
-    background:var(--plum);color:var(--sand);
+    background:var(--ink);color:var(--paper);
     font-family:var(--display);font-weight:700;font-size:.85rem;
     margin-bottom:.7rem;
   }
   .annot-grid h3{font-family:var(--display);font-weight:700;font-size:1.05rem;letter-spacing:-.01em;margin-bottom:.35rem}
   .annot-grid p{font-size:.92rem}
-  .annot-grid p b{color:var(--accent-deep)}
+  .annot-grid p b{color:var(--accent)}
 
   /* ---------- metrics ---------- */
   .metrics{margin-top:3rem}
   .metrics-row{
     display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6rem;
-    border-top:2px solid var(--plum);padding-top:1.4rem;
+    border-top:2px solid var(--ink);padding-top:1.4rem;
   }
   .metric .num{
     font-family:var(--display);font-weight:800;
     font-size:clamp(1.9rem,3.4vw,2.6rem);letter-spacing:-.03em;line-height:1;
     font-variant-numeric:tabular-nums;
   }
-  .metric .num small{font-size:.5em;font-weight:700;color:var(--accent-deep)}
+  .metric .num small{font-size:.5em;font-weight:700;color:var(--accent)}
   .metric p{font-size:.88rem;margin-top:.35rem;max-width:34ch}
-  .caveat{font-size:.85rem;color:var(--plum-ink);margin-top:1.2rem;max-width:70ch}
+  .caveat{font-size:.85rem;color:var(--ink);opacity:.7;margin-top:1.2rem;max-width:70ch}
 
   footer{
-    margin-top:3.5rem;padding-top:1.2rem;border-top:1px solid var(--line);
-    font-size:.85rem;color:var(--plum-ink);
+    margin-top:3.5rem;padding-top:1.2rem;border-top:1px solid rgba(0,0,0,.08);
+    font-size:.85rem;color:var(--ink);opacity:.7;
     display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
   }
+
+  /* ---------- portfolio chrome ---------- */
+  header.site{position:sticky;top:0;z-index:40;background:var(--paper);border-bottom:1px solid rgba(0,0,0,.08)}
+  header.site .masthead{display:flex;align-items:center;justify-content:space-between;min-height:4.5rem}
+  header.site .brandline{margin-bottom:0;color:var(--ink)}
+
+  .statement.hero{padding:3.5rem 0 2.5rem;border-bottom:1px solid rgba(0,0,0,.08)}
+  .statement.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(2.1rem,4.6vw,3.4rem);line-height:1.04;letter-spacing:-.03em;text-wrap:balance;max-width:17ch;margin-bottom:1rem}
+  .statement.hero h1 em{font-style:normal;color:var(--accent)}
+  .statement.hero p{max-width:62ch;font-size:1.06rem}
+  .statement.hero .fine{font-size:.85rem;color:var(--ink);opacity:.7;margin-top:.9rem}
+
+  /* entrance animations for chrome */
+  header.site{animation:fadeUp var(--motion-300) cubic-bezier(.2,.8,.2,1) both}
+  .statement.hero{animation:fadeUp var(--motion-300) cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--motion-100)}
+
+  .foot-grid{display:flex;align-items:flex-start;justify-content:space-between;gap:2rem;padding-top:2.5rem;padding-bottom:1.5rem;flex-wrap:wrap}
+  .foot-grid .cta{font-family:var(--display);font-weight:600;font-size:1.1rem;line-height:1.3;max-width:24ch}
+  .foot-links{display:flex;gap:1.5rem;flex-wrap:wrap}
+  .foot-links a{font-size:.85rem;color:var(--ink);opacity:.7;text-decoration:none}
+  .foot-links a:hover{opacity:1;color:var(--accent)}
+
+  .colophon{padding-bottom:2.5rem;border-top:1px solid rgba(0,0,0,.08)}
+  .colophon p{font-size:.8rem;color:var(--ink);opacity:.5}
 
   /* ---------- entrance animations ---------- */
   @keyframes fadeUp{
@@ -270,10 +284,10 @@
   }
 
   .animate-in{
-    animation:fadeUp .6s cubic-bezier(.2,.8,.2,1) both;
+    animation:fadeUp var(--motion-300) cubic-bezier(.2,.8,.2,1) both;
     will-change:transform,opacity;
   }
-  .animate-in-fast{animation-duration:.4s}
+  .animate-in-fast{animation-duration:var(--motion-100)}
 
   /* stagger delays for step cards (75ms each) */
   .steps > li:nth-child(1) .stepcol{animation-delay:0ms}
@@ -302,7 +316,7 @@
 
   /* progress bar animation */
   .bar i{
-    animation:barGrow .8s cubic-bezier(.2,.8,.2,1) both;
+    animation:barGrow var(--motion-300) cubic-bezier(.2,.8,.2,1) both;
     animation-delay:calc(var(--step-delay,0ms) + 150ms);
     transform-origin:left center;
   }
@@ -340,20 +354,27 @@
 </style>
 </head>
 <body>
-<div class="wrap">
-
-  <header class="masthead animate-in" style="--step-delay: 0ms">
-    <div class="brandline">
-      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 1c1.8 4.4 3.2 5.8 7.6 7.6-4.4 1.8-5.8 3.2-7.6 7.6-1.8-4.4-3.2-5.8-7.6-7.6C7.8 6.8 9.2 5.4 11 1Z" fill="#e8623d"/><path d="M17.5 13.5c.9 2.2 1.6 2.9 3.8 3.8-2.2.9-2.9 1.6-3.8 3.8-.9-2.2-1.6-2.9-3.8-3.8 2.2-.9 2.9-1.6 3.8-3.8Z" fill="#3d1230"/></svg>
-      Quiz funnel concept &middot; D2C skincare
+<header class="site animate-in">
+  <div class="wrap">
+    <div class="masthead">
+      <div class="brandline">
+        <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 1c1.8 4.4 3.2 5.8 7.6 7.6-4.4 1.8-5.8 3.2-7.6 7.6-1.8-4.4-3.2-5.8-7.6-7.6C7.8 6.8 9.2 5.4 11 1Z" fill="#e8623d"/><path d="M17.5 13.5c.9 2.2 1.6 2.9 3.8 3.8-2.2.9-2.9 1.6-3.8 3.8-.9-2.2-1.6-2.9-3.8-3.8 2.2-.9 2.9-1.6 3.8-3.8Z" fill="#3d1230"/></svg>
+        Quiz funnel concept &middot; D2C skincare
+      </div>
     </div>
+  </div>
+</header>
+
+<section class="statement hero">
+  <div class="wrap">
     <h1>The quiz trades a discount for an email. <em>Then it does the actual work.</em></h1>
     <p>A three-step product quiz for a fictional D2C beauty brand. Most quiz funnels burn the discount on a popup and hand the shopper a generic catalog. This one names the deal up front, caps how long it asks for, and pays the shopper back with a routine they can buy in one tap.</p>
     <p class="fine">Concept piece. Brand, quiz copy, and metrics shown are illustrative targets, not a live store.</p>
-  </header>
+  </div>
+</section>
 
-  <main>
-    <ol class="steps" aria-label="The three quiz screens" style="--step-delay: 0ms">
+<main class="wrap">
+  <ol class="steps" aria-label="The three quiz screens" style="--step-delay: 0ms">
 
       <!-- STEP 1 -->
       <li class="stepcol">
@@ -529,11 +550,22 @@
       <p class="caveat">These are directional industry targets for a well-run beauty quiz, labeled as such &mdash; not audited numbers from this fictional brand. Your baseline depends on traffic intent and how honestly the first screen states the deal.</p>
     </section>
   </main>
-
-  <footer>
-    <span>Quiz funnel &mdash; portfolio concept for D2C CRO work.</span>
-    <span>Deep plum &amp; warm sand &middot; Bricolage Grotesque + Karla</span>
-  </footer>
 </div>
+
+<footer class="site">
+  <div class="wrap foot-grid">
+    <div>
+      <p class="cta">Quiz funnel &mdash; portfolio concept for D2C CRO work.</p>
+    </div>
+    <nav class="foot-links" aria-label="Footer navigation">
+      <a href="index.html">All work</a>
+      <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+    </nav>
+  </div>
+  <div class="wrap colophon">
+    <p>&copy; 2025 Portfolio. Instrument Serif + Archivo. Concept work for CRO portfolio.</p>
+  </div>
+</footer>
 </body>
 </html>
