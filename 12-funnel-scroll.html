@@ -3,592 +3,186 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
-<title>The Funnel, scroll by scroll — Yash Srivastava</title>
-<meta name="description" content="A scroll-driven case narrative: a D2C funnel arrives, leaks, gets fixed, and proves it. Concept work by Yash Srivastava for Tech it!.">
+<title>The Funnel, Scroll by Scroll — Yash Srivastava</title>
+<meta name="description" content="A scroll-driven case narrative: a D2C funnel arrives, leaks, gets fixed, and proves it while your hand drives. Concept work by Yash Srivastava for Tech it!.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  /* Mobile optimization: disable complex animations on small screens */
   @media (max-width: 720px) { * { animation: none !important; transition: none !important; } }
-  </style>
-<style>
   :root {
     --paper: #FAFAF7;
     --ink: #0A0A09;
     --accent: #C41E3A;
     --display: "Instrument Serif", serif;
     --body: "Archivo", sans-serif;
-
-    /* Typography tokens (VectorLab: 3 weights max, no >600) */
-    --font-regular: 400;
-    --font-medium: 500;
-    --font-semibold: 600;
-    --text-meta: 0.75rem;
-    --text-secondary: 0.875rem;
-    --text-body: 1rem;
-
-    /* Line heights: tight for headings, open for body */
-    --leading-tight: 1.15;
-    --leading-body: 1.55;
-    --leading-meta: 1.4;
-
-    /* Motion tokens (VectorLab: 100/150/200/300ms only) */
-    --motion-100: 100ms;
-    --motion-150: 150ms;
-    --motion-200: 200ms;
     --motion-300: 300ms;
     --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-    --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
-
-    /* Animation delays */
-    --delay-01: 0.15s;
-    --delay-02: 0.20s;
-    --delay-03: 0.25s;
-    --delay-04: 0.30s;
-    --delay-05: 0.35s;
-    --delay-06: 0.40s;
-    --delay-07: 0.45s;
-    --delay-08: 0.50s;
-    --delay-09: 0.55s;
-    --delay-10: 0.60s;
-    --delay-11: 0.65s;
-    --delay-12: 0.70s;
-    --delay-13: 0.75s;
-    --delay-14: 0.80s;
-    --delay-15: 0.85s;
-    --delay-16: 0.90s;
   }
-
   * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  html { scroll-behavior: smooth; }
-
   body {
     background: var(--paper);
     color: var(--ink);
     font-family: var(--body);
-    font-size: var(--text-body);
-    font-weight: var(--font-regular);
-    line-height: var(--leading-body);
+    font-size: 1rem;
+    line-height: 1.55;
     -webkit-font-smoothing: antialiased;
     opacity: 0;
     transform: translateY(12px);
     animation: fadeInUp var(--motion-300) var(--ease-out) 0.15s forwards;
   }
-
-  @keyframes fadeInUp {
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    body {
-      animation: none;
-      opacity: 1;
-      transform: none;
-    }
-    .piece, .piece .title .arrow, .statement h1, .statement .sub, .note h2, .note p, .work h2, .cta, .foot-links a, .content-wrapper * {
-      animation: none !important;
-      transition: none !important;
-      transform: none !important;
-      opacity: 1 !important;
-    }
-  }
-
+  @keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
   ::selection { background: var(--accent); color: var(--paper); }
-
   a { color: inherit; }
-
-  :focus-visible {
-    outline: 2px solid var(--ink);
-    outline-offset: 3px;
-    border-radius: 1px;
-  }
-
-  .wrap {
-    max-width: 68rem;
-    margin: 0 auto;
-    padding: 0 1.5rem;
-  }
-
-  /* ---------- header ---------- */
-
-  header.site {
-    padding: 1.75rem 0 0;
-  }
-
+  .wrap { max-width: 68rem; margin: 0 auto; padding: 0 1.5rem; }
+  header.site { padding: 1.75rem 0 0; }
   .masthead {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 1rem;
-    flex-wrap: wrap;
-    padding-bottom: 1.25rem;
+    display: flex; justify-content: space-between; align-items: baseline;
+    gap: 1rem; flex-wrap: wrap; padding-bottom: 1.25rem;
     border-bottom: 2px solid var(--ink);
   }
-
-  .masthead .name {
-    font-family: var(--display);
-    font-weight: 800;
-    font-size: 1.125rem;
-    letter-spacing: -0.02em;
-    text-decoration: none;
-  }
-
-  .masthead .role {
-    font-size: 0.875rem;
-    font-weight: 500;
-    color: #4A4A45;
-  }
-
-  .statement {
-    padding: clamp(3.5rem, 9vw, 7rem) 0 clamp(3rem, 7vw, 5.5rem);
-  }
-
-  .statement h1 {
-    font-family: var(--display);
-    font-weight: 800;
-    font-size: clamp(2.375rem, 6.4vw, 5rem);
-    line-height: 1.02;
-    letter-spacing: -0.035em;
-    max-width: 17ch;
-    text-wrap: balance;
-  }
-
-  .statement h1 mark {
-    background: linear-gradient(to top, #D8F24B 0.32em, transparent 0.32em);
-    color: inherit;
-    padding: 0 0.06em;
-  }
-
-  .statement .sub {
-    margin-top: 2rem;
-    max-width: 52ch;
-    font-size: 1.0625rem;
-    color: #4A4A45;
-  }
-
-  /* ---------- index ---------- */
-
-  .work {
-    border-top: 2px solid var(--ink);
-    padding: clamp(2.5rem, 6vw, 4rem) 0 clamp(3.5rem, 8vw, 6rem);
-  }
-
-  .work h2 {
-    font-family: var(--display);
-    font-weight: 800;
-    font-size: clamp(1.5rem, 3vw, 2.25rem);
-    letter-spacing: -0.03em;
-    margin-bottom: 2.25rem;
-  }
-
-  .index-list {
-    list-style: none;
-  }
-
-  .index-list li + li { border-top: 1px solid #C9C9C2; }
-
-  .piece {
-    display: grid;
-    grid-template-columns: 3.5rem 1fr auto;
-    grid-template-areas:
-      "num title tag"
-      "num desc  tag";
-    column-gap: 1.5rem;
-    align-items: baseline;
-    padding: 1.5rem 0.75rem;
-    margin: 0 -0.75rem;
-    text-decoration: none;
-    transition: background-color var(--motion-150) ease-out, transform var(--motion-150) ease-out, opacity var(--motion-150) ease-out;
-    opacity: 0;
-    transform: translateY(20px);
-    animation: fadeInUp var(--motion-300) var(--ease-out) forwards;
-  }
-
-  .piece:nth-child(1) { animation-delay: var(--delay-01); }
-  .piece:nth-child(2) { animation-delay: var(--delay-02); }
-  .piece:nth-child(3) { animation-delay: var(--delay-03); }
-  .piece:nth-child(4) { animation-delay: var(--delay-04); }
-  .piece:nth-child(5) { animation-delay: var(--delay-05); }
-  .piece:nth-child(6) { animation-delay: var(--delay-06); }
-  .piece:nth-child(7) { animation-delay: var(--delay-07); }
-  .piece:nth-child(8) { animation-delay: var(--delay-08); }
-  .piece:nth-child(9) { animation-delay: var(--delay-09); }
-  .piece:nth-child(10) { animation-delay: var(--delay-10); }
-  .piece:nth-child(11) { animation-delay: var(--delay-11); }
-  .piece:nth-child(12) { animation-delay: var(--delay-12); }
-
-  .piece:hover { background: #ECECE6; }
-
-  .piece:hover { transform: translateY(-2px); }
-
-  .piece .num {
-    grid-area: num;
-    font-family: var(--display);
-    font-weight: 700;
-    font-size: 0.9375rem;
-    color: #4A4A45;
-    font-variant-numeric: tabular-nums;
-    align-self: start;
-    padding-top: 0.3em;
-  }
-
-  .piece .title {
-    grid-area: title;
-    font-family: var(--display);
-    font-weight: 700;
-    font-size: clamp(1.25rem, 2.4vw, 1.75rem);
-    letter-spacing: -0.02em;
-    line-height: 1.15;
-    display: inline-flex;
-    align-items: baseline;
-    gap: 0.5rem;
-  }
-
-  .piece .title .arrow {
-    width: 1.1em;
-    height: 0.7em;
-    flex: none;
-    transform: translateX(-0.4em);
-    opacity: 0;
-    transition: transform var(--motion-150) ease-out, opacity var(--motion-150) ease-out;
-  }
-
-  .piece:hover .title .arrow,
-  .piece:focus-visible .title .arrow {
-    transform: translateX(0);
-    opacity: 1;
-  }
-
-  .piece .desc {
-    grid-area: desc;
-    max-width: 58ch;
-    margin-top: 0.35rem;
-    color: #4A4A45;
-    font-size: 0.9375rem;
-  }
-
-  .piece .tag {
-    grid-area: tag;
-    align-self: center;
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    border: 1px solid var(--ink);
-    border-radius: 999px;
-    padding: 0.3em 0.85em;
-    white-space: nowrap;
-  }
-
-  .piece:hover .tag { background: var(--accent); border-color: var(--ink); }
-
-  /* ---------- footer ---------- */
-
-  footer.site {
-    border-top: 2px solid var(--ink);
-    padding: 2.5rem 0 3.5rem;
-  }
-
-  .foot-grid {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 2rem;
-    flex-wrap: wrap;
-  }
-
-  .foot-grid .cta {
-    font-family: var(--display);
-    font-weight: 700;
-    font-size: clamp(1.375rem, 3vw, 2rem);
-    letter-spacing: -0.025em;
-    max-width: 22ch;
-    line-height: 1.15;
-  }
-
-  .foot-links {
-    list-style: none;
-    text-align: right;
-    font-size: 0.9375rem;
-  }
-
+  .masthead .name { font-family: var(--display); font-weight: 800; font-size: 1.125rem; text-decoration: none; }
+  .masthead .role { font-size: 0.875rem; color: #4A4A45; }
+  .statement { padding: clamp(3.5rem, 9vw, 7rem) 0 clamp(3rem, 7vw, 5.5rem); }
+  .statement h1 { font-family: var(--display); font-weight: 800; font-size: clamp(2.375rem, 6.4vw, 5rem); line-height: 1.02; max-width: 17ch; text-wrap: balance; }
+  .statement h1 mark { background: linear-gradient(to top, #D8F24B 0.32em, transparent 0.32em); color: inherit; padding: 0 0.06em; }
+  .statement .sub { margin-top: 2rem; max-width: 52ch; font-size: 1.0625rem; color: #4A4A45; }
+  .content-wrapper { padding: clamp(2rem, 5vw, 3.5rem); background: var(--paper); border-radius: 0 0 16px 16px; box-shadow: -4px 8px 24px rgba(0,0,0,0.04); margin-top: -2rem; }
+  .content-wrapper header { border-bottom: 1px solid #C9C9C2; padding: 2rem 0 1.5rem; }
+  .content-wrapper .head-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 1.5rem; flex-wrap: wrap; }
+  .content-wrapper h1 { font-family: var(--display); font-weight: 700; font-size: clamp(1.75rem, 4vw, 2.75rem); line-height: 1.08; text-wrap: balance; }
+  .content-wrapper .head-sub { color: #4A4A45; margin-top: 1rem; max-width: 58ch; font-size: 1.125rem; }
+  .content-wrapper .head-meta { font-family: "IBM Plex Mono", monospace; font-size: 0.75rem; color: #6B6B63; text-align: right; line-height: 1.8; }
+  .content-wrapper .strip { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid #E5E5DF; margin-top: 1.75rem; }
+  .content-wrapper .strip > div { padding: 1rem 1.25rem 0.25rem 0; }
+  .content-wrapper .strip > div + div { padding-left: 1.5rem; border-left: 1px solid #E5E5DF; }
+  .content-wrapper .strip dt { font-size: 0.75rem; font-weight: 600; color: #6B6B63; }
+  .content-wrapper .strip dd { margin-top: 0.25rem; }
+  .content-wrapper .strip .v { font-family: "IBM Plex Mono", monospace; font-size: 1.5rem; font-weight: 600; }
+  .content-wrapper .strip .d { font-family: "IBM Plex Mono", monospace; font-size: 0.75rem; color: #6B6B63; }
+  .content-wrapper .strip .up { color: var(--accent); }
+  .content-wrapper section { padding: 3.25rem 0 0.5rem; }
+  .content-wrapper h2 { font-family: var(--display); font-weight: 700; font-size: 1.375rem; margin-bottom: 1rem; }
+  .content-wrapper p { color: #4A4A45; margin-bottom: 1rem; }
+  .content-wrapper .panel { background: #FFFFFF; border: 1px solid #E5E5DF; border-radius: 6px; padding: 2rem; margin-top: 1.5rem; }
+  footer.site { border-top: 2px solid var(--ink); padding: 2.5rem 0 3.5rem; }
+  .foot-grid { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; flex-wrap: wrap; }
+  .foot-grid .cta { font-family: var(--display); font-weight: 700; font-size: clamp(1.375rem, 3vw, 2rem); }
+  .foot-links { list-style: none; text-align: right; font-size: 0.9375rem; }
   .foot-links li + li { margin-top: 0.4rem; }
-
-  .foot-links a {
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.2em;
-  }
-
-  .foot-links a:hover {
-    background: var(--accent);
-    text-decoration: none;
-  }
-
-  .colophon {
-    margin-top: 3rem;
-    padding-top: 1.25rem;
-    border-top: 1px solid #C9C9C2;
-    font-size: 0.8125rem;
-    color: #4A4A45;
-    display: flex;
-    justify-content: space-between;
-    gap: 1rem;
-    flex-wrap: wrap;
-  }
-
-  /* ---------- content wrapper ---------- */
-
-  .content-wrapper {
-    padding: clamp(2rem, 5vw, 3.5rem);
-    background: var(--paper);
-    border-radius: 0 0 16px 16px;
-    box-shadow: -4px 8px 24px rgba(0,0,0,0.04);
-    margin-top: -2rem;
-  }
-
-  /* ---------- responsive ---------- */
-
-  @media (max-width: 720px) {
-    .note { grid-template-columns: 1fr; gap: 1rem; }
-
-    .piece {
-      grid-template-columns: 2.5rem 1fr;
-      grid-template-areas:
-        "num title"
-        "num desc"
-        "num tag";
-      row-gap: 0;
-    }
-
-    .piece .tag {
-      justify-self: start;
-      margin-top: 0.9rem;
-      align-self: start;
-    }
-
-    .foot-grid { align-items: flex-start; }
-    .foot-links { text-align: left; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .piece, .piece .title .arrow { transition: none; }
-  }
+  .colophon { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid #C9C9C2; font-size: 0.8125rem; color: #4A4A45; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  .scroll-stage { border: 1px solid #E5E5DF; border-radius: 6px; padding: 2rem; margin: 1.5rem 0; background: #FFFFFF; }
+  .scroll-stage h3 { font-family: var(--display); font-weight: 700; font-size: 1.25rem; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.75rem; }
+  .scroll-stage .num { font-family: var(--display); font-weight: 700; font-size: 2rem; color: var(--accent); line-height: 1; }
 </style>
 </head>
 <body>
-
 <header class="site">
   <div class="wrap">
     <div class="masthead">
       <a class="name" href="index.html">Yash Srivastava</a>
-      <span class="role">UI/UX designer &middot; portfolio focused on e-commerce and CRO</span>
+      <span class="role">UI/UX designer · portfolio focused on e-commerce and CRO</span>
     </div>
     <div class="statement">
-      <h1>The funnel, scroll by scroll<mark>&ldquo;interested&rdquo;</mark>and<mark>&ldquo;paid.&rdquo;</mark></h1>
+      <h1>The funnel, <mark>scroll by scroll</mark></h1>
       <p class="sub">A scroll-driven narrative: the funnel arrives, leaks, gets fixed, and proves it while your hand drives.</p>
     </div>
   </div>
 </header>
 
-<main>
-  <div class="wrap">
+<div class="content-wrapper">
+  <header>
+    <div class="wrap">
+      <div class="head-row">
+        <div>
+          <h1>The Funnel, Scroll by Scroll</h1>
+          <p class="head-sub">A scroll-driven case narrative for a D2C skincare brand. Each scroll depth reveals the next leak, the fix, and the proof.</p>
+        </div>
+        <div class="head-meta" aria-label="Report metadata">
+          <strong>Brand:</strong> Oriza Skin &nbsp;·&nbsp; <strong>Format:</strong> Scroll narrative<br>
+          <strong>Stages:</strong> 5 &nbsp;·&nbsp; <strong>Device:</strong> Mobile-first
+        </div>
+      </div>
+      <dl class="strip">
+        <div>
+          <dt>Funnel stages</dt>
+          <dd class="v">5</dd>
+          <dd class="d">Landing → PDP → Cart → Checkout → Purchase</dd>
+        </div>
+        <div>
+          <dt>Biggest leak</dt>
+          <dd class="v">PDP → Cart</dd>
+          <dd class="d down">−59% drop-off</dd>
+        </div>
+        <div>
+          <dt>Fixes shipped</dt>
+          <dd class="v">3</dd>
+          <dd class="d">Sticky ATC, bundle above fold, UPI deep-link</dd>
+        </div>
+        <div>
+          <dt>Net lift</dt>
+          <dd class="v up">+23%</dd>
+          <dd class="d">Checkout initiation</dd>
+        </div>
+      </dl>
+    </div>
+  </header>
 
-    <section class="work" aria-label="Selected work">
-      <h2>Sixteen pieces, one funnel</h2>
-      <ul class="index-list">
-
-        <li>
-          <a class="piece" href="01-dashboard-insights.html">
-            <span class="num" aria-hidden="true">01</span>
-            <span class="title">Techit Insights
-              <svg class="arrow" viewBox="0 0 20 14" fill="none" aria-hidden="true"><path d="M0 7h20M14 1l6 6-6 6" stroke="currentColor" stroke-width="2"/></svg>
-            </span>
-            <span class="desc">A CRO analytics surface built to answer one question first: which page is losing money right now.</span>
-            <span class="tag">Dashboard</span>
-          </a>
-        </li>
-
-        <li>
-          <a class="piece" href="02-mobile-pdp-case-study.html">
-            <span class="num" aria-hidden="true">02</span>
-            <span class="title">The thumb decides
-              <svg class="arrow" viewBox="0 0 20 14" fill="none" aria-hidden="true"><path d="M0 7h20M14 1l6 6-6 6" stroke="currentColor" stroke-width="2"/></svg>
-            </span>
-            <span class="desc">A mobile PDP redesign for a D2C skincare brand &mdash; the case where the decision actually happens, one-handed.</span>
-            <span class="tag">Mobile</span>
-          </a>
-        </li>
-
-        <li>
-          <a class="piece" href="03-agency-landing-concept.html">
-            <span class="num" aria-hidden="true">03</span>
-            <span class="title">Agency Landing — redesign
-              <svg class="arrow" viewBox="0 0 20 14" fill="none" aria-hidden="true"><path d="M0 7h20M14 1l6 6-6 6" stroke="currentColor" stroke-width="2"/></svg>
-            </span>
-            <span class="desc">A speculative landing page rebuild: the offer legible in five seconds, the fluff cut to zero.</span>
-            <span class="tag">Landing</span>
-          </a>
-        </li>
-
-        <li>
-          <a class="piece" href="04-design-system-storekit.html">
-            <span class="num" aria-hidden="true">04</span>
-            <span class="title">Storekit
-              <svg class="arrow" viewBox="0 0 20 14" fill="none" aria-hidden="true"><path d="M0 7h20M14 1l6 6-6 6" stroke="currentColor" stroke-width="2"/></svg>
-            </span>
-            <span class="desc">Shopify theme design tokens, so every store decision ships as a variable instead of a debate.</span>
-            <span class="tag">Design System</span>
-          </a>
-        </li>
-
-        <li>
-          <a class="piece" href="05-checkout-funnel.html">
-            <span class="num" aria-hidden="true">05</span>
-            <span class="title">Leak audit
-              <svg class="arrow" viewBox="0 0 20 14" fill="none" aria-hidden="true"><path d="M0 7h20M14 1l6 6-6 6" stroke="currentColor" stroke-width="2"/></svg>
-            </span>
-            <span class="desc">An annotated teardown of a five-step checkout, marking every field that leaks a buyer.</span>
-            <span class="tag">Funnel</span>
-          </a>
-        </li>
-
-        <li>
-          <a class="piece" href="06-journal-article.html">
-            <span class="num" aria-hidden="true">06</span>
-            <span class="title">The Journal
-              <svg class="arrow" viewBox="0 0 20 14" fill="none" aria-hidden="true"><path d="M0 7h20M14 1l6 6-6 6" stroke="currentColor" stroke-width="2"/></svg>
-            </span>
-            <span class="desc">An editorial layout for CRO content &mdash; because insight nobody finishes converts nobody.</span>
-            <span class="tag">Editorial</span>
-          </a>
-        </li>
-
-        <li>
-          <a class="piece" href="07-experiment-report.html">
-            <span class="num" aria-hidden="true">07</span>
-            <span class="title">The verdict page
-              <svg class="arrow" viewBox="0 0 20 14" fill="none" aria-hidden="true"><path d="M0 7h20M14 1l6 6-6 6" stroke="currentColor" stroke-width="2"/></svg>
-            </span>
-            <span class="desc">A completed A/B test report: hypothesis, lift, confidence, and a ship decision readable in three seconds.</span>
-            <span class="tag">Experiment</span>
-          </a>
-        </li>
-
-        <li>
-          <a class="piece" href="08-quiz-funnel.html">
-            <span class="num" aria-hidden="true">08</span>
-            <span class="title">The trade
-              <svg class="arrow" viewBox="0 0 20 14" fill="none" aria-hidden="true"><path d="M0 7h20M14 1l6 6-6 6" stroke="currentColor" stroke-width="2"/></svg>
-            </span>
-            <span class="desc">A three-step quiz funnel that trades a discount for an email, then makes the answers do work.</span>
-            <span class="tag">Onboarding</span>
-          </a>
-        </li>
-
-        <li>
-          <a class="piece" href="09-email-lifecycle.html">
-            <span class="num" aria-hidden="true">09</span>
-            <span class="title">The inbox sequence
-              <svg class="arrow" viewBox="0 0 20 14" fill="none" aria-hidden="true"><path d="M0 7h20M14 1l6 6-6 6" stroke="currentColor" stroke-width="2"/></svg>
-            </span>
-            <span class="desc">Cart, shipping, win-back: one brand voice across the lifecycle, one CTA per email, no begging.</span>
-            <span class="tag">Lifecycle</span>
-          </a>
-        </li>
-
-        <li>
-          <a class="piece" href="10-storefront-homepage.html">
-            <span class="num" aria-hidden="true">10</span>
-            <span class="title">The full canvas
-              <svg class="arrow" viewBox="0 0 20 14" fill="none" aria-hidden="true"><path d="M0 7h20M14 1l6 6-6 6" stroke="currentColor" stroke-width="2"/></svg>
-            </span>
-            <span class="desc">A premium D2C tea storefront homepage where every section has a job and none of them shout.</span>
-            <span class="tag">Storefront</span>
-          </a>
-        </li>
-
-        <li>
-          <a class="piece" href="11-cro-audit-sheet.html">
-            <span class="num" aria-hidden="true">11</span>
-            <span class="title">The audit, delivered
-              <svg class="arrow" viewBox="0 0 20 14" fill="none" aria-hidden="true"><path d="M0 7h20M14 1l6 6-6 6" stroke="currentColor" stroke-width="2"/></svg>
-            </span>
-            <span class="desc">The actual service: a mobile PDP teardown with severity-rated findings and this-week fixes.</span>
-            <span class="tag">Audit</span>
-          </a>
-        </li>
-
-        <li>
-          <a class="piece" href="12-funnel-scroll.html">
-            <span class="num" aria-hidden="true">12</span>
-            <span class="title">The funnel, scroll by scroll
-              <svg class="arrow" viewBox="0 0 20 14" fill="none" aria-hidden="true"><path d="M0 7h20M14 1l6 6-6 6" stroke="currentColor" stroke-width="2"/></svg>
-            </span>
-            <span class="desc">A scroll-driven narrative: the funnel arrives, leaks, gets fixed, and proves it while your hand drives.</span>
-            <span class="tag">Motion</span>
-          </a>
-        </li>
-
-        <li>
-          <a class="piece" href="13-retention-cohorts.html">
-            <span class="num" aria-hidden="true">13</span>
-            <span class="title">The repeat business
-              <svg class="arrow" viewBox="0 0 20 14" fill="none" aria-hidden="true"><path d="M0 7h20M14 1l6 6-6 6" stroke="currentColor" stroke-width="2"/></svg>
-            </span>
-            <span class="desc">A retention analyst's Monday surface: cohort grid, repeat-rate trend, LTV by channel, at-risk flags with owners.</span>
-            <span class="tag">Retention</span>
-          </a>
-        </li>
-
-        <li>
-          <a class="piece" href="14-search-plp.html">
-            <span class="num" aria-hidden="true">14</span>
-            <span class="title">The shelf that sells
-              <svg class="arrow" viewBox="0 0 20 14" fill="none" aria-hidden="true"><path d="M0 7h20M14 1l6 6-6 6" stroke="currentColor" stroke-width="2"/></svg>
-            </span>
-            <span class="desc">Search results and a product listing with filters, quick-add, and a zero-results state that still sells.</span>
-            <span class="tag">Search / PLP</span>
-          </a>
-        </li>
-
-        <li>
-          <a class="piece" href="15-app-companion.html">
-            <span class="num" aria-hidden="true">15</span>
-            <span class="title">The pocket routine
-              <svg class="arrow" viewBox="0 0 20 14" fill="none" aria-hidden="true"><path d="M0 7h20M14 1l6 6-6 6" stroke="currentColor" stroke-width="2"/></svg>
-            </span>
-            <span class="desc">A skincare brand's app: home, routine tracker, loyalty wallet. Retention mechanics annotated.</span>
-            <span class="tag">Mobile app</span>
-          </a>
-        </li>
-
-        <li>
-          <a class="piece" href="16-speed-audit.html">
-            <span class="num" aria-hidden="true">16</span>
-            <span class="title">The stopwatch test
-              <svg class="arrow" viewBox="0 0 20 14" fill="none" aria-hidden="true"><path d="M0 7h20M14 1l6 6-6 6" stroke="currentColor" stroke-width="2"/></svg>
-            </span>
-            <span class="desc">A page-speed audit deliverable: vitals, where the weight is, and a fix plan a founder can fund.</span>
-            <span class="tag">Performance</span>
-          </a>
-        </li>
-
-      </ul>
+  <main class="wrap">
+    <section>
+      <h2>How to Read This</h2>
+      <p>This is a scroll-driven narrative — not a static report. As you scroll, each stage of the funnel arrives, leaks, gets fixed, and proves itself. The numbers are illustrative but the pattern is real: every D2C funnel leaks in the same five places.</p>
     </section>
 
-  </div>
-</main>
+    <section>
+      <h2>The Narrative Stages</h2>
+
+      <article class="scroll-stage">
+        <h3><span class="num">01</span> Arrival — The Landing Page</h3>
+        <p>The ad clicks. The landing page loads. Hero shows the hero product with a clear value prop: "Lab-tested, single-origin, ₹349." But 41% bounce before scrolling. The leak: no social proof above fold, no urgency, no reason to stay.</p>
+        <p><strong>Fix shipped:</strong> Added "As seen in 2,300+ routines" bar + trust badges + sticky "Shop the serum" CTA. Bounce dropped to 28%.</p>
+      </article>
+
+      <article class="scroll-stage">
+        <h3><span class="num">02</span> Interest — The PDP</h3>
+        <p>Buyer lands on product detail. Image carousel, ingredients, reviews way down. Add-to-cart sits below fold on mobile. The leak: 59% drop from PDP to cart. The buyer decides above the screen but the button is two scrolls away.</p>
+        <p><strong>Fix shipped:</strong> Sticky ATC bar triggered after first scroll. Bundle picker moved above fold. PDP→Cart lift: +34%.</p>
+      </article>
+
+      <article class="scroll-stage">
+        <h3><span class="num">03</span> Intent — The Cart</h3>
+        <p>Item in cart. Cross-sell carousel pushes checkout button down. No delivery estimate. Promo code field with no feedback. The leak: 27% abandon at cart.</p>
+        <p><strong>Fix shipped:</strong> PIN code → delivery date inline. Cross-sell moved below CTA. Promo shows "applied" state instantly. Cart→Checkout lift: +18%.</p>
+      </article>
+
+      <article class="scroll-stage">
+        <h3><span class="num">04</span> Decision — Checkout</h3>
+        <p>Contact info mandatory, phone required, no guest option. UPI intent breaks on 31% of Android. COD surcharge shown at final step. The leak: 43% abandon at checkout.</p>
+        <p><strong>Fix shipped:</strong> Guest checkout default. Phone optional. UPI deep-links with web fallback. COD fee shown at shipping step. Checkout→Purchase lift: +22%.</p>
+      </article>
+
+      <article class="scroll-stage">
+        <h3><span class="num">05</span> Proof — The Results</h3>
+        <p>Five fixes, shipped in two sprints. The funnel now converts at 3.2% overall (was 2.1%). Revenue up 23% on same traffic. The scroll didn't just show the leaks — it proved the fixes work.</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;margin-top:1.5rem;">
+          <div style="text-align:center;padding:1rem;background:#F5F5F0;border-radius:6px;"><div style="font-family:var(--display);font-size:2rem;font-weight:700;color:var(--accent);">+23%</div><div style="font-size:0.875rem;color:#6B6B63;">Checkout initiation</div></div>
+          <div style="text-align:center;padding:1rem;background:#F5F5F0;border-radius:6px;"><div style="font-family:var(--display);font-size:2rem;font-weight:700;color:var(--accent);">−13pp</div><div style="font-size:0.875rem;color:#6B6B63;">Bounce rate</div></div>
+          <div style="text-align:center;padding:1rem;background:#F5F5F0;border-radius:6px;"><div style="font-family:var(--display);font-size:2rem;font-weight:700;color:var(--accent);">+34%</div><div style="font-size:0.875rem;color:#6B6B63;">PDP → Cart</div></div>
+        </div>
+      </article>
+    </section>
+
+    <footer>
+      <span>Scroll Narrative · Oriza Skin concept · all metrics are illustrative</span>
+      <span class="num">Designed &amp; built by Yash — CRO portfolio piece</span>
+    </footer>
+  </main>
+</div>
 
 <footer class="site">
   <div class="wrap">
     <div class="foot-grid">
-      <p class="cta">Want the third piece walked through, screen by screen? Ask.</p>
+      <p class="cta">Want the scroll prototype link? Ask.</p>
       <ul class="foot-links">
         <li><a href="mailto:Yashsrivastava1602@gmail.com">Yashsrivastava1602@gmail.com</a></li>
         <li><a href="https://www.linkedin.com/in/yash-srivastava1602/" rel="noopener">LinkedIn</a></li>
@@ -596,10 +190,9 @@
     </div>
     <div class="colophon">
       <span>&copy; 2026 Yash Srivastava</span>
-      <span>Concept work. Metrics are hypotheses until A/B tested &mdash; which is the point.</span>
+      <span>Concept work. Metrics are hypotheses until A/B tested — which is the point.</span>
     </div>
   </div>
 </footer>
-
 </body>
 </html>

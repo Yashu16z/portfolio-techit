@@ -3,1262 +3,255 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
-<title>Email Lifecycle — Retention Flows for D2C</meta>
+<title>The Inbox Sequence — Lifecycle Email System for D2C</title>
 <meta name="description" content="Three emails that cover the full purchase lifecycle: cart abandonment, shipping update, and replenishment win-back. Designed for D2C brands where repeat rate is the revenue lever.">
-<style>
-/* Mobile optimization: disable complex animations on small screens */
-@media (max-width: 720px) {
-  * { animation: none !important; transition: none !important; }
-}
-</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* ---------- gallery chrome tokens ---------- */
-:root{
-  --paper:#FAFAF7;            /* light paper background */
-  --ink:#0A0A09;              /* dark ink */
-  --accent:#C41E3A;           /* accent: primary */
-  --accent-alt:#D8F24B;       /* accent alternate */
-  --muted:#6B6B6B;            /* neutral gray */
-  --neutral-light:#F4F4F4;    /* light neutral */
-  --neutral-dark:#2D2D2D;     /* dark neutral */
-
-  --mono:"Instrument Serif",ui-monospace,monospace;
-  --sans:"Archivo",system-ui,sans-serif;
-
-  /* motion tokens */
-  --delay-100: 100ms;
-  --delay-200: 200ms;
-  --delay-300: 300ms;
-  --ease: cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-/* ---------- entrance animations ---------- */
-@keyframes fadeUp{ from{ opacity:0; transform:translateY(24px); } to{ opacity:1; transform:translateY(0); } }
-@keyframes fadeIn{ from{ opacity:0; } to{ opacity:1; } }
-.section-entrance{ animation: fadeUp 0.7s var(--ease) forwards; opacity:0; }
-.stagger-40{ animation: fadeUp 0.6s var(--ease) forwards; opacity:0; animation-delay: calc(var(--i) * 40ms); }
-.stagger-80{ animation: fadeUp 0.7s var(--ease) forwards; opacity:0; animation-delay: calc(var(--i) * 80ms); }
-.trust li{ animation: fadeUp 0.5s var(--ease) forwards; opacity:0; animation-delay: calc(var(--i) * 80ms); }
-@media (prefers-reduced-motion: reduce){
-  .section-entrance, .stagger-40, .stagger-80, .trust li{ animation:none !important; opacity:1 !important; }
-}
-
-*{ margin:0; padding:0; box-sizing:border-box; }
-
-html{
-  color-scheme: light;
-  scroll-behavior: smooth;
-}
-
-body{
-  background: var(--paper);
-  color: var(--ink);
-  font-family: var(--sans);
-  font-size: 15px;
-  line-height: 1.55;
-}
-
-@keyframes fadeInUp{
-  to{ opacity:1; transform:translateY(0); }
-}
-
-@media (prefers-reduced-motion: reduce){
-  body{ animation:none; opacity:1; transform:none; }
-}
-
-::selection{ background: var(--accent); color: var(--paper); }
-
-a{ color: inherit; text-decoration: none; }
-
-:focus-visible{
-  outline: 2px solid var(--ink);
-  outline-offset: 3px;
-  border-radius: 1px;
-}
-
-/* ---------- announcement ---------- */
-.announce{
-  background:var(--ink); color:var(--paper);
-  text-align:center; font-size:.78rem; font-weight:600;
-  letter-spacing:.09em; text-transform:uppercase; padding:.55rem clamp(1.25rem,4vw,2.5rem);
-}
-.announce .sep{ opacity:.5; padding:0 .55em; }
-
-/* ---------- header ---------- */
-.site-head{
-  background:var(--paper); color:var(--ink);
-  border-bottom:1px solid var(--muted);
-}
-.head-in{
-  max-width:1240px; margin-inline:auto; padding:.95rem clamp(1.25rem,4vw,2.5rem);
-  display:flex; align-items:center; gap:2.2rem;
-}
-.logo{ display:flex; align-items:center; gap:.65rem; text-decoration:none; }
-.logo svg{ width:30px; height:30px; color:var(--accent); }
-.logo .word{ font-family:var(--sans); font-size:1.125rem; line-height:1; letter-spacing:-.02em; font-weight:800; }
-.logo .word small{ display:block; font-family:var(--sans); font-size:.58rem; font-weight:700; letter-spacing:.34em; text-transform:uppercase; color:var(--accent); margin-top:.3em; }
-
-/* ---------- main content shell ---------- */
-.shell{
-  max-width:1240px;
-  margin-inline:auto;
-  padding: clamp(1.25rem,4vw,2.5rem);
-}
-
-/* ---------- sections ---------- */
-.section{
-  padding: clamp(3.5rem,7vw,5.5rem) clamp(1.25rem,4vw,2.5rem);
-  background: var(--paper);
-}
-.section + .section{
-  border-top: 1px solid var(--muted);
-}
-
-/* ---------- section headings ---------- */
-.sec-head{
-  display:flex; align-items:flex-end; justify-content:space-between; gap:2rem;
-  margin-bottom:clamp(2rem,4vw,3rem);
-  flex-wrap:wrap;
-}
-.sec-head h2{
-  font-family:var(--mono);
-  font-size:clamp(1.85rem,3vw,2.5rem);
-  line-height:1.12;
-  letter-spacing:-.01em;
-  max-width:22ch;
-}
-.sec-head .note{
-  font-family:var(--sans);
-  font-size:.93rem;
-  color:var(--muted);
-  margin-left:auto;
-  flex-basis:100%;
-  margin-top:1rem;
-}
-
-/* ---------- badge chip ---------- */
-.chip{
-  display:inline-flex;
-  align-items:center;
-  gap:6px;
-  font-family:var(--sans);
-  font-size:10px;
-  font-weight:600;
-  letter-spacing:.06em;
-  padding:2px 8px;
-  border-radius:999px;
-}
-.chip.crit{ color:var(--accent); background:#FDEBE7; }
-.chip.high{ color:#B53C1C; background:#FDEBE7; }
-.chip.med{ color:#8A5A00; background:#F8EFDA; }
-.chip.ghost{ color:var(--muted); border:1px solid var(--muted); background:var(--paper); }
-
-/* ---------- header statement ---------- */
-.hero{
-  padding: clamp(3.5rem,9vw,7rem) 0 clamp(3rem,7vw,5.5rem);
-  background: var(--paper);
-}
-.hero h1{
-  font-family:var(--mono);
-  font-weight:400;
-  font-size:clamp(2.375rem,6.4vw,5rem);
-  line-height:1.02;
-  letter-spacing:-0.035em;
-  max-width:17ch;
-  text-wrap:balance;
-}
-.hero h1 em{
-  font-style:normal;
-  color:var(--accent);
-  background: linear-gradient(to top, var(--accent-alt) 0.32em, transparent 0.32em);
-  padding: 0 0.06em;
-}
-.hero .sub{
-  margin-top: 2rem;
-  max-width: 52ch;
-  font-size: 1.0625rem;
-  color: var(--muted);
-}
-
-/* ---------- funnel stages (desktop labels) ---------- */
-.funnel-stages{
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-  margin-bottom: 16px;
-}
-.stage-label{
-  font-family: var(--mono);
-  font-size: 0.7rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
-  text-align: center;
-  padding: 6px 0;
-  position: relative;
-}
-.stage-label::after{
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 40px;
-  height: 2px;
-  background: var(--accent);
-  border-radius: 1px;
-}
-
-/* ---------- email row: three phone frames ---------- */
-.email-row{
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-  align-items: start;
-}
-
-/* Phone frame */
-.phone-col{
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-}
-.phone-frame{
-  background: #1A1A1A;
-  border-radius: 28px;
-  padding: 12px;
-  box-shadow: 0 8px 40px rgba(10,10,9,0.12), 0 2px 8px rgba(10,10,9,0.06);
-}
-.phone-screen{
-  background: var(--paper);
-  border-radius: 18px;
-  overflow: hidden;
-  min-height: 520px;
-}
-.email-inner{
-  padding: 0;
-}
-
-/* Email: Shared Structure */
-.email-top-bar{
-  padding: 14px 20px 10px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid var(--muted);
-  background: var(--neutral-light);
-}
-.email-brand{
-  font-family: var(--mono);
-  font-size: 0.85rem;
-  font-weight: 400;
-  letter-spacing: -0.02em;
-  color: var(--accent);
-}
-.email-timing{
-  font-family: var(--sans);
-  font-size: 0.62rem;
-  color: var(--muted);
-  letter-spacing: 0.02em;
-}
-.email-body{
-  padding: 22px 20px 24px;
-}
-.email-body h2{
-  font-family: var(--mono);
-  font-size: 1.15rem;
-  font-weight: 400;
-  letter-spacing: -0.02em;
-  color: var(--ink);
-  line-height: 1.25;
-  margin-bottom: 6px;
-}
-.email-sub{
-  font-size: 0.82rem;
-  color: var(--muted);
-  line-height: 1.5;
-  margin-bottom: 18px;
-}
-
-/* Product Card (CSS-illustrated) */
-.product-card{
-  background: var(--neutral-light);
-  border: 1px solid var(--muted);
-  border-radius: 8px;
-  padding: 14px;
-  margin-bottom: 16px;
-}
-.product-visual{
-  width: 100%;
-  height: 100px;
-  background: #F0DDD4;
-  border-radius: 4px;
-  margin-bottom: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  overflow: hidden;
-}
-/* Bottle illustration */
-.bottle-group{
-  position: relative;
-  width: 60px;
-  height: 80px;
-}
-.bottle-body{
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 36px;
-  height: 56px;
-  background: linear-gradient(135deg, var(--accent) 0%, #9A1A2F 100%);
-  border-radius: 4px 4px 6px 6px;
-}
-.bottle-neck{
-  position: absolute;
-  bottom: 56px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 16px;
-  height: 12px;
-  background: #9A1A2F;
-  border-radius: 2px 2px 0 0;
-}
-.bottle-cap{
-  position: absolute;
-  bottom: 68px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 20px;
-  height: 8px;
-  background: var(--ink);
-  border-radius: 3px 3px 1px 1px;
-}
-.bottle-label{
-  position: absolute;
-  bottom: 16px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 26px;
-  height: 18px;
-  background: var(--paper);
-  border-radius: 2px;
-}
-.bottle-label::after{
-  content: '';
-  position: absolute;
-  top: 4px;
-  left: 4px;
-  right: 4px;
-  height: 2px;
-  background: var(--accent);
-  border-radius: 1px;
-}
-.bottle-label::before{
-  content: '';
-  position: absolute;
-  top: 9px;
-  left: 4px;
-  width: 14px;
-  height: 2px;
-  background: var(--muted);
-  border-radius: 1px;
-}
-
-.product-info{
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 8px;
-}
-.product-name{
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: var(--ink);
-  line-height: 1.3;
-}
-.product-variant{
-  font-size: 0.72rem;
-  color: var(--muted);
-  margin-top: 2px;
-}
-.product-price{
-  text-align: right;
-  flex-shrink: 0;
-}
-.price-current{
-  font-family: var(--mono);
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: var(--ink);
-}
-.price-original{
-  font-size: 0.72rem;
-  color: var(--muted);
-  text-decoration: line-through;
-}
-.bundle-badge{
-  display: inline-block;
-  margin-top: 8px;
-  font-family: var(--sans);
-  font-size: 0.62rem;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  color: var(--accent);
-  background: #F0DDD4;
-  padding: 3px 8px;
-  border-radius: 3px;
-  border: 1px solid var(--muted);
-}
-
-/* Review Snippet */
-.review-snippet{
-  border-top: 1px solid var(--muted);
-  padding-top: 14px;
-  margin-bottom: 18px;
-}
-.stars{
-  display: flex;
-  gap: 2px;
-  margin-bottom: 6px;
-}
-.star{
-  width: 12px;
-  height: 12px;
-  color: var(--accent);
-}
-.review-text{
-  font-size: 0.78rem;
-  color: var(--muted);
-  font-style: italic;
-  line-height: 1.5;
-  margin-bottom: 4px;
-}
-.review-attrib{
-  font-family: var(--sans);
-  font-size: 0.62rem;
-  color: var(--muted);
-  letter-spacing: 0.02em;
-}
-
-/* CTA Button */
-.cta-btn{
-  display: block;
-  width: 100%;
-  padding: 13px 20px;
-  background: var(--accent);
-  color: var(--paper);
-  font-family: var(--mono);
-  font-size: 0.88rem;
-  font-weight: 400;
-  letter-spacing: -0.01em;
-  text-align: center;
-  text-decoration: none;
-  border-radius: 8px;
-  border: none;
-  cursor: pointer;
-  transition: background 0.15s ease;
-}
-.cta-btn:hover{ background: #9A1A2F; }
-.cta-note{
-  text-align: center;
-  font-size: 0.7rem;
-  color: var(--muted);
-  margin-top: 8px;
-  line-height: 1.4;
-}
-
-/* Tracking Timeline */
-.tracking-card{
-  background: var(--neutral-light);
-  border: 1px solid var(--muted);
-  border-radius: 8px;
-  padding: 16px;
-  margin-bottom: 16px;
-}
-.order-header{
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  margin-bottom: 14px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--muted);
-}
-.order-number{
-  font-family: var(--sans);
-  font-size: 0.7rem;
-  color: var(--muted);
-  letter-spacing: 0.03em;
-}
-.order-date{
-  font-size: 0.72rem;
-  color: var(--muted);
-}
-.timeline{
-  position: relative;
-  padding-left: 24px;
-}
-.timeline::before{
-  content: '';
-  position: absolute;
-  left: 7px;
-  top: 6px;
-  bottom: 6px;
-  width: 2px;
-  background: var(--muted);
-  border-radius: 1px;
-}
-.timeline-step{
-  position: relative;
-  padding-bottom: 16px;
-}
-.timeline-step:last-child{ padding-bottom: 0; }
-.step-dot{
-  position: absolute;
-  left: -24px;
-  top: 2px;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  border: 2px solid var(--muted);
-  background: var(--neutral-light);
-}
-.step-dot.done{
-  background: var(--accent);
-  border-color: var(--accent);
-}
-.step-dot.done::after{
-  content: '';
-  position: absolute;
-  top: 3px;
-  left: 3px;
-  width: 6px;
-  height: 3px;
-  border-left: 2px solid var(--paper);
-  border-bottom: 2px solid var(--paper);
-  transform: rotate(-45deg);
-}
-.step-dot.current{
-  background: var(--paper);
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px #F0DDD4;
-}
-.step-label{
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--ink);
-}
-.step-label.muted{ color: var(--muted); font-weight: 400; }
-.step-time{
-  font-family: var(--sans);
-  font-size: 0.62rem;
-  color: var(--muted);
-  margin-top: 1px;
-}
-.delivery-estimate{
-  margin-top: 14px;
-  padding-top: 12px;
-  border-top: 1px solid var(--muted);
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.truck-icon{
-  width: 18px;
-  height: 18px;
-  color: var(--accent);
-  flex-shrink: 0;
-}
-.delivery-text{
-  font-size: 0.78rem;
-  color: var(--muted);
-}
-.delivery-text strong{
-  color: var(--ink);
-  font-weight: 600;
-}
-
-/* Support Line */
-.support-line{
-  font-size: 0.76rem;
-  color: var(--muted);
-  margin-bottom: 14px;
-  line-height: 1.5;
-}
-.support-line a{
-  color: var(--accent);
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
-/* Subtle Cross-sell */
-.cross-sell{
-  border-top: 1px solid var(--muted);
-  padding-top: 14px;
-  margin-top: 4px;
-}
-.cross-sell-label{
-  font-family: var(--sans);
-  font-size: 0.6rem;
-  color: var(--muted);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  margin-bottom: 6px;
-}
-.cross-sell-text{
-  font-size: 0.78rem;
-  color: var(--muted);
-  line-height: 1.5;
-}
-.cross-sell-text a{
-  color: var(--accent);
-  text-decoration: underline;
-  text-underline-offset: 2px;
-  font-weight: 500;
-}
-
-/* Loyalty Card */
-.loyalty-card{
-  background: var(--neutral-light);
-  border: 1px solid var(--muted);
-  border-radius: 8px;
-  padding: 16px;
-  margin-bottom: 16px;
-}
-.loyalty-balance{
-  display: flex;
-  align-items: baseline;
-  gap: 6px;
-  margin-bottom: 10px;
-}
-.loyalty-points{
-  font-family: var(--mono);
-  font-size: 1.6rem;
-  font-weight: 400;
-  letter-spacing: -0.03em;
-  color: var(--accent);
-}
-.loyalty-label{
-  font-size: 0.78rem;
-  color: var(--muted);
-}
-.loyalty-meter{
-  width: 100%;
-  height: 6px;
-  background: var(--muted);
-  border-radius: 3px;
-  overflow: hidden;
-  margin-bottom: 8px;
-}
-.loyalty-fill{
-  height: 100%;
-  background: var(--accent);
-  border-radius: 3px;
-  width: 72%;
-  transform-origin: left center;
-}
-.loyalty-detail{
-  font-size: 0.72rem;
-  color: var(--muted);
-  line-height: 1.4;
-}
-
-/* Replenishment Product */
-.refill-card{
-  background: var(--neutral-light);
-  border: 1px solid var(--muted);
-  border-radius: 8px;
-  padding: 14px;
-  margin-bottom: 16px;
-  display: flex;
-  gap: 12px;
-  align-items: center;
-}
-.refill-thumb{
-  width: 52px;
-  height: 52px;
-  background: #F0DDD4;
-  border-radius: 4px;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.mini-bottle{
-  position: relative;
-  width: 22px;
-  height: 36px;
-}
-.mini-bottle-body{
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 16px;
-  height: 26px;
-  background: linear-gradient(135deg, var(--accent) 0%, #9A1A2F 100%);
-  border-radius: 2px 2px 3px 3px;
-}
-.mini-bottle-neck{
-  position: absolute;
-  bottom: 26px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 8px;
-  height: 5px;
-  background: #9A1A2F;
-  border-radius: 1px 1px 0 0;
-}
-.mini-bottle-cap{
-  position: absolute;
-  bottom: 31px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 10px;
-  height: 4px;
-  background: var(--ink);
-  border-radius: 2px 2px 1px 1px;
-}
-.refill-info{
-  flex: 1;
-}
-.refill-name{
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--ink);
-}
-.refill-meta{
-  font-size: 0.7rem;
-  color: var(--muted);
-  margin-top: 2px;
-}
-.refill-price{
-  font-family: var(--mono);
-  font-size: 0.88rem;
-  font-weight: 700;
-  color: var(--ink);
-  flex-shrink: 0;
-}
-
-/* Annotations */
-.annotations-row{
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-  margin-top: 24px;
-}
-.annotation{
-  padding: 16px 0 0;
-  border-top: 1px solid var(--muted);
-}
-.annotation-num{
-  font-family: var(--sans);
-  font-size: 0.65rem;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  color: var(--accent);
-  margin-bottom: 6px;
-}
-.annotation-title{
-  font-family: var(--mono);
-  font-size: 0.85rem;
-  font-weight: 400;
-  color: var(--ink);
-  letter-spacing: -0.01em;
-  margin-bottom: 4px;
-  line-height: 1.3;
-}
-.annotation-body{
-  font-size: 0.78rem;
-  color: var(--muted);
-  line-height: 1.55;
-}
-
-/* Targets Row */
-.targets-row{
-  margin-top: 48px;
-  padding-top: 32px;
-  border-top: 1px solid var(--muted);
-}
-.targets-title{
-  font-family: var(--mono);
-  font-size: 0.8rem;
-  font-weight: 400;
-  letter-spacing: -0.01em;
-  color: var(--ink);
-  margin-bottom: 16px;
-}
-.targets-grid{
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-}
-.target-item{
-  padding: 16px;
-  background: var(--neutral-light);
-  border: 1px solid var(--muted);
-  border-radius: 8px;
-}
-.target-flow{
-  font-family: var(--sans);
-  font-size: 0.65rem;
-  font-weight: 500;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-bottom: 6px;
-}
-.target-range{
-  font-family: var(--mono);
-  font-size: 1.3rem;
-  font-weight: 400;
-  letter-spacing: -0.03em;
-  color: var(--accent);
-  line-height: 1;
-  margin-bottom: 4px;
-}
-.target-note{
-  font-size: 0.7rem;
-  color: var(--muted);
-  line-height: 1.4;
-}
-
-/* Footer */
-.page-footer{
-  margin-top: 56px;
-  padding-top: 24px;
-  border-top: 1px solid var(--muted);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-.footer-note{
-  font-family: var(--sans);
-  font-size: 0.65rem;
-  color: var(--muted);
-  letter-spacing: 0.02em;
-}
-
-/* Responsive */
-@media (max-width: 960px){
-  .email-row,
-  .annotations-row,
-  .funnel-stages,
-  .targets-grid{
-    grid-template-columns: 1fr;
-    max-width: 380px;
-    margin-left: auto;
-    margin-right: auto;
+  @media (max-width: 720px) { * { animation: none !important; transition: none !important; } }
+  :root {
+    --paper: #FAFAF7;
+    --ink: #0A0A09;
+    --accent: #C41E3A;
+    --display: "Instrument Serif", serif;
+    --body: "Archivo", sans-serif;
+    --motion-300: 300ms;
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   }
-  .funnel-stages{
-    max-width: 380px;
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 1rem;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    opacity: 0;
+    transform: translateY(12px);
+    animation: fadeInUp var(--motion-300) var(--ease-out) 0.15s forwards;
   }
-  .stage-label{
-    display: none;
+  @keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
+  ::selection { background: var(--accent); color: var(--paper); }
+  a { color: inherit; }
+  .wrap { max-width: 68rem; margin: 0 auto; padding: 0 1.5rem; }
+  header.site { padding: 1.75rem 0 0; }
+  .masthead {
+    display: flex; justify-content: space-between; align-items: baseline;
+    gap: 1rem; flex-wrap: wrap; padding-bottom: 1.25rem;
+    border-bottom: 2px solid var(--ink);
   }
-  .shell{
-    padding: clamp(1.25rem,4vw,2.5rem);
-  }
-  .email-col-label{
-    display: block;
-    font-family: var(--sans);
-    font-size: 0.65rem;
-    font-weight: 500;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 8px;
-    text-align: center;
-  }
-}
-@media (min-width: 961px){
-  .email-col-label{ display: none; }
-}
-@media (max-width: 720px){
-  .hero h1{ max-width: 16ch; }
-  .email-row, .annotations-row, .funnel-stages, .targets-grid{ gap: 16px; }
-  .section{ padding: clamp(2.5rem,6vw,4rem) clamp(1.25rem,4vw,2rem); }
-  .phone-screen{ min-height: 480px; }
-}
-
-/* Scrollbar */
-::-webkit-scrollbar{ width: 12px; }
-::-webkit-scrollbar-track{ background: var(--paper); }
-::-webkit-scrollbar-thumb{ background: var(--muted); border-radius: 6px; border: 3px solid var(--paper); }
-::-webkit-scrollbar-thumb:hover{ background: var(--ink); }
-
-/* Entrance animations for email columns */
-.animate-in{
-  animation: fadeUp 0.6s var(--ease) forwards;
-  opacity: 0;
-}
-
-/* Stagger delays — header & intro */
-.hero { animation-delay: 0ms; }
-.funnel-stages { animation-delay: 120ms; }
-
-/* Email columns — 60ms stagger per column */
-.phone-col:nth-child(1) { animation-delay: 240ms; }
-.phone-col:nth-child(2) { animation-delay: 300ms; }
-.phone-col:nth-child(3) { animation-delay: 360ms; }
-
-/* Annotations — staggered after emails */
-.annotations-row .annotation:nth-child(1) { animation-delay: 480ms; }
-.annotations-row .annotation:nth-child(2) { animation-delay: 540ms; }
-.annotations-row .annotation:nth-child(3) { animation-delay: 600ms; }
-
-/* Targets row */
-.targets-row { animation-delay: 720ms; }
-.targets-grid .target-item:nth-child(1) { animation-delay: 840ms; }
-.targets-grid .target-item:nth-child(2) { animation-delay: 900ms; }
-.targets-grid .target-item:nth-child(3) { animation-delay: 960ms; }
-
-/* Footer */
-.page-footer { animation-delay: 1080ms; }
-
-/* CTA buttons — subtle pop-in after their email */
-.cta-btn {
-  animation: fadeIn 0.4s var(--ease) forwards;
-  opacity: 0;
-}
-.phone-col:nth-child(1) .cta-btn { animation-delay: 420ms; }
-.phone-col:nth-child(2) .cta-btn { animation-delay: 480ms; }
-.phone-col:nth-child(3) .cta-btn { animation-delay: 540ms; }
-
-/* Loyalty meter fill animation */
-.loyalty-fill {
-  animation: fill-meter 0.8s var(--ease) forwards;
-  transform-origin: left center;
-}
-@keyframes fill-meter {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
-}
-.phone-col:nth-child(3) .loyalty-fill { animation-delay: 720ms; }
-
-/* Timeline steps — sequential reveal */
-.timeline-step {
-  animation: fadeUp 0.4s var(--ease) forwards;
-  opacity: 0;
-}
-.timeline-step:nth-child(1) { animation-delay: 480ms; }
-.timeline-step:nth-child(2) { animation-delay: 540ms; }
-.timeline-step:nth-child(3) { animation-delay: 600ms; }
-.timeline-step:nth-child(4) { animation-delay: 660ms; }
-
-/* Reduced motion — instant, no transform */
-@media (prefers-reduced-motion: reduce) {
-  .animate-in,
-  .cta-btn,
-  .loyalty-fill,
-  .timeline-step,
-  .hero,
-  .funnel-stages,
-  .phone-col,
-  .annotations-row .annotation,
-  .targets-row,
-  .targets-grid .target-item,
-  .page-footer {
-    animation: none !important;
-    opacity: 1 !important;
-    transform: none !important;
-  }
-  .loyalty-fill { transform: scaleX(1) !important; }
-}
+  .masthead .name { font-family: var(--display); font-weight: 800; font-size: 1.125rem; text-decoration: none; }
+  .masthead .role { font-size: 0.875rem; color: #4A4A45; }
+  .statement { padding: clamp(3.5rem, 9vw, 7rem) 0 clamp(3rem, 7vw, 5.5rem); }
+  .statement h1 { font-family: var(--display); font-weight: 800; font-size: clamp(2.375rem, 6.4vw, 5rem); line-height: 1.02; max-width: 17ch; text-wrap: balance; }
+  .statement h1 mark { background: linear-gradient(to top, #D8F24B 0.32em, transparent 0.32em); color: inherit; padding: 0 0.06em; }
+  .statement .sub { margin-top: 2rem; max-width: 52ch; font-size: 1.0625rem; color: #4A4A45; }
+  .content-wrapper { padding: clamp(2rem, 5vw, 3.5rem); background: var(--paper); border-radius: 0 0 16px 16px; box-shadow: -4px 8px 24px rgba(0,0,0,0.04); margin-top: -2rem; }
+  .content-wrapper header { border-bottom: 1px solid #C9C9C2; padding: 2rem 0 1.5rem; }
+  .content-wrapper .head-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 1.5rem; flex-wrap: wrap; }
+  .content-wrapper h1 { font-family: var(--display); font-weight: 700; font-size: clamp(1.75rem, 4vw, 2.75rem); line-height: 1.08; text-wrap: balance; }
+  .content-wrapper .head-sub { color: #4A4A45; margin-top: 1rem; max-width: 58ch; font-size: 1.125rem; }
+  .content-wrapper .head-meta { font-family: "IBM Plex Mono", monospace; font-size: 0.75rem; color: #6B6B63; text-align: right; line-height: 1.8; }
+  .content-wrapper .strip { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid #E5E5DF; margin-top: 1.75rem; }
+  .content-wrapper .strip > div { padding: 1rem 1.25rem 0.25rem 0; }
+  .content-wrapper .strip > div + div { padding-left: 1.5rem; border-left: 1px solid #E5E5DF; }
+  .content-wrapper .strip dt { font-size: 0.75rem; font-weight: 600; color: #6B6B63; }
+  .content-wrapper .strip dd { margin-top: 0.25rem; }
+  .content-wrapper .strip .v { font-family: "IBM Plex Mono", monospace; font-size: 1.5rem; font-weight: 600; }
+  .content-wrapper .strip .d { font-family: "IBM Plex Mono", monospace; font-size: 0.75rem; color: #6B6B63; }
+  .content-wrapper .strip .up { color: var(--accent); }
+  .content-wrapper section { padding: 3.25rem 0 0.5rem; }
+  .content-wrapper h2 { font-family: var(--display); font-weight: 700; font-size: 1.375rem; margin-bottom: 1rem; }
+  .content-wrapper p { color: #4A4A45; margin-bottom: 1rem; }
+  .content-wrapper .panel { background: #FFFFFF; border: 1px solid #E5E5DF; border-radius: 6px; padding: 2rem; margin-top: 1.5rem; }
+  .email-frame { border: 1px solid #E5E5DF; border-radius: 12px; overflow: hidden; background: #FFFFFF; margin-bottom: 2rem; }
+  .email-frame header { background: #FAFAF7; padding: 1rem 1.5rem; border-bottom: 1px solid #E5E5DF; display: flex; justify-content: space-between; align-items: center; }
+  .email-frame .brand { font-family: var(--display); font-weight: 700; font-size: 1rem; color: var(--accent); }
+  .email-frame .time { font-family: "IBM Plex Mono", monospace; font-size: 0.75rem; color: #6B6B63; }
+  .email-frame .body { padding: 1.5rem; }
+  .email-frame h3 { font-family: var(--display); font-weight: 700; font-size: 1.25rem; margin-bottom: 0.5rem; }
+  .email-frame .cta-btn { display: inline-block; margin-top: 1rem; padding: 0.875rem 1.5rem; background: var(--ink); color: var(--paper); font-weight: 600; border-radius: 4px; text-decoration: none; }
+  .email-frame .cta-btn:hover { background: var(--accent); }
+  footer.site { border-top: 2px solid var(--ink); padding: 2.5rem 0 3.5rem; }
+  .foot-grid { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; flex-wrap: wrap; }
+  .foot-grid .cta { font-family: var(--display); font-weight: 700; font-size: clamp(1.375rem, 3vw, 2rem); }
+  .foot-links { list-style: none; text-align: right; font-size: 0.9375rem; }
+  .foot-links li + li { margin-top: 0.4rem; }
+  .colophon { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid #C9C9C2; font-size: 0.8125rem; color: #4A4A45; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  .badge { display: inline-block; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.25em 0.75em; border-radius: 999px; background: var(--accent); color: var(--paper); }
 </style>
 </head>
 <body>
-
-<!-- Announcement bar -->
-<div class="announce">
-  Portfolio piece — lifecycle email systems for D2C brands<span class="sep">·</span>Three flows, one CTA each, no fake scarcity
-</div>
-
-<header class="site-head">
-  <div class="head-in">
-    <a class="logo" href="index.html" aria-label="Yash Srivastava — home">
-      <svg viewBox="0 0 32 32" aria-hidden="true">
-        <path d="M6 26C6 13 15 5 27 5c0 12-8 21-21 21z" fill="currentColor"/>
-        <path d="M9 23C13 17 18 12 24 8" stroke="#221C15" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-      </svg>
-      <span class="word">Yash<small>Srivastava</small></span>
-    </a>
-    <nav class="site-nav" aria-label="Primary">
-      <a href="index.html">Work</a>
-      <a href="#">Contact</a>
-    </nav>
+<header class="site">
+  <div class="wrap">
+    <div class="masthead">
+      <a class="name" href="index.html">Yash Srivastava</a>
+      <span class="role">UI/UX designer · portfolio focused on e-commerce and CRO</span>
+    </div>
+    <div class="statement">
+      <h1>Three emails that cover the <mark>full purchase lifecycle</mark></h1>
+      <p class="sub">Cart abandonment, shipping update, and replenishment win-back. Each email drives one action. No countdowns, no fake scarcity, no multi-link sprawl. Designed for D2C brands where repeat rate is the revenue lever.</p>
+    </div>
   </div>
 </header>
 
-<main>
-
-  <!-- HERO / STATEMENT -->
-  <section class="section hero section-entrance" aria-labelledby="hero-h">
-    <div class="shell">
-      <h1 id="hero-h">Three emails that cover the <em>full purchase lifecycle</em></h1>
-      <p class="sub">Cart abandonment, shipping update, and replenishment win-back. Each email drives one action. No countdowns, no fake scarcity, no multi-link sprawl. Designed for D2C brands where repeat rate is the revenue lever.</p>
+<div class="content-wrapper">
+  <header>
+    <div class="wrap">
+      <div class="head-row">
+        <div>
+          <h1>Lifecycle Email System — <em>Solstice Skin</em></h1>
+          <p class="head-sub">Cart, shipping, win-back: one brand voice across the lifecycle, one CTA per email, no begging.</p>
+        </div>
+        <div class="head-meta" aria-label="Report metadata">
+          <strong>Brand:</strong> Solstice Skin &nbsp;·&nbsp; <strong>Flows:</strong> 3<br>
+          <strong>Target:</strong> D2C skincare &nbsp;·&nbsp; <strong>Device:</strong> Mobile-first
+        </div>
+      </div>
+      <dl class="strip">
+        <div>
+          <dt>Cart recovery target</dt>
+          <dd class="v up">5–11%</dd>
+          <dd class="d">Conversion on abandoners</dd>
+        </div>
+        <div>
+          <dt>WISMO deflection</dt>
+          <dd class="v up">15–25%</dd>
+          <dd class="d">Support ticket reduction</dd>
+        </div>
+        <div>
+          <dt>Win-back rate</dt>
+          <dd class="v up">2–4%</dd>
+          <dd class="d">Repeat purchase at day 45</dd>
+        </div>
+        <div>
+          <dt>CTAs per email</dt>
+          <dd class="v">1</dd>
+          <dd class="d">No link sprawl</dd>
+        </div>
+      </dl>
     </div>
-  </section>
+  </header>
 
-  <!-- FUNNEL STAGE LABELS -->
-  <div class="funnel-stages" aria-hidden="true">
-    <div class="stage-label">Consideration</div>
-    <div class="stage-label">Confirmation</div>
-    <div class="stage-label">Retention</div>
+  <main class="wrap">
+    <section>
+      <h2>Flow 1 — Abandoned Cart (4 hours post-abandonment)</h2>
+      <p>Subject: "You left something in your bag"</p>
+      <div class="email-frame">
+        <header><span class="brand">Solstice</span><span class="time">4h after abandonment</span></header>
+        <div class="body">
+          <h3>You left something in your bag</h3>
+          <p>Your Radiance Serum is waiting. We'll hold it for you — no rush, no pressure.</p>
+          <div style="background:#F5F5F0;border:1px solid #E5E5DF;border-radius:8px;padding:1rem;margin:1rem 0;">
+            <strong>Radiance Serum 30ml</strong> — Vitamin C + Ferulic Acid<br>
+            <span style="font-family:'IBM Plex Mono',monospace;">₹1,240 <s>₹1,550</s></span>
+          </div>
+          <p style="font-size:0.875rem;color:#6B6B63;margin-top:0.5rem;">"Three weeks in and my skin texture is noticeably smoother." — Priya M., Mumbai</p>
+          <a class="cta-btn" href="#">Complete my order</a>
+          <p style="margin-top:0.75rem;font-size:0.875rem;color:#6B6B63;">Free shipping on orders above ₹499</p>
+        </div>
+      </div>
+      <div class="panel">
+        <strong>Design note:</strong> One CTA. Bundle savings noted as context, not a competing link. No countdown timer — the "we'll hold it" language creates honest urgency without fake scarcity.
+      </div>
+    </section>
+
+    <section>
+      <h2>Flow 2 — Shipping Update (Day after purchase)</h2>
+      <p>Subject: "Your order is on its way"</p>
+      <div class="email-frame">
+        <header><span class="brand">Solstice</span><span class="time">Day after purchase</span></header>
+        <div class="body">
+          <h3>Your order is on its way</h3>
+          <p>Good news — we've packed everything and it's heading to your door.</p>
+          <div style="background:#F5F5F0;border:1px solid #E5E5DF;border-radius:8px;padding:1rem;margin:1rem 0;">
+            <strong>Order #SLS-28401</strong> — Placed Dec 19<br>
+            <div style="margin-top:1rem;padding-left:1.5rem;border-left:2px solid #C9C9C2;">
+              <div style="margin:0.75rem 0;position:relative;padding-left:1.5rem;"><strong>✓</strong> Order confirmed — Dec 19, 2:34 PM</div>
+              <div style="margin:0.75rem 0;position:relative;padding-left:1.5rem;"><strong>✓</strong> Packed & sealed — Dec 20, 9:15 AM</div>
+              <div style="margin:0.75rem 0;position:relative;padding-left:1.5rem;"><strong style="color:var(--accent);">●</strong> Shipped — in transit — Dec 20, 4:42 PM</div>
+              <div style="margin:0.75rem 0;position:relative;padding-left:1.5rem;opacity:0.5;">○ Delivered — Est. Dec 22–23</div>
+            </div>
+            <p style="margin-top:1rem;font-size:0.875rem;"><strong>🚚 Arriving Dec 22–23</strong> via BlueDart Express</p>
+          </div>
+          <p style="font-size:0.875rem;color:#6B6B63;">Address wrong? <a href="#" style="color:var(--accent);">Contact support</a> — we'll sort it with the courier.</p>
+          <p style="font-size:0.875rem;color:#6B6B63;margin-top:1rem;">While you wait: the <a href="#" style="color:var(--accent);">Hyaluronic Moisturizer</a> pairs well with your serum. No rush — it ships separately whenever you're ready.</p>
+        </div>
+      </div>
+      <div class="panel">
+        <strong>Design note:</strong> Tracking timeline first deflates "where is my order?" tickets. Support link stays secondary, below the fold of attention. Cross-sell is a gentle suggestion, not a competing CTA.
+      </div>
+    </section>
+
+    <section>
+      <h2>Flow 3 — Replenishment Win-back (Day 45 post-purchase)</h2>
+      <p>Subject: "Time for a refill?"</p>
+      <div class="email-frame">
+        <header><span class="brand">Solstice</span><span class="time">Day 45 post-purchase</span></header>
+        <div class="body">
+          <h3>Time for a refill?</h3>
+          <p>A 30ml bottle typically lasts 40–50 days with daily use. If you're running low, here's your reorder.</p>
+          <div style="display:flex;gap:1rem;align-items:center;background:#F5F5F0;border:1px solid #E5E5DF;border-radius:8px;padding:1rem;margin:1rem 0;">
+            <div style="width:52px;height:52px;background:#F0DDD4;border-radius:4px;display:flex;align-items:center;justify-content:center;"><span style="color:#C41E3A;">🫙</span></div>
+            <div style="flex:1;">
+              <strong>Radiance Serum 30ml</strong> — Vitamin C + Ferulic Acid<br>
+              <span style="font-family:'IBM Plex Mono',monospace;">₹1,240</span>
+            </div>
+          </div>
+          <div style="background:#F5F5F0;border:1px solid #E5E5DF;border-radius:8px;padding:1rem;margin:1rem 0;">
+            <strong>Loyalty balance: <span style="font-family:'IBM Plex Mono',monospace;color:var(--accent);">480</span> points</strong><br>
+            <div style="width:100%;height:6px;background:#C9C9C2;border-radius:3px;margin:0.5rem 0;overflow:hidden;">
+              <div style="width:72%;height:100%;background:var(--accent);border-radius:3px;"></div>
+            </div>
+            <p style="font-size:0.875rem;color:#6B6B63;">You're 180 points from a free moisturizer. Reorder now and apply your balance at checkout.</p>
+          </div>
+          <a class="cta-btn" href="#">Reorder Radiance Serum</a>
+          <p style="margin-top:0.75rem;font-size:0.875rem;color:#6B6B63;">Points applied automatically at checkout</p>
+        </div>
+      </div>
+      <div class="panel">
+        <strong>Design note:</strong> Day 45 comes from the product's actual consumption curve, not a generic 30-day trigger. A 30ml serum at daily use runs out around day 45. Sending at that window catches the customer before they run dry and buy elsewhere. Loyalty points give a second reason to reorder here instead of elsewhere.
+      </div>
+    </section>
+
+    <section>
+      <h2>Annotated Design Decisions</h2>
+      <table>
+        <thead>
+          <tr><th>Decision</th><th>Rationale</th><th>Metric it moves</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>One CTA per email</td><td>Cart emails with 3+ links convert worse; extra links dilute the click that matters</td><td>Click-through → conversion</td></tr>
+          <tr><td>Tracking before support ask</td><td>Showing delivery timeline first deflates WISMO tickets; customer sees progress before they feel need to ask</td><td>Support ticket deflection 15–25%</td></tr>
+          <tr><td>Day 45 = usage window</td><td>Replenishment timing from product's consumption curve, not generic trigger</td><td>Win-back rate 2–4%</td></tr>
+          <tr><td>Loyalty points visible</td><td>Second reason to reorder here; points auto-apply removes friction</td><td>Repeat purchase rate</td></tr>
+          <tr><td>No countdown timers</td><td>Fake urgency erodes trust; honest language ("we'll hold it") converts better long-term</td><td>Brand trust / LTV</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <footer>
+      <span>Lifecycle Email System · Solstice Skin (fictional D2C brand) · all metrics are illustrative</span>
+      <span class="num">Designed &amp; built by Yash — CRO portfolio piece</span>
+    </footer>
+  </main>
+</div>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <p class="cta">Want the Klaviyo flow map? Ask.</p>
+      <ul class="foot-links">
+        <li><a href="mailto:Yashsrivastava1602@gmail.com">Yashsrivastava1602@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/yash-srivastava1602/" rel="noopener">LinkedIn</a></li>
+      </ul>
+    </div>
+    <div class="colophon">
+      <span>&copy; 2026 Yash Srivastava</span>
+      <span>Concept work. Metrics are hypotheses until A/B tested — which is the point.</span>
+    </div>
   </div>
-
-  <!-- THREE PHONES -->
-  <section class="section" aria-labelledby="phones-h">
-    <div class="shell">
-      <div class="email-row" role="list" aria-label="Three lifecycle emails displayed in phone frames">
-
-        <!-- EMAIL 1: Abandoned Cart -->
-        <div class="phone-col animate-in" role="listitem">
-          <div class="email-col-label">Abandoned Cart</div>
-          <div class="phone-frame">
-            <div class="phone-screen">
-              <div class="email-inner">
-                <div class="email-top-bar">
-                  <span class="email-brand">Solstice</span>
-                  <span class="email-timing">4h after abandonment</span>
-                </div>
-                <div class="email-body">
-                  <h2>You left something in your bag</h2>
-                  <p class="email-sub">Your Radiance Serum is waiting. We'll hold it for you — no rush, no pressure.</p>
-
-                  <div class="product-card">
-                    <div class="product-visual" role="img" aria-label="Product illustration: serum bottle">
-                      <div class="bottle-group">
-                        <div class="bottle-cap"></div>
-                        <div class="bottle-neck"></div>
-                        <div class="bottle-body">
-                          <div class="bottle-label"></div>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="product-info">
-                      <div>
-                        <div class="product-name">Radiance Serum 30ml</div>
-                        <div class="product-variant">Vitamin C + Ferulic Acid</div>
-                      </div>
-                      <div class="product-price">
-                        <div class="price-current">₹1,240</div>
-                        <div class="price-original">₹1,550</div>
-                      </div>
-                    </div>
-                    <div class="bundle-badge">Bundle saves ₹310 with moisturizer</div>
-                  </div>
-
-                  <div class="review-snippet">
-                    <div class="stars" aria-label="5 out of 5 stars">
-                      <svg class="star" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.32L10 13.27l-4.77 2.44.91-5.32L2.27 6.62l5.34-.78L10 1z"/></svg>
-                      <svg class="star" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.32L10 13.27l-4.77 2.44.91-5.32L2.27 6.62l5.34-.78L10 1z"/></svg>
-                      <svg class="star" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.32L10 13.27l-4.77 2.44.91-5.32L2.27 6.62l5.34-.78L10 1z"/></svg>
-                      <svg class="star" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.32L10 13.27l-4.77 2.44.91-5.32L2.27 6.62l5.34-.78L10 1z"/></svg>
-                      <svg class="star" viewBox="0 0 20 20" fill="currentColor"><path d="M10 1l2.39 4.84 5.34.78-3.87 3.77.91 5.32L10 13.27l-4.77 2.44.91-5.32L2.27 6.62l5.34-.78L10 1z"/></svg>
-                    </div>
-                    <p class="review-text">"Three weeks in and my skin texture is noticeably smoother. Worth every rupee."</p>
-                    <span class="review-attrib">Verified buyer — Priya M., Mumbai</span>
-                  </div>
-
-                  <a href="#" class="cta-btn" role="button">Complete my order</a>
-                  <p class="cta-note">Free shipping on orders above ₹499</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- EMAIL 2: Shipping Update -->
-        <div class="phone-col animate-in" role="listitem">
-          <div class="email-col-label">Shipping Update</div>
-          <div class="phone-frame">
-            <div class="phone-screen">
-              <div class="email-inner">
-                <div class="email-top-bar">
-                  <span class="email-brand">Solstice</span>
-                  <span class="email-timing">Day after purchase</span>
-                </div>
-                <div class="email-body">
-                  <h2>Your order is on its way</h2>
-                  <p class="email-sub">Good news — we've packed everything and it's heading to your door.</p>
-
-                  <div class="tracking-card">
-                    <div class="order-header">
-                      <span class="order-number">Order #SLS-28401</span>
-                      <span class="order-date">Placed Dec 19</span>
-                    </div>
-
-                    <div class="timeline">
-                      <div class="timeline-step">
-                        <div class="step-dot done" aria-hidden="true"></div>
-                        <div class="step-label">Order confirmed</div>
-                        <div class="step-time">Dec 19, 2:34 PM</div>
-                      </div>
-                      <div class="timeline-step">
-                        <div class="step-dot done" aria-hidden="true"></div>
-                        <div class="step-label">Packed &amp; sealed</div>
-                        <div class="step-time">Dec 20, 9:15 AM</div>
-                      </div>
-                      <div class="timeline-step">
-                        <div class="step-dot current" aria-hidden="true"></div>
-                        <div class="step-label">Shipped — in transit</div>
-                        <div class="step-time">Dec 20, 4:42 PM</div>
-                      </div>
-                      <div class="timeline-step">
-                        <div class="step-dot" aria-hidden="true"></div>
-                        <div class="step-label muted">Delivered</div>
-                        <div class="step-time">Est. Dec 22–23</div>
-                      </div>
-                    </div>
-
-                    <div class="delivery-estimate">
-                      <svg class="truck-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <rect x="1" y="5" width="15" height="12" rx="1"/>
-                        <polygon points="16 8 20 8 23 11 23 17 16 17 16 8"/>
-                        <circle cx="5.5" cy="19" r="2"/>
-                        <circle cx="18.5" cy="19" r="2"/>
-                      </svg>
-                      <span class="delivery-text"><strong>Arriving Dec 22–23</strong> via BlueDart Express</span>
-                    </div>
-                  </div>
-
-                  <p class="support-line">Address wrong or need to intercept the package? <a href="#">Contact support</a> — we'll sort it with the courier.</p>
-
-                  <div class="cross-sell">
-                    <div class="cross-sell-label">While you wait</div>
-                    <p class="cross-sell-text">If you're building a full routine, the <a href="#">Hyaluronic Moisturizer</a> pairs well with your serum. No rush — it ships separately whenever you're ready.</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- EMAIL 3: Win-back -->
-        <div class="phone-col animate-in" role="listitem">
-          <div class="email-col-label">Win-back (Day 45)</div>
-          <div class="phone-frame">
-            <div class="phone-screen">
-              <div class="email-inner">
-                <div class="email-top-bar">
-                  <span class="email-brand">Solstice</span>
-                  <span class="email-timing">Day 45 post-purchase</span>
-                </div>
-                <div class="email-body">
-                  <h2>Time for a refill?</h2>
-                  <p class="email-sub">A 30ml bottle typically lasts 40–50 days with daily use. If you're running low, here's your reorder.</p>
-
-                  <div class="refill-card">
-                    <div class="refill-thumb" role="img" aria-label="Product thumbnail">
-                      <div class="mini-bottle">
-                        <div class="mini-bottle-cap"></div>
-                        <div class="mini-bottle-neck"></div>
-                        <div class="mini-bottle-body"></div>
-                      </div>
-                    </div>
-                    <div class="refill-info">
-                      <div class="refill-name">Radiance Serum 30ml</div>
-                      <div class="refill-meta">Vitamin C + Ferulic Acid</div>
-                    </div>
-                    <div class="refill-price">₹1,240</div>
-                  </div>
-
-                  <div class="loyalty-card">
-                    <div class="loyalty-balance">
-                      <span class="loyalty-points">480</span>
-                      <span class="loyalty-label">points available</span>
-                    </div>
-                    <div class="loyalty-meter" role="progressbar" aria-valuenow="480" aria-valuemin="0" aria-valuemax="660" aria-label="Loyalty points toward next reward">
-                      <div class="loyalty-fill"></div>
-                    </div>
-                    <p class="loyalty-detail">You're 180 points from a free moisturizer. Reorder now and apply your balance at checkout.</p>
-                  </div>
-
-                  <a href="#" class="cta-btn" role="button">Reorder Radiance Serum</a>
-                  <p class="cta-note">Points applied automatically at checkout</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ANNOTATIONS -->
-  <section class="section" aria-labelledby="annotations-h">
-    <div class="shell">
-      <div class="sec-head">
-        <h2 id="annotations-h">Design notes</h2>
-        <span class="note">WHY THESE THREE, WHY THIS WAY</span>
-      </div>
-      <div class="annotations-row">
-        <div class="annotation animate-in" style="--i:0">
-          <div class="annotation-num">01</div>
-          <div class="annotation-title">One CTA per email</div>
-          <p class="annotation-body">Cart emails with 3+ links convert worse than single-action emails. Every extra link dilutes the click on the one that matters. The bundle-savings note is context, not a competing CTA.</p>
-        </div>
-        <div class="annotation animate-in" style="--i:1">
-          <div class="annotation-num">02</div>
-          <div class="annotation-title">Tracking before support ask</div>
-          <p class="annotation-body">Showing the delivery timeline first deflates "where is my order?" tickets. The customer sees progress before they feel the need to ask. Support line stays secondary, below the fold of attention.</p>
-        </div>
-        <div class="annotation animate-in" style="--i:2">
-          <div class="annotation-num">03</div>
-          <div class="annotation-title">Day 45 = usage window</div>
-          <p class="annotation-body">Replenishment timing comes from the product's actual consumption curve, not a generic 30-day trigger. A 30ml serum at daily use runs out around day 45. Sending at that window catches the customer before they run dry and buy elsewhere.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- HONEST TARGETS -->
-  <section class="section" aria-labelledby="targets-h">
-    <div class="shell">
-      <div class="sec-head">
-        <h2 id="targets-h">Benchmark targets</h2>
-        <span class="note">FOR THESE FLOWS AT SCALE</span>
-      </div>
-      <div class="targets-row animate-in" style="--i:0">
-        <div class="targets-title">Benchmark targets for these flows</div>
-        <div class="targets-grid">
-          <div class="target-item animate-in" style="--i:0">
-            <div class="target-flow">Cart Recovery</div>
-            <div class="target-range">5–11%</div>
-            <div class="target-note">Typical conversion on abandoned cart email. Single-CTA, honest urgency, real product reminder.</div>
-          </div>
-          <div class="target-item animate-in" style="--i:1">
-            <div class="target-flow">Support Ticket Deflection</div>
-            <div class="target-range">15–25%</div>
-            <div class="target-note">Reduction in WISMO tickets when shipping timeline is shown proactively before the customer asks.</div>
-          </div>
-          <div class="target-item animate-in" style="--i:2">
-            <div class="target-flow">Win-back / Replenishment</div>
-            <div class="target-range">2–4%</div>
-            <div class="target-note">Repeat purchase rate on day-45 refill email. Loyalty points and usage-based timing lift this above generic win-back.</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<!-- Footer -->
-<footer class="page-footer animate-in" style="--i:0">
-  <span class="footer-note">Retention flow design — Solstice Skin (fictional D2C brand)</span>
-  <span class="footer-note">Portfolio piece — lifecycle email systems</span>
 </footer>
-
 </body>
 </html>

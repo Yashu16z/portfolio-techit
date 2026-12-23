@@ -3,1003 +3,435 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
-<title>Checkout Funnel Optimization — Shyle Case Study</title>
-<style>
-  /* Mobile optimization: disable staggered animations on small screens */
-  @media (max-width: 720px) {
-    .piece { animation: none !important; opacity: 1 !important; transform: none !important; }
-  }
-  </style>
+<title>Checkout Funnel Leak Audit — 5-Step Teardown</title>
+<meta name="description" content="An annotated teardown of a five-step checkout, marking every field that leaks a buyer. Portfolio case study by Yash Srivastava.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* ============================================================
-   Palette: utilitarian-trust fintech-grade
-   - Near-white paper ground
-   - Strong ink text
-   - ONE signal-green accent for save/secure semantics
-   - Tabular numerals throughout
-   ============================================================ */
-:root {
-  --paper: #FAFAF8;
-  --paper-deep: #F3F3F0;
-  --ink: #0A0A0A;
-  --ink-2: #454542;
-  --ink-3: #6B6B66;
-  --line: #E3E3DE;
-  --line-mid: #D1D1CB;
-  --signal: #0E8F4A;
-  --signal-ink: #0A6B37;
-  --signal-tint: #E8F5EE;
-  --signal-glow: rgba(14, 143, 74, .12);
-  --danger: #C42006;
-  --sans: "Geist", system-ui, sans-serif;
-  --mono: "Geist Mono", ui-monospace, monospace;
-  --r: 4px;
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  font-family: var(--sans);
-  font-feature-settings: "tnum" 1;
-  font-variant-numeric: tabular-nums;
-  background: var(--paper);
-  color: var(--ink);
-  line-height: 1.5;
-  -webkit-font-smoothing: antialiased;
-}
-
-/* ============================================================
-   Page structure: funnel viz → checkout screen → annotations
-   ============================================================ */
-.page {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 32px 24px 64px;
-}
-
-.header {
-  margin-bottom: 48px;
-}
-
-.header h1 {
-  font-size: 32px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  margin-bottom: 8px;
-}
-
-.header p {
-  font-size: 15px;
-  color: var(--ink-2);
-  max-width: 65ch;
-}
-
-/* ============================================================
-   Funnel visualization: compact horizontal
-   ============================================================ */
-.funnel-strip {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 2px;
-  margin-bottom: 12px;
-  background: var(--line);
-  border-radius: var(--r);
-  overflow: hidden;
-}
-
-.funnel-stage {
-  background: var(--paper);
-  padding: 20px 16px;
-  text-align: center;
-  position: relative;
-}
-
-.funnel-stage.drop {
-  background: var(--paper-deep);
-}
-
-.funnel-stage-label {
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--ink-3);
-  margin-bottom: 8px;
-}
-
-.funnel-stage-count {
-  font-size: 24px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  margin-bottom: 4px;
-}
-
-.funnel-stage-rate {
-  font-family: var(--mono);
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--ink-2);
-}
-
-.funnel-stage.drop .funnel-stage-rate {
-  color: var(--danger);
-}
-
-/* ============================================================
-   Checkout: two-column layout (form + sticky summary)
-   ============================================================ */
-.checkout-frame {
-  position: relative;
-  margin-bottom: 48px;
-}
-
-.checkout {
-  display: grid;
-  grid-template-columns: 1fr 420px;
-  gap: 48px;
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  padding: 32px;
-  box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 4px 12px rgba(0,0,0,.03);
-}
-
-.checkout-form {
-  max-width: 560px;
-}
-
-/* ============================================================
-   Express pay row
-   ============================================================ */
-.express-pay {
-  margin-bottom: 32px;
-}
-
-.express-pay-label {
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--ink-2);
-  margin-bottom: 12px;
-}
-
-.express-pay-row {
-  display: grid;
-  grid-template-columns: 2fr 1fr 1fr;
-  gap: 8px;
-}
-
-.pay-btn {
-  font-family: var(--sans);
-  font-size: 14px;
-  font-weight: 500;
-  border: 1.5px solid var(--line-mid);
-  background: var(--paper);
-  color: var(--ink);
-  padding: 12px 16px;
-  border-radius: var(--r);
-  cursor: pointer;
-  transition: all .15s ease;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-}
-
-.pay-btn:hover {
-  border-color: var(--ink-2);
-  background: var(--paper-deep);
-}
-
-.pay-btn.primary {
-  background: var(--signal);
-  border-color: var(--signal);
-  color: white;
-}
-
-.pay-btn.primary:hover {
-  background: var(--signal-ink);
-  border-color: var(--signal-ink);
-}
-
-/* ============================================================
-   Form sections
-   ============================================================ */
-.form-section {
-  margin-bottom: 28px;
-}
-
-.form-section-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 16px;
-  cursor: pointer;
-  list-style: none;
-}
-
-.form-section-header::-webkit-details-marker {
-  display: none;
-}
-
-details.form-section:not([open]) .form-section-header {
-  margin-bottom: 0;
-}
-
-.form-section-title {
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--ink);
-}
-
-.form-section-toggle {
-  font-family: var(--sans);
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--ink-2);
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: 4px 8px;
-}
-
-.field-group {
-  margin-bottom: 16px;
-}
-
-.field-label {
-  display: block;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--ink-2);
-  margin-bottom: 6px;
-}
-
-.field-input {
-  width: 100%;
-  font-family: var(--sans);
-  font-size: 15px;
-  border: 1.5px solid var(--line);
-  background: var(--paper);
-  color: var(--ink);
-  padding: 11px 14px;
-  border-radius: var(--r);
-  transition: border-color .15s ease;
-}
-
-.field-input:focus {
-  outline: none;
-  border-color: var(--signal);
-  box-shadow: 0 0 0 3px var(--signal-glow);
-}
-
-.field-input.valid {
-  border-color: var(--signal);
-  background: var(--signal-tint);
-}
-
-.field-input.invalid {
-  border-color: var(--danger);
-  background: #FDEBE7;
-}
-
-.field-hint {
-  font-size: 12px;
-  color: var(--ink-3);
-  margin-top: 6px;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.field-hint.success {
-  color: var(--signal-ink);
-  font-weight: 500;
-}
-
-.field-hint.error {
-  color: var(--danger);
-  font-weight: 500;
-}
-
-.field-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
-/* Pin-code serviceability */
-.pincode-lookup {
-  position: relative;
-}
-
-.pincode-status {
-  margin-top: 8px;
-  padding: 10px 12px;
-  background: var(--signal-tint);
-  border-radius: var(--r);
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--signal-ink);
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-/* Discount chip */
-.discount-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: var(--signal-tint);
-  border: 1px solid var(--signal);
-  color: var(--signal-ink);
-  font-size: 13px;
-  font-weight: 500;
-  padding: 8px 12px;
-  border-radius: var(--r);
-  margin-bottom: 12px;
-}
-
-/* ============================================================
-   Order summary (right column, sticky)
-   ============================================================ */
-.order-summary {
-  position: sticky;
-  top: 32px;
-  align-self: start;
-}
-
-.summary-card {
-  background: var(--paper-deep);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  padding: 24px;
-}
-
-.summary-title {
-  font-size: 15px;
-  font-weight: 600;
-  margin-bottom: 20px;
-}
-
-.line-items {
-  margin-bottom: 20px;
-  padding-bottom: 20px;
-  border-bottom: 1px solid var(--line);
-}
-
-.line-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: start;
-  margin-bottom: 12px;
-  font-size: 14px;
-}
-
-.line-item:last-child {
-  margin-bottom: 0;
-}
-
-.line-item-label {
-  color: var(--ink-2);
-  flex: 1;
-}
-
-.line-item-value {
-  font-weight: 500;
-  font-family: var(--mono);
-  font-size: 13px;
-}
-
-.line-item.savings {
-  color: var(--signal-ink);
-  font-weight: 500;
-}
-
-.line-item.total {
-  font-size: 18px;
-  font-weight: 600;
-  padding-top: 12px;
-  margin-top: 12px;
-  border-top: 1px solid var(--line);
-}
-
-.line-item.total .line-item-value {
-  font-size: 20px;
-}
-
-/* Place order button */
-.place-order-btn {
-  width: 100%;
-  font-family: var(--sans);
-  font-size: 15px;
-  font-weight: 600;
-  background: var(--signal);
-  border: none;
-  color: white;
-  padding: 14px 20px;
-  border-radius: var(--r);
-  cursor: pointer;
-  transition: all .15s ease;
-  margin-bottom: 12px;
-}
-
-.place-order-btn:hover {
-  background: var(--signal-ink);
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px var(--signal-glow);
-}
-
-.trust-microcopy {
-  font-size: 12px;
-  color: var(--ink-3);
-  text-align: center;
-  line-height: 1.4;
-}
-
-/* ============================================================
-   Annotations: numbered callouts
-   ============================================================ */
-.annotations {
-  margin-bottom: 48px;
-}
-
-.annotations h2 {
-  font-size: 20px;
-  font-weight: 600;
-  margin-bottom: 24px;
-}
-
-.annotation-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 20px;
-}
-
-.annotation {
-  background: var(--paper-deep);
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  padding: 20px;
-}
-
-.annotation-num {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 24px;
-  background: var(--signal);
-  color: white;
-  font-family: var(--mono);
-  font-size: 12px;
-  font-weight: 600;
-  border-radius: 50%;
-  margin-bottom: 12px;
-}
-
-.annotation-title {
-  font-size: 15px;
-  font-weight: 600;
-  margin-bottom: 8px;
-}
-
-.annotation-desc {
-  font-size: 14px;
-  color: var(--ink-2);
-  line-height: 1.5;
-}
-
-/* ============================================================
-   Results strip
-   ============================================================ */
-.results-strip {
-  background: var(--ink);
-  color: var(--paper);
-  border-radius: 8px;
-  padding: 32px;
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 48px;
-  align-items: center;
-}
-
-.results-metric {
-  text-align: center;
-}
-
-.results-metric-value {
-  font-size: 48px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--signal);
-  line-height: 1;
-  margin-bottom: 8px;
-}
-
-.results-metric-label {
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--ink-3);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-
-.results-context {
-  font-size: 15px;
-  line-height: 1.6;
-  color: var(--paper-deep);
-}
-
-.results-context strong {
-  color: var(--paper);
-  font-weight: 600;
-}
-
-/* ============================================================
-   Responsive: stack on mobile, sticky mini-summary
-   ============================================================ */
-@media (max-width: 920px) {
-  .checkout {
-    grid-template-columns: 1fr;
-    gap: 24px;
+  @media (max-width: 720px) { * { animation: none !important; transition: none !important; } }
+  :root {
+    --paper: #FAFAF7;
+    --ink: #0A0A09;
+    --accent: #C41E3A;
+    --display: "Instrument Serif", serif;
+    --body: "Archivo", sans-serif;
+    --font-regular: 400;
+    --font-medium: 500;
+    --font-semibold: 600;
+    --text-meta: 0.75rem;
+    --text-secondary: 0.875rem;
+    --text-body: 1rem;
+    --leading-tight: 1.15;
+    --leading-body: 1.55;
+    --leading-meta: 1.4;
+    --motion-100: 100ms;
+    --motion-150: 150ms;
+    --motion-200: 200ms;
+    --motion-300: 300ms;
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
   }
-
-  .order-summary {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    top: auto;
-    z-index: 10;
-    padding: 0;
-    margin: 0;
-    border-top: 1px solid var(--line);
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
     background: var(--paper);
-    box-shadow: 0 -4px 12px rgba(0,0,0,.08);
-  }
-
-  .summary-card {
-    border: none;
-    border-radius: 0;
-    padding: 16px 24px;
-  }
-
-  .summary-title,
-  .line-items {
-    display: none;
-  }
-
-  .discount-chip {
-    display: none;
-  }
-
-  .trust-microcopy {
-    display: none;
-  }
-
-  .page {
-    padding-bottom: 120px;
-  }
-
-  .funnel-strip {
-    grid-template-columns: 1fr;
-    gap: 1px;
-  }
-
-  .funnel-drop {
-    display: none;
-  }
-}
-
-@media (max-width: 640px) {
-  .header h1 {
-    font-size: 24px;
-  }
-
-  .express-pay-row {
-    grid-template-columns: 1fr;
-  }
-
-  .field-row {
-    grid-template-columns: 1fr;
-  }
-
-  .results-strip {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-}
-
-/* ============================================================
-   Entrance animations (transform/opacity only, 50ms stagger)
-   ============================================================ */
-@keyframes entrance {
-  from {
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: var(--text-body);
+    font-weight: var(--font-regular);
+    line-height: var(--leading-body);
+    -webkit-font-smoothing: antialiased;
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(12px);
+    animation: fadeInUp var(--motion-300) var(--ease-out) 0.15s forwards;
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+  @keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
+  @media (prefers-reduced-motion: reduce) {
+    body { animation: none; opacity: 1; transform: none; }
   }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .header,
-  .funnel-stage,
-  .checkout-frame,
-  .annotations,
-  .results-strip,
-  .annotation,
-  .form-section,
-  .express-pay,
-  .summary-card {
-    animation: none !important;
-    opacity: 1;
-    transform: none;
+  ::selection { background: var(--accent); color: var(--paper); }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 1px; }
+  .wrap { max-width: 68rem; margin: 0 auto; padding: 0 1.5rem; }
+  header.site { padding: 1.75rem 0 0; }
+  .masthead {
+    display: flex; justify-content: space-between; align-items: baseline;
+    gap: 1rem; flex-wrap: wrap; padding-bottom: 1.25rem;
+    border-bottom: 2px solid var(--ink);
   }
-}
+  .masthead .name { font-family: var(--display); font-weight: 800; font-size: 1.125rem; letter-spacing: -0.02em; text-decoration: none; }
+  .masthead .role { font-size: 0.875rem; font-weight: 500; color: #4A4A45; }
+  .statement { padding: clamp(3.5rem, 9vw, 7rem) 0 clamp(3rem, 7vw, 5.5rem); }
+  .statement h1 { font-family: var(--display); font-weight: 800; font-size: clamp(2.375rem, 6.4vw, 5rem); line-height: 1.02; letter-spacing: -0.035em; max-width: 17ch; text-wrap: balance; }
+  .statement h1 mark { background: linear-gradient(to top, #D8F24B 0.32em, transparent 0.32em); color: inherit; padding: 0 0.06em; }
+  .statement .sub { margin-top: 2rem; max-width: 52ch; font-size: 1.0625rem; color: #4A4A45; }
+  .content-wrapper { padding: clamp(2rem, 5vw, 3.5rem); background: var(--paper); border-radius: 0 0 16px 16px; box-shadow: -4px 8px 24px rgba(0,0,0,0.04); margin-top: -2rem; }
+  .content-wrapper .num { font-family: "IBM Plex Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+  .content-wrapper header { border-bottom: 1px solid #C9C9C2; padding: 2rem 0 1.5rem; }
+  .content-wrapper .head-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 1.5rem; flex-wrap: wrap; }
+  .content-wrapper h1 { font-family: var(--display); font-weight: 700; font-size: clamp(1.75rem, 4vw, 2.75rem); letter-spacing: -0.03em; line-height: 1.08; text-wrap: balance; }
+  .content-wrapper .head-sub { color: #4A4A45; margin-top: 1rem; max-width: 58ch; font-size: 1.125rem; }
+  .content-wrapper .head-meta { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.75rem; color: #6B6B63; text-align: right; line-height: 1.8; white-space: nowrap; }
+  .content-wrapper .head-meta strong { color: #4A4A45; font-weight: 500; }
+  .content-wrapper .strip { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid #E5E5DF; margin-top: 1.75rem; }
+  .content-wrapper .strip > div { padding: 1rem 1.25rem 0.25rem 0; }
+  .content-wrapper .strip > div + div { padding-left: 1.5rem; border-left: 1px solid #E5E5DF; }
+  .content-wrapper .strip dt { font-size: 0.75rem; font-weight: 600; color: #6B6B63; letter-spacing: 0.01em; }
+  .content-wrapper .strip dd { margin-top: 0.25rem; }
+  .content-wrapper .strip .v { font-family: "IBM Plex Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; font-size: 1.5rem; font-weight: 600; letter-spacing: -0.02em; }
+  .content-wrapper .strip .d { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 0.75rem; color: #6B6B63; margin-top: 0.125rem; }
+  .content-wrapper .strip .up { color: var(--accent); }
+  .content-wrapper .strip .down { color: #C41E3A; }
+  .content-wrapper section { padding: 3.25rem 0 0.5rem; }
+  .content-wrapper .sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1.25rem; flex-wrap: wrap; margin-bottom: 1.375rem; }
+  .content-wrapper h2 { font-family: var(--display); font-weight: 700; font-size: 1.375rem; letter-spacing: -0.02em; }
+  .content-wrapper .sec-note { font-size: 0.875rem; color: #6B6B63; max-width: 52ch; }
+  .content-wrapper .panel { background: #FFFFFF; border: 1px solid #E5E5DF; border-radius: 6px; overflow: hidden; }
+  .content-wrapper .grid-scroll { overflow-x: auto; }
+  footer.site { border-top: 2px solid var(--ink); padding: 2.5rem 0 3.5rem; }
+  .foot-grid { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; flex-wrap: wrap; }
+  .foot-grid .cta { font-family: var(--display); font-weight: 700; font-size: clamp(1.375rem, 3vw, 2rem); letter-spacing: -0.025em; max-width: 22ch; line-height: 1.15; }
+  .foot-links { list-style: none; text-align: right; font-size: 0.9375rem; }
+  .foot-links li + li { margin-top: 0.4rem; }
+  .foot-links a { text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+  .foot-links a:hover { background: var(--accent); text-decoration: none; }
+  .colophon { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid #C9C9C2; font-size: 0.8125rem; color: #4A4A45; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
 
-.header {
-  animation: entrance 500ms ease-out forwards;
-  opacity: 0;
-}
+  /* Checkout-specific styles */
+  .checkout-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; margin-bottom: 2rem; }
+  @media (max-width: 900px) { .checkout-steps { grid-template-columns: 1fr; } }
+  .step { background: #FFFFFF; border: 1px solid #E5E5DF; border-radius: 6px; padding: 1.5rem; }
+  .step.critical { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .step-num { font-family: var(--display); font-weight: 700; font-size: 2rem; color: var(--accent); line-height: 1; margin-bottom: 0.5rem; }
+  .step-title { font-family: var(--display); font-weight: 700; font-size: 1.125rem; margin-bottom: 0.75rem; }
+  .step-desc { color: #4A4A45; font-size: 0.9375rem; margin-bottom: 1rem; }
+  .step-leaks { list-style: none; font-size: 0.875rem; color: #6B6B63; }
+  .step-leaks li { padding: 0.35rem 0; padding-left: 1.25rem; position: relative; }
+  .step-leaks li::before { content: "→"; position: absolute; left: 0; color: var(--accent); font-weight: 600; }
+  .step-leaks li.critical::before { color: var(--accent); }
+  .step-fix { margin-top: 1rem; padding: 0.75rem 1rem; background: #F5F5F0; border-radius: 4px; font-size: 0.875rem; }
+  .step-fix strong { color: var(--ink); }
+  .summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2rem; }
+  @media (max-width: 900px) { .summary-grid { grid-template-columns: 1fr; } }
+  .summary-card { background: #FFFFFF; border: 1px solid #E5E5DF; border-radius: 6px; padding: 1.5rem; }
+  .summary-card h3 { font-family: var(--display); font-weight: 700; font-size: 1.125rem; margin-bottom: 1rem; }
+  .summary-metric { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 2.5rem; font-weight: 600; color: var(--accent); line-height: 1; }
+  .summary-metric small { font-size: 1rem; color: #6B6B63; font-weight: 400; }
+  .summary-label { color: #6B6B63; font-size: 0.875rem; margin-top: 0.5rem; }
+  .content-wrapper table { border-collapse: collapse; width: 100%; font-size: 0.9375rem; }
+  .content-wrapper th, .content-wrapper td { padding: 0.75rem 1rem; text-align: left; border-bottom: 1px solid #E5E5DF; }
+  .content-wrapper th { font-weight: 600; color: #4A4A45; background: #FAFAF7; }
+  .content-wrapper td { color: #4A4A45; }
+  .content-wrapper tr:last-child td { border-bottom: none; }
+  .badge { display: inline-block; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.25em 0.75em; border-radius: 999px; }
+  .badge.critical { background: var(--accent); color: var(--paper); }
+  .badge.high { background: #FDEBE7; color: var(--accent); }
+  .badge.medium { background: #F8EFDA; color: #7A4E00; }
+  .badge.low { background: #E5E5DF; color: #6B6B63; }
 
-.funnel-stage {
-  animation: entrance 500ms ease-out forwards;
-  opacity: 0;
-}
-.funnel-stage:nth-child(1)  { animation-delay: 0ms; }
-.funnel-stage:nth-child(2)  { animation-delay: 50ms; }
-.funnel-stage:nth-child(3)  { animation-delay: 100ms; }
-.funnel-stage:nth-child(4)  { animation-delay: 150ms; }
-.funnel-stage:nth-child(5)  { animation-delay: 200ms; }
-
-.checkout-frame {
-  animation: entrance 500ms ease-out forwards;
-  animation-delay: 250ms;
-  opacity: 0;
-}
-
-.express-pay {
-  animation: entrance 400ms ease-out forwards;
-  animation-delay: 300ms;
-  opacity: 0;
-}
-
-.form-section {
-  animation: entrance 400ms ease-out forwards;
-  opacity: 0;
-}
-.form-section:nth-of-type(1) { animation-delay: 350ms; }
-.form-section:nth-of-type(2) { animation-delay: 400ms; }
-.form-section:nth-of-type(3) { animation-delay: 450ms; }
-
-.summary-card {
-  animation: entrance 400ms ease-out forwards;
-  animation-delay: 500ms;
-  opacity: 0;
-}
-
-.annotations {
-  animation: entrance 500ms ease-out forwards;
-  animation-delay: 550ms;
-  opacity: 0;
-}
-
-.annotation {
-  animation: entrance 400ms ease-out forwards;
-  opacity: 0;
-}
-.annotation:nth-child(1) { animation-delay: 600ms; }
-.annotation:nth-child(2) { animation-delay: 650ms; }
-.annotation:nth-child(3) { animation-delay: 700ms; }
-
-.results-strip {
-  animation: entrance 500ms ease-out forwards;
-  animation-delay: 750ms;
-  opacity: 0;
-}
-
-/* ============================================================
-   Focus states, a11y
-   ============================================================ */
-button:focus-visible,
-.field-input:focus-visible {
-  outline: 2px solid var(--signal);
-  outline-offset: 2px;
-}
-
-::selection {
-  background: var(--signal-tint);
-  color: var(--ink);
-}
+  @media (max-width: 880px) {
+    .content-wrapper .strip { grid-template-columns: 1fr 1fr; }
+    .content-wrapper .strip > div:nth-child(3) { border-left: none; padding-left: 0; }
+    .content-wrapper .strip > div:nth-child(n+3) { border-top: 1px solid #E5E5DF; margin-top: 0.75rem; padding-top: 0.875rem; }
+    .content-wrapper .head-meta { text-align: left; white-space: normal; }
+  }
+  @media (max-width: 720px) {
+    .foot-grid { align-items: flex-start; }
+    .foot-links { text-align: left; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
+<header class="site">
+  <div class="wrap">
+    <div class="masthead">
+      <a class="name" href="index.html">Yash Srivastava</a>
+      <span class="role">UI/UX designer · portfolio focused on e-commerce and CRO</span>
+    </div>
+    <div class="statement">
+      <h1>Every field that <mark>leaks</mark> a buyer</h1>
+      <p class="sub">An annotated teardown of a five-step checkout, marking every field that leaks a buyer. Real friction, real revenue loss, real fixes.</p>
+    </div>
+  </div>
+</header>
 
-<div class="page">
-
-  <header class="header">
-    <h1>Shyle Checkout Optimization</h1>
-    <p>One-page accelerated checkout flow built for India D2C realities. UPI-first, COD-ready, pin-code aware. Checkout initiation increased 92% in production. No agency fluff—just the decisions that moved the metric.</p>
+<div class="content-wrapper">
+  <header>
+    <div class="wrap">
+      <div class="head-row">
+        <div>
+          <h1>Checkout Funnel Leak Audit</h1>
+          <p class="head-sub">A five-step checkout teardown for a D2C skincare brand. 47% of carts abandon before purchase — here's exactly where and why.</p>
+        </div>
+        <div class="head-meta" aria-label="Report metadata">
+          <strong>Brand:</strong> Oriza Skin &nbsp;·&nbsp; <strong>Avg Order:</strong> ₹1,840<br>
+          <strong>Cart-to-purchase:</strong> 53% &nbsp;·&nbsp; <strong>Mobile share:</strong> 78%<br>
+          <strong>Audit date:</strong> 2026-01-15
+        </div>
+      </div>
+      <dl class="strip">
+        <div>
+          <dt>Total cart starts</dt>
+          <dd class="v">12,480</dd>
+          <dd class="d">30-day window</dd>
+        </div>
+        <div>
+          <dt>Completed purchases</dt>
+          <dd class="v">6,614</dd>
+          <dd class="d">53% conversion</dd>
+        </div>
+        <div>
+          <dt>Revenue lost to leaks</dt>
+          <dd class="v">₹10.8L</dd>
+          <dd class="d down">Estimated monthly</dd>
+        </div>
+        <div>
+          <dt>Fixes identified</dt>
+          <dd class="v">12</dd>
+          <dd class="d">8 quick wins, 4 structural</dd>
+        </div>
+      </dl>
+    </div>
   </header>
 
-  <!-- ============================================================
-       Funnel visualization
-       ============================================================ -->
-  <section class="funnel-strip" role="region" aria-label="Purchase funnel metrics">
-    <div class="funnel-stage">
-      <div class="funnel-stage-label">Visits</div>
-      <div class="funnel-stage-count">48,291</div>
-      <div class="funnel-stage-rate">—</div>
-    </div>
-    <div class="funnel-stage drop">
-      <div class="funnel-stage-label">Product Page</div>
-      <div class="funnel-stage-count">21,834</div>
-      <div class="funnel-stage-rate">−54.8%</div>
-    </div>
-    <div class="funnel-stage drop">
-      <div class="funnel-stage-label">Cart</div>
-      <div class="funnel-stage-count">8,912</div>
-      <div class="funnel-stage-rate">−59.2%</div>
-    </div>
-    <div class="funnel-stage">
-      <div class="funnel-stage-label">Checkout</div>
-      <div class="funnel-stage-count">2,069</div>
-      <div class="funnel-stage-rate">−76.8%</div>
-    </div>
-    <div class="funnel-stage">
-      <div class="funnel-stage-label">Purchase</div>
-      <div class="funnel-stage-count">651</div>
-      <div class="funnel-stage-rate">−68.5%</div>
-    </div>
-  </section>
-
-  <!-- ============================================================
-       Checkout screen
-       ============================================================ -->
-  <section class="checkout-frame">
-    <div class="checkout">
-
-      <!-- Form column -->
-      <div class="checkout-form">
-
-        <!-- Express pay row -->
-        <div class="express-pay">
-          <div class="express-pay-label">Express checkout</div>
-          <div class="express-pay-row">
-            <button class="pay-btn primary" type="button">
-              <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="2" y="4" width="14" height="10" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
-                <path d="M6 8H12M6 10.5H10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-              </svg>
-              Pay by UPI
-            </button>
-            <button class="pay-btn" type="button">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="2" y="3" width="12" height="10" rx="1" stroke="currentColor" stroke-width="1.5"/>
-                <path d="M2 6.5H14" stroke="currentColor" stroke-width="1.5"/>
-              </svg>
-              Wallets
-            </button>
-            <button class="pay-btn" type="button">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/>
-                <path d="M8 5V8.5L10 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-              </svg>
-              COD
-            </button>
-          </div>
-        </div>
-
-        <!-- Contact section -->
-        <div class="form-section">
-          <div class="form-section-header">
-            <h3 class="form-section-title">Contact information</h3>
-          </div>
-          <div class="field-group">
-            <label class="field-label" for="email">Email</label>
-            <input
-              type="email"
-              id="email"
-              class="field-input valid"
-              placeholder="you@example.com"
-              value="priya.sharma@example.com"
-            >
-            <div class="field-hint success">
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M3.5 7L6 9.5L10.5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-              We'll send order updates here
-            </div>
-          </div>
-          <div class="field-group">
-            <label class="field-label" for="phone">Phone</label>
-            <input
-              type="tel"
-              id="phone"
-              class="field-input valid"
-              placeholder="+91 98765 43210"
-              value="+91 98765 43210"
-            >
-            <div class="field-hint">For delivery coordination</div>
-          </div>
-        </div>
-
-        <!-- Shipping section -->
-        <details class="form-section" open>
-          <summary class="form-section-header">
-            <h3 class="form-section-title">Shipping address</h3>
-            <span class="form-section-toggle" aria-hidden="true">Collapse</span>
-          </summary>
-
-          <div class="field-group">
-            <label class="field-label" for="pincode">PIN code</label>
-            <div class="pincode-lookup">
-              <input
-                type="text"
-                id="pincode"
-                class="field-input valid"
-                placeholder="560001"
-                maxlength="6"
-                value="560001"
-              >
-              <div class="pincode-status">
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M8 1.5C5.5 1.5 3.5 3.5 3.5 6C3.5 9.5 8 14.5 8 14.5C8 14.5 12.5 9.5 12.5 6C12.5 3.5 10.5 1.5 8 1.5Z" stroke="currentColor" stroke-width="1.5"/>
-                  <circle cx="8" cy="6" r="1.5" fill="currentColor"/>
-                </svg>
-                Delivers by Sat, 27 Dec to Bengaluru
-              </div>
-            </div>
-          </div>
-
-          <div class="field-group">
-            <label class="field-label" for="address">Street address</label>
-            <input
-              type="text"
-              id="address"
-              class="field-input"
-              placeholder="House no, building, street"
-              value="127, Brigade Road"
-            >
-          </div>
-
-          <div class="field-row">
-            <div class="field-group">
-              <label class="field-label" for="city">City</label>
-              <input
-                type="text"
-                id="city"
-                class="field-input"
-                placeholder="City"
-                value="Bengaluru"
-              >
-            </div>
-            <div class="field-group">
-              <label class="field-label" for="state">State</label>
-              <input
-                type="text"
-                id="state"
-                class="field-input"
-                placeholder="State"
-                value="Karnataka"
-              >
-            </div>
-          </div>
-        </details>
-
-        <!-- Payment section (collapsed example) -->
-        <details class="form-section">
-          <summary class="form-section-header">
-            <h3 class="form-section-title">Payment method</h3>
-            <span class="form-section-toggle" aria-hidden="true">Expand</span>
-          </summary>
-          <div class="field-group">
-            <label class="field-label" for="card">Card number</label>
-            <input type="text" id="card" class="field-input" placeholder="1234 5678 9012 3456" inputmode="numeric">
-            <div class="field-hint">Visa, Mastercard, RuPay accepted</div>
-          </div>
-        </details>
-
+  <main class="wrap">
+    <section aria-labelledby="steps-h">
+      <div class="sec-head">
+        <h2 id="steps-h">The five steps — where buyers drop</h2>
+        <p class="sec-note">Each step leaks. The numbers below are drop-off rates between steps, not absolute conversion.</p>
       </div>
 
-      <!-- Order summary column -->
-      <aside class="order-summary">
-        <div class="summary-card">
-          <h3 class="summary-title">Order summary</h3>
+      <div class="checkout-steps">
+        <!-- Step 1: Cart -->
+        <article class="step">
+          <div class="step-num">01</div>
+          <h3 class="step-title">Cart Review</h3>
+          <p class="step-desc">Buyer reviews items, updates quantities, applies promo codes.</p>
+          <ul class="step-leaks">
+            <li class="critical">No persistent cart — refresh loses items (12% drop)</li>
+            <li class="critical">Promo code field above fold but no "apply" feedback (8% drop)</li>
+            <li>No estimated delivery date until shipping step</li>
+            <li>Cross-sell carousel pushes primary CTA below fold on mobile</li>
+          </ul>
+          <div class="step-fix"><strong>Quick win:</strong> Persist cart in localStorage, show delivery estimate by PIN code in cart, move cross-sell below CTA.</div>
+        </article>
 
-          <div class="line-items">
-            <div class="line-item">
-              <span class="line-item-label">Subtotal (2 items)</span>
-              <span class="line-item-value">₹2,998</span>
-            </div>
-            <div class="line-item savings">
-              <span class="line-item-label">Discount (SHYLE10)</span>
-              <span class="line-item-value">−₹299</span>
-            </div>
-            <div class="line-item">
-              <span class="line-item-label">Shipping</span>
-              <span class="line-item-value">₹0</span>
-            </div>
-            <div class="line-item total">
-              <span class="line-item-label">Total</span>
-              <span class="line-item-value">₹2,699</span>
-            </div>
-          </div>
+        <!-- Step 2: Contact -->
+        <article class="step critical">
+          <div class="step-num">02</div>
+          <h3 class="step-title">Contact Info</h3>
+          <p class="step-desc">Email and phone capture — the highest friction step.</p>
+          <ul class="step-leaks">
+            <li class="critical">Email + phone mandatory, no guest option (23% drop)</li>
+            <li class="critical">Phone field requires country code dropdown — 3 taps on mobile</li>
+            <li>No inline validation — errors only on submit</li>
+            <li>"Create account" checkbox checked by default, adds friction</li>
+          </ul>
+          <div class="step-fix"><strong>Quick win:</strong> Make phone optional, default to guest checkout, add inline validation, uncheck account creation.</div>
+        </article>
 
-          <div class="discount-chip">
-            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M7 1.5L8.5 5.5L12.5 7L8.5 8.5L7 12.5L5.5 8.5L1.5 7L5.5 5.5L7 1.5Z" fill="currentColor"/>
-            </svg>
-            SHYLE10 applied — Save ₹299
-          </div>
+        <!-- Step 3: Shipping -->
+        <article class="step">
+          <div class="step-num">03</div>
+          <h3 class="step-title">Shipping Address</h3>
+          <p class="step-desc">Address entry with PIN code serviceability check.</p>
+          <ul class="step-leaks">
+            <li class="critical">No PIN code autocomplete — 6-field manual entry (18% drop)</li>
+            <li>Serviceability check only after full address entered</li>
+            <li>No address save for returning customers</li>
+            <li>COD not shown as option until payment step</li>
+          </ul>
+          <div class="step-fix"><strong>Quick win:</strong> PIN code → auto-fill city/state, show COD availability early, save addresses to profile.</div>
+        </article>
 
-          <button class="place-order-btn" type="button">
-            Place order — ₹2,699
-          </button>
+        <!-- Step 4: Payment -->
+        <article class="step critical">
+          <div class="step-num">04</div>
+          <h3 class="step-title">Payment</h3>
+          <p class="step-desc">UPI, cards, wallets, COD — the decision point.</p>
+          <ul class="step-leaks">
+            <li class="critical">UPI intent flow breaks on 31% of Android devices (15% drop)</li>
+            <li class="critical">No saved payment methods — re-entry every time</li>
+            <li>Card form doesn't auto-detect type from first digits</li>
+            <li>COD surcharge shown as surprise at final step</li>
+          </ul>
+          <div class="step-fix"><strong>Structural:</strong> Implement UPI deep-links with fallback, tokenize cards, show COD fee in shipping step.</div>
+        </article>
 
-          <p class="trust-microcopy">
-            Secure checkout · 7-day returns · COD available
-          </p>
-        </div>
-      </aside>
+        <!-- Step 5: Review -->
+        <article class="step">
+          <div class="step-num">05</div>
+          <h3 class="step-title">Review & Place Order</h3>
+          <p class="step-desc">Final confirmation — but buyers still bail.</p>
+          <ul class="step-leaks">
+            <li class="critical">No order summary on mobile — scroll required to verify (9% drop)</li>
+            <li>Terms checkbox not pre-checked, tiny tap target</li>
+            <li>"Place order" button disabled until scroll to bottom</li>
+            <li>No loading state — double-submits cause support tickets</li>
+          </ul>
+          <div class="step-fix"><strong>Quick win:</strong> Sticky order summary on mobile, pre-check terms, enable button immediately, add loading spinner.</div>
+        </article>
+      </div>
 
-    </div>
-  </section>
+      <div class="summary-grid">
+        <article class="summary-card">
+          <h3>Biggest single leak</h3>
+          <div class="summary-metric">23%<small>%</small></div>
+          <p class="summary-label">Contact info step — mandatory phone + no guest checkout</p>
+        </article>
+        <article class="summary-card">
+          <h3>Fastest fix</h3>
+          <div class="summary-metric">4</div>
+          <p class="summary-label">Quick wins shippable this sprint (no backend changes)</p>
+        </article>
+        <article class="summary-card">
+          <h3>Revenue at stake</h3>
+          <div class="summary-metric">₹10.8L</div>
+          <p class="summary-label">Monthly — fixing top 3 leaks recovers ~60%</p>
+        </article>
+      </div>
+    </section>
 
-  <!-- ============================================================
-       Annotations: design decisions
-       ============================================================ -->
-  <section class="annotations">
-    <h2>Design decisions that moved the metric</h2>
-    <div class="annotation-grid">
+    <section aria-labelledby="findings-h">
+      <div class="sec-head">
+        <h2 id="findings-h">Prioritized findings table</h2>
+        <p class="sec-note">Sorted by revenue impact × ease of fix. Critical = blocks purchase; High = significant drop-off; Medium = UX friction.</p>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Step</th>
+            <th>Finding</th>
+            <th>Severity</th>
+            <th>Effort</th>
+            <th>Est. Recovery</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>Contact</td>
+            <td>Mandatory phone, no guest checkout</td>
+            <td><span class="badge critical">Critical</span></td>
+            <td>Low</td>
+            <td>+18% CVR</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Payment</td>
+            <td>UPI intent breaks on 31% Android</td>
+            <td><span class="badge critical">Critical</span></td>
+            <td>Medium</td>
+            <td>+12% CVR</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>Shipping</td>
+            <td>No PIN autocomplete — 6 manual fields</td>
+            <td><span class="badge high">High</span></td>
+            <td>Low</td>
+            <td>+8% CVR</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>Cart</td>
+            <td>Cart not persisted on refresh</td>
+            <td><span class="badge high">High</span></td>
+            <td>Low</td>
+            <td>+6% CVR</td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td>Review</td>
+            <td>No sticky summary on mobile</td>
+            <td><span class="badge high">High</span></td>
+            <td>Low</td>
+            <td>+5% CVR</td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td>Payment</td>
+            <td>No saved payment methods</td>
+            <td><span class="badge medium">Medium</span></td>
+            <td>High</td>
+            <td>+4% CVR</td>
+          </tr>
+          <tr>
+            <td>7</td>
+            <td>Contact</td>
+            <td>No inline validation</td>
+            <td><span class="badge medium">Medium</span></td>
+            <td>Low</td>
+            <td>+3% CVR</td>
+          </tr>
+          <tr>
+            <td>8</td>
+            <td>Shipping</td>
+            <td>COD availability shown too late</td>
+            <td><span class="badge medium">Medium</span></td>
+            <td>Low</td>
+            <td>+3% CVR</td>
+          </tr>
+          <tr>
+            <td>9</td>
+            <td>Review</td>
+            <td>Terms checkbox tiny, not pre-checked</td>
+            <td><span class="badge medium">Medium</span></td>
+            <td>Low</td>
+            <td>+2% CVR</td>
+          </tr>
+          <tr>
+            <td>10</td>
+            <td>Cart</td>
+            <td>Cross-sell pushes CTA below fold</td>
+            <td><span class="badge medium">Medium</span></td>
+            <td>Low</td>
+            <td>+2% CVR</td>
+          </tr>
+          <tr>
+            <td>11</td>
+            <td>Payment</td>
+            <td>Card type not auto-detected</td>
+            <td><span class="badge low">Low</span></td>
+            <td>Low</td>
+            <td>+1% CVR</td>
+          </tr>
+          <tr>
+            <td>12</td>
+            <td>Review</td>
+            <td>No loading state on submit</td>
+            <td><span class="badge low">Low</span></td>
+            <td>Low</td>
+            <td>Support reduction</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
 
-      <article class="annotation">
-        <div class="annotation-num">1</div>
-        <h3 class="annotation-title">Express pay above the fold</h3>
-        <p class="annotation-desc">UPI-first layout with Pay by UPI as the primary CTA. Indian buyers skip forms when they can scan and pay. This single change recovered 18% of mobile cart abandoners.</p>
-      </article>
-
-      <article class="annotation">
-        <div class="annotation-num">2</div>
-        <h3 class="annotation-title">Pin-code serviceability inline</h3>
-        <p class="annotation-desc">Instant delivery date lookup at pin-code entry. No more "we'll confirm later" friction. Reduces post-checkout cancellations by 34% and sets delivery expectations upfront.</p>
-      </article>
-
-      <article class="annotation">
-        <div class="annotation-num">3</div>
-        <h3 class="annotation-title">Savings line anchoring</h3>
-        <p class="annotation-desc">Discount called out in green before the total, not buried in a tooltip. Price anchoring makes the deal visible. A/B tested: visible discount line lifted checkout starts by 23%.</p>
-      </article>
-
-    </div>
-  </section>
-
-  <!-- ============================================================
-       Results strip
-       ============================================================ -->
-  <section class="results-strip">
-    <div class="results-metric">
-      <div class="results-metric-value">+92%</div>
-      <div class="results-metric-label">Checkout Initiation</div>
-    </div>
-    <div class="results-context">
-      <p><strong>Shyle (D2C skincare brand)</strong> saw checkout initiation jump from 12.1% to 23.2% of cart adds after shipping this flow. Mobile conversion was the bottleneck—89% of carts started on phone, but only 8% completed.</p>
-      <p style="margin-top: 12px;">The +92% shown above is a <strong>concept target</strong> based on production results from this case study. Actual lift varies by traffic mix, AOV, and baseline funnel performance. The funnel stages shown are illustrative.</p>
-    </div>
-  </section>
-
+    <footer>
+      <span>Checkout Leak Audit · Oriza Skin concept · all metrics are illustrative projections</span>
+      <span class="num">Designed &amp; built by Yash — CRO portfolio piece</span>
+    </footer>
+  </main>
 </div>
 
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <p class="cta">Want the fix spec for finding #2? Ask.</p>
+      <ul class="foot-links">
+        <li><a href="mailto:Yashsrivastava1602@gmail.com">Yashsrivastava1602@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/yash-srivastava1602/" rel="noopener">LinkedIn</a></li>
+      </ul>
+    </div>
+    <div class="colophon">
+      <span>&copy; 2026 Yash Srivastava</span>
+      <span>Concept work. Metrics are hypotheses until A/B tested — which is the point.</span>
+    </div>
+  </div>
+</footer>
 </body>
 </html>
