@@ -3,384 +3,700 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Sonai Chai Co. â€” single-estate Assam tea, hand-plucked and third-party lab tested. Free shipping over â‚¹499.">
-<title>Sonai Chai Co. â€” Single-estate Assam tea, lab-checked twice</title>
-<style>
-  /* Mobile optimization: disable complex animations on small screens */
-  @media (max-width: 720px) { * { animation: none !important; transition: none !important; } }
-  </style>
+<meta name="description" content="Sonai Chai Co. — single-estate Assam tea, hand-plucked and third-party lab tested. Free shipping over ₹499.">
+<title>Sonai Chai Co. — Single-estate Assam tea, lab-checked twice</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Instrument+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
-  :root{
-    /* Modern Gallery Chrome Design System */
-    --paper:#FAFAF7;            /* light paper background */
-    --ink:#0A0A09;              /* dark ink - primary text */
-    --accent:#C41E3A;           /* accent - highlights */
-    --accent-alt:#D8F24B;       /* accent alternate */
-    --muted:#6B5B5B;            /* muted text */
-    --neutral-light:#F2F2F2;    /* neutral light */
-    --neutral-medium:#737373;   /* neutral medium */
-    --neutral-dark:#333333;     /* neutral dark */
-    /* Typography - Instrument Serif for headings, Archivo for body */
-    --heading-font:"Instrument Serif", Georgia, serif;
-    --body-font:"Archivo", "Segoe UI", sans-serif;
-    /* Layout and spacing */
+  :root {
+    /* Gallery Design Tokens */
+    --paper: #FAF7F2;       /* warm off-white base */
+    --ink: #1A1612;         /* warm charcoal — primary text */
+    --ink-2: #4A443A;       /* secondary text */
+    --ink-3: #7D7569;       /* muted text */
+    --accent: #C8962E;      /* gallery gold — primary accent */
+    --accent-2: #B08226;    /* accent hover */
+    --accent-3: #E8D5B7;    /* accent light */
+    --accent-ink: #5C4617;  /* accent family text */
+    --surface: #FFFFFF;     /* card/paper surface */
+    --surface-2: #F2EEE5;   /* alt surface */
+    --line: #E0D9CC;        /* borders */
+    --line-2: #C9C0AF;      /* stronger borders */
+    --shadow: rgba(26,22,18,.08);
+    --shadow-strong: rgba(26,22,18,.18);
+
+    /* Typography */
+    --font-display: "Instrument Serif", Georgia, serif;
+    --font-body: "Archivo", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+    /* Spacing */
+    --space-xs: 0.375rem;
+    --space-sm: 0.75rem;
+    --space-md: 1.5rem;
+    --space-lg: 3rem;
+    --space-xl: 6rem;
     --pad: clamp(1.25rem, 4vw, 2.5rem);
-    --radius: 12px;
-    --radius-lg: 20px;
-    --radius-xl: 32px;
-    /* Animation timing */
-    --duration-normal: 0.3s;
-    --duration-slow: 0.6s;
+
+    /* Radius */
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+
+    /* Motion */
+    --duration-fast: 150ms;
+    --duration-normal: 300ms;
+    --duration-slow: 600ms;
     --easing: cubic-bezier(0.16, 1, 0.3, 1);
-  }
-  *,*::before,*::after{ box-sizing:border-box; margin:0; padding:0; }
-  html{ color-scheme: light; scroll-behavior:smooth; }
-  body{
-    font-family:var(--body-font); font-size:1rem; line-height:1.6;
-    color:var(--ink); background:var(--paper);
-    -webkit-font-smoothing:antialiased;
-  }
-  img,svg{ display:block; }
-  a{ color:inherit; }
-  h1,h2,h3{ font-family:var(--heading-font); font-weight:400; text-wrap:balance; }
-  ::selection{ background:var(--accent); color:var(--paper); }
-  :focus-visible{ outline:2px solid var(--accent); outline-offset:3px; border-radius:var(--radius); }
-  @media (prefers-reduced-motion: reduce){
-    *{ animation:none !important; transition:none !important; }
-  }
-  body::-webkit-scrollbar{ width:12px; }
-  body::-webkit-scrollbar-track{ background:var(--paper); }
-  body::-webkit-scrollbar-thumb{ background:var(--neutral-medium); border-radius:8px; border:3px solid var(--paper); }
+    --easing-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 
-  /* ---------- entrance animations ---------- */
-  @keyframes fadeUp{ from{ opacity:0; transform:translateY(24px); } to{ opacity:1; transform:translateY(0); } }
-  @keyframes fadeIn{ from{ opacity:0; } to{ opacity:1; } }
-  .section-entrance{ animation: fadeUp 0.7s cubic-bezier(0.16,1,0.3,1) forwards; opacity:0; }
-  .stagger-100{ animation: fadeUp 0.6s cubic-bezier(0.16,1,0.3,1) forwards; opacity:0; animation-delay: 100ms; }
-  .stagger-200{ animation: fadeUp 0.7s cubic-bezier(0.16,1,0.3,1) forwards; opacity:0; animation-delay: 200ms; }
-  .stagger-300{ animation: fadeUp 0.8s cubic-bezier(0.16,1,0.3,1) forwards; opacity:0; animation-delay: 300ms; }
-  .trust li{ animation: fadeUp 0.5s cubic-bezier(0.16,1,0.3,1) forwards; opacity:0; animation-delay: calc(var(--i) * 100ms); }
-
-  /* ---------- announcement ---------- */
-  .announce{
-    background:var(--ink); color:var(--paper);
-    text-align:center; font-size:.78rem; font-weight:600;
-    letter-spacing:.09em; text-transform:uppercase; padding:.55rem var(--pad);
-  }
-  .announce .sep{ opacity:.5; padding:0 .55em; }
-  .announce .dispatch{ opacity:.85; }
-
-  /* ---------- header ---------- */
-  .site-head{
-    background:var(--paper); color:var(--ink);
-    border-bottom:1px solid rgba(250,250,247,.2);
-  }
-  .head-in{
-    max-width:1240px; margin-inline:auto; padding:.95rem var(--pad);
-    display:flex; align-items:center; gap:2.2rem;
-  }
-  .logo{ display:flex; align-items:center; gap:.65rem; text-decoration:none; }
-  .logo svg{ width:30px; height:30px; color:var(--accent); }
-  .logo .word{ font-family:var(--heading-font); font-size:1.45rem; line-height:1; letter-spacing:.01em; }
-  .logo .word small{ display:block; font-family:var(--body-font); font-size:.58rem; font-weight:700; letter-spacing:.34em; text-transform:uppercase; color:var(--accent); margin-top:.3em; }
-  .site-nav{ display:flex; gap:1.7rem; margin-inline:auto; }
-  .site-nav a{
-    text-decoration:none; font-size:.92rem; font-weight:600; opacity:.85;
-    padding:.35rem 0; border-bottom:2px solid transparent;
-    transition:color .18s ease, border-color .18s ease;
-  }
-  .site-nav a:hover{ color:var(--accent); border-color:var(--accent); }
-  .head-utils{ display:flex; align-items:center; gap:.6rem; margin-left:auto; }
-  .icon-btn{
-    display:grid; place-items:center; width:42px; height:42px; border-radius:var(--radius);
-    background:none; border:1px solid var(--neutral-medium); color:var(--ink);
-    cursor:pointer;
-    transition:border-color .18s ease, color .18s ease, box-shadow .18s ease;
-  }
-  .icon-btn:hover{ border-color:var(--accent); color:var(--accent); box-shadow:0 0 0 2px rgba(196,30,58,.2); }
-  .icon-btn:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
-  .icon-btn svg{ width:21px; height:21px; }
-  .cart{ position:relative; }
-  .cart-count{
-    position:absolute; top:2px; right:0;
-    min-width:17px; height:17px; padding:0 4px; border-radius:9px;
-    background:var(--accent); color:var(--paper);
-    font-size:.66rem; font-weight:800; line-height:17px; text-align:center;
+    /* Layout */
+    --max-width: 1240px;
   }
 
-  /* ---------- hero ---------- */
-  .hero{ background:var(--paper); color:var(--ink); overflow:hidden; }
-  .hero-in{
-    max-width:1240px; margin-inline:auto; padding:clamp(3rem,7vw,5.5rem) var(--pad) clamp(3.5rem,7vw,5.5rem);
-    display:grid; grid-template-columns:1.05fr .95fr; gap:clamp(2rem,5vw,4.5rem); align-items:center;
-  }
-  .hero h1{
-    font-size:clamp(2.5rem, 4.6vw, 3.6rem); line-height:1.07; letter-spacing:-.015em;
-    max-width:15ch;
-    color:var(--ink);
-  }
-  .hero h1 em{ font-style:normal; color:var(--accent); }
-  .hero .lede{
-    margin-top:1.4rem; max-width:52ch; color:var(--muted); font-size:1.06rem;
-  }
-  .hero-cta{ display:flex; align-items:center; gap:1.4rem; flex-wrap:wrap; margin-top:2.2rem; }
-  .btn{
-    display:inline-flex; align-items:center; gap:.6rem;
-    background:var(--accent); color:var(--paper); text-decoration:none;
-    font-weight:800; font-size:1rem; letter-spacing:.01em;
-    padding:.95rem 1.7rem; border-radius:var(--radius); border:0; cursor:pointer;
-    box-shadow:0 4px 12px -4px rgba(196,30,58,.25);
-    transition:background .18s ease, transform .18s ease, box-shadow .18s ease;
-  }
-  .btn:hover{ background:var(--accent-alt); transform:translateY(-2px); box-shadow:0 6px 16px -4px rgba(216,242,75,.35); }
-  .btn svg{ width:17px; height:17px; }
-  .hero-note{ font-size:.85rem; color:var(--muted); max-width:26ch; }
-  .hero-visual{ position:relative; }
-  .hero-visual svg{ width:100%; height:auto; }
-  .steam path{ animation:steam 3.6s ease-in-out infinite; }
-  .steam path:nth-child(2){ animation-delay:1.2s; }
-  .steam path:nth-child(3){ animation-delay:2.3s; }
-  @keyframes steam{
-    0%,100%{ transform:translateY(0); opacity:.55; }
-    50%{ transform:translateY(-7px); opacity:.15; }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { color-scheme: light; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  body {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--ink);
+    background: var(--paper);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
 
-  /* ---------- trust strip ---------- */
-  .trust{ background:var(--ink); color:var(--paper); border-top:1px solid rgba(250,250,247,.2); }
-  .trust ul{
-    list-style:none; max-width:1240px; margin-inline:auto; padding:.4rem var(--pad) 1.6rem;
-    display:grid; grid-template-columns:repeat(3,1fr);
-  }
-  .trust li{ display:flex; align-items:center; gap:.9rem; padding:1rem 1.4rem; }
-  .trust li + li{ border-left:1px solid rgba(250,250,247,.2); }
-  .trust li:first-child{ padding-left:.2rem; }
-  .trust svg{ width:27px; height:27px; color:var(--accent-alt); flex:none; }
-  .trust b{ display:block; font-size:.95rem; font-weight:700; color:var(--paper); }
-  .trust span{ display:block; font-size:.83rem; color:rgba(250,250,247,.7); margin-top:.1rem; }
+  img, svg { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; cursor: pointer; background: none; border: 0; }
+  input { font: inherit; }
 
-  /* ---------- shared section chrome ---------- */
-  .section{ padding:clamp(3.5rem,7vw,5.5rem) var(--pad); }
-  .shell{ max-width:1240px; margin-inline:auto; }
-  .sec-head{
-    display:flex; align-items:flex-end; justify-content:space-between; gap:2rem;
-    margin-bottom:clamp(2rem,4vw,3rem);
-  }
-  .sec-head h2{ font-size:clamp(1.85rem,3vw,2.5rem); line-height:1.12; letter-spacing:-.01em; max-width:22ch; color:var(--ink); }
-  .sec-link{
-    display:inline-flex; align-items:center; gap:.45rem; flex:none;
-    font-weight:700; font-size:.93rem; text-decoration:none;
-    border-bottom:2px solid var(--accent); padding-bottom:.2rem;
-    color:var(--ink);
-    transition:color .18s ease, border-color .18s ease;
-  }
-  .sec-link svg{ width:15px; height:15px; transition:transform .18s ease; }
-  .sec-link:hover{ color:var(--accent-alt); }
-  .sec-link:hover svg{ transform:translateX(3px); }
+  h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 400; line-height: 1.15; text-wrap: balance; }
+  h1 { font-size: clamp(2.5rem, 5vw, 4rem); letter-spacing: -0.02em; }
+  h2 { font-size: clamp(1.75rem, 3.5vw, 2.5rem); letter-spacing: -0.01em; }
+  h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); letter-spacing: -0.005em; }
+  h4 { font-size: 1rem; letter-spacing: 0.02em; text-transform: uppercase; }
 
-  /* ---------- collections ---------- */
-  .collections{ background:var(--paper); }
-  .coll-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:1.1rem; }
-  .coll{
-    border-radius:var(--radius-lg); overflow:hidden; text-decoration:none;
-    transition:transform .22s ease, box-shadow .22s ease;
-    display:flex; flex-direction:column;
-    animation: fadeUp var(--duration-normal) var(--easing) forwards;
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  @keyframes fadeUp{ from{ opacity:0; transform:translateY(24px); } to{ opacity:1; transform:translateY(0); } }
-  .coll:hover{ transform:translateY(-4px); box-shadow:0 12px 20px -12px rgba(10,10,9,.2); }
-  .coll .fig{ padding:1.6rem 1.4rem .4rem; }
-  .coll .fig svg{ width:100%; height:auto; filter:drop-shadow(0 8px 12px rgba(10,10,9,.15)); transition:transform .22s ease; }
-  .coll:hover .fig svg{ transform:translateY(-3px) scale(1.02); }
-  .coll .meta{ padding:.9rem 1.4rem 1.35rem; margin-top:auto; }
-  .coll h3{ font-size:1.28rem; line-height:1.2; color:var(--ink); }
-  .coll .count{ display:block; font-size:.8rem; font-weight:600; letter-spacing:.05em; text-transform:uppercase; margin-top:.45rem; opacity:.75; color:var(--muted); }
-  .coll .go{ display:inline-flex; align-items:center; gap:.4rem; font-size:.88rem; font-weight:700; margin-top:.8rem; }
-  .coll .go svg{ width:14px; height:14px; transition:transform .18s ease; }
-  .coll:hover .go svg{ transform:translateX(3px); }
-  .c-gold{ background:var(--accent); color:var(--paper); }
-  .c-deep{ background:var(--accent-alt); color:var(--paper); }
-  .c-mist{ background:var(--neutral-light); color:var(--ink); }
-  .c-clay{ background:var(--neutral-medium); color:var(--paper); }
+  ::selection { background: var(--accent); color: var(--ink); }
 
-  /* ---------- bestsellers ---------- */
-  .best{ background:var(--neutral-light); }
-  .prod-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:1.1rem; }
-  .prod{
-    background:var(--paper); border:1px solid rgba(10,10,9,.1); border-radius:var(--radius-lg);
-    display:flex; flex-direction:column; overflow:hidden;
-    transition:transform .22s ease, box-shadow .22s ease;
-  }
-  .prod:hover{ transform:translateY(-4px); box-shadow:0 12px 20px -12px rgba(10,10,9,.2); }
-  .prod .badge{
-    position:absolute; top:.9rem; left:.9rem; z-index:1;
-    font-size:.68rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase;
-    padding:.3rem .6rem; border-radius:var(--radius);
-  }
-  .badge.best{ background:var(--accent); color:var(--paper); }
-  .badge.new{ background:var(--accent-alt); color:var(--paper); }
-  .badge.low{ background:var(--muted); color:var(--paper); }
-  .prod .fig{ position:relative; background:var(--neutral-light); padding:1.7rem 1rem 1.2rem; display:grid; place-items:center; }
-  .prod .fig svg{ width:min(58%,150px); height:auto; filter:drop-shadow(0 8px 12px rgba(10,10,9,.15)); transition:transform .22s ease; }
-  .prod:hover .fig svg{ transform:translateY(-4px); }
-  .prod .body{ padding:1.1rem 1.2rem 1.25rem; display:flex; flex-direction:column; gap:.5rem; flex:1; }
-  .prod h3{ font-size:1.22rem; line-height:1.2; color:var(--ink); }
-  .prod h3 a{ text-decoration:none; }
-  .prod h3 a:hover{ color:var(--accent-alt); }
-  .prod .desc{ font-size:.87rem; color:var(--muted); }
-  .rating{ display:flex; align-items:center; gap:.45rem; font-size:.82rem; font-weight:600; color:var(--muted); }
-  .stars{ display:inline-flex; gap:1px; color:var(--accent); }
-  .stars svg{ width:13px; height:13px; }
-  .stars .off{ opacity:.32; }
-  .price{ font-weight:800; font-size:1.05rem; margin-top:auto; color:var(--accent); }
-  .price s{ font-weight:500; font-size:.85rem; color:var(--muted); margin-left:.45rem; }
-  .add{
-    margin:0 1.2rem 1.25rem; display:inline-flex; align-items:center; justify-content:center; gap:.5rem;
-    background:transparent; border:1px solid var(--ink); color:var(--ink);
-    font-family:var(--body-font); font-weight:800; font-size:.9rem;
-    padding:.7rem 1rem; border-radius:var(--radius); cursor:pointer;
-    transition:background .18s ease, color .18s ease, border-color .18s ease;
-  }
-  .add svg{ width:14px; height:14px; }
-  .add:hover{ background:var(--accent); border-color:var(--accent); color:var(--paper); }
-
-  /* ---------- editorial ---------- */
-  .story{ background:var(--accent); color:var(--paper); }
-  .story-in{ display:grid; grid-template-columns:1fr 1fr; gap:clamp(2.5rem,5vw,4.5rem); align-items:center; }
-  .story h2{ font-size:clamp(1.9rem,3.1vw,2.6rem); line-height:1.12; letter-spacing:-.01em; max-width:20ch; color:var(--paper); }
-  .story p{ margin-top:1.15rem; color:rgba(250,250,247,.8); max-width:56ch; font-size:.99rem; }
-  .story p strong{ color:var(--paper); font-weight:700; }
-  .story .gcode{
-    margin-top:1.6rem; padding:1rem 1.2rem; border:1px dashed rgba(250,250,247,.3); border-radius:var(--radius-lg);
-    font-size:.88rem; color:rgba(250,250,247,.7);
-  }
-  .story .gcode b{ color:var(--accent-alt); font-weight:800; letter-spacing:.04em; }
-  .btn.ghost{
-    margin-top:1.9rem; background:transparent; color:var(--paper);
-    border:1px solid rgba(250,250,247,.3); box-shadow:none;
-  }
-  .btn.ghost:hover{ background:rgba(250,250,247,.1); color:var(--ink); transform:translateY(-1px); }
-  .story .scene svg{ width:100%; height:auto; border-radius:var(--radius-xl); }
-
-  /* ---------- reviews ---------- */
-  .reviews{ background:var(--paper); }
-  .rev-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:1.1rem; }
-  .rev{
-    background:var(--neutral-light); border:1px solid rgba(10,10,9,.1); border-radius:var(--radius-lg);
-    padding:1.6rem 1.5rem 1.5rem; display:flex; flex-direction:column; gap:.9rem;
-    box-shadow:0 1px 2px rgba(10,10,9,.05);
-  }
-  .rev .stars svg{ width:15px; height:15px; }
-  .rev blockquote{ font-size:.95rem; color:var(--ink); }
-  .rev footer{ margin-top:auto; font-size:.84rem; color:var(--muted); }
-  .rev footer b{ display:block; color:var(--ink); font-weight:700; font-size:.9rem; }
-  .rev footer .vb{ color:var(--accent-alt); font-weight:700; }
-
-  /* ---------- newsletter ---------- */
-  .news{ background:var(--accent); color:var(--paper); }
-  .news-in{ display:grid; grid-template-columns:1.1fr .9fr; gap:clamp(2rem,5vw,4rem); align-items:center; }
-  .news h2{ font-size:clamp(1.7rem,2.7vw,2.25rem); line-height:1.15; color:var(--paper); }
-  .news p{ margin-top:.9rem; color:rgba(250,250,247,.8); font-size:.94rem; max-width:46ch; }
-  .news form{ display:flex; flex-direction:column; gap:.7rem; }
-  .news label{ font-size:.85rem; font-weight:700; letter-spacing:.03em; color:var(--paper); }
-  .field{ display:flex; gap:.6rem; }
-  .field input{
-    flex:1; min-width:0; font-family:var(--body-font); font-size:.95rem;
-    padding:.9rem 1rem; border-radius:var(--radius); border:1px solid rgba(250,250,247,.3);
-    background:rgba(250,250,247,.07); color:var(--paper);
-  }
-  .field input::placeholder{ color:rgba(250,250,247,.6); }
-  .field input:focus-visible{ outline:2px solid var(--accent-alt); outline-offset:2px; }
-  .news .fine{ font-size:.78rem; color:rgba(250,250,247,.6); }
-
-  /* ---------- footer ---------- */
-  .site-foot{ background:var(--ink); color:var(--paper); border-top:1px solid rgba(250,250,247,.2); }
-  .foot-in{
-    max-width:1240px; margin-inline:auto; padding:clamp(2.8rem,5vw,4rem) var(--pad) 0;
-    display:grid; grid-template-columns:1.5fr 1fr 1fr 1fr; gap:2.5rem;
-  }
-  .foot-brand .logo .word{ font-size:1.3rem; color:var(--paper); }
-  .foot-brand p{ margin-top:1.1rem; font-size:.87rem; color:rgba(250,250,247,.6); max-width:34ch; }
-  .foot-brand address{ margin-top:1.1rem; font-style:normal; font-size:.83rem; color:rgba(250,250,247,.6); line-height:1.8; }
-  .foot-col h3{ font-family:var(--body-font); font-size:.78rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); margin-bottom:1.1rem; }
-  .foot-col ul{ list-style:none; display:grid; gap:.55rem; }
-  .foot-col a{ text-decoration:none; font-size:.9rem; color:rgba(250,250,247,.6); transition:color .15s ease; }
-  .foot-col a:hover{ color:var(--accent-alt); }
-  .foot-bar{
-    max-width:1240px; margin:2.8rem auto 0; padding:1.3rem var(--pad) 1.6rem;
-    border-top:1px solid rgba(250,250,247,.2);
-    display:flex; align-items:center; justify-content:space-between; gap:1.2rem; flex-wrap:wrap;
-    font-size:.78rem; color:rgba(250,250,247,.6);
-  }
-  .pays{ display:flex; gap:.45rem; list-style:none; }
-  .pays li{
-    border:1px solid rgba(245,237,220,.25); border-radius:var(--radius);
-    padding:.22rem .55rem; font-size:.68rem; font-weight:700; letter-spacing:.05em; color:rgba(250,250,247,.6);
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: var(--radius-sm);
   }
 
-  /* ---------- responsive ---------- */
-  @media (max-width: 980px){
-    .site-nav{ display:none; }
-    .hero-in{ grid-template-columns:1fr; }
-    .hero .copy{ max-width:34rem; }
-    .hero-visual{ max-width:30rem; }
-    .coll-grid{ grid-template-columns:repeat(2,1fr); }
-    .prod-grid{ grid-template-columns:repeat(2,1fr); }
-    .rev-grid{ grid-template-columns:1fr; }
-    .story-in, .news-in{ grid-template-columns:1fr; }
-    .foot-in{ grid-template-columns:1fr 1fr; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: var(--paper); }
+  ::-webkit-scrollbar-thumb { background: var(--line-2); border-radius: 5px; border: 3px solid var(--paper); }
+  ::-webkit-scrollbar-thumb:hover { background: var(--ink-3); }
+
+  /* Gallery Entrance Animations */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(32px); }
+    to { opacity: 1; transform: translateY(0); }
   }
-  @media (max-width: 640px){
-    .announce .dispatch, .announce .sep{ display:none; }
-    .trust ul{ grid-template-columns:1fr; padding-bottom:1.2rem; }
-    .trust li{ padding:.85rem .2rem; }
-    .trust li + li{ border-left:0; border-top:1px solid rgba(250,250,247,.2); }
-    .coll-grid, .prod-grid{ grid-template-columns:1fr; }
-    .sec-head{ flex-direction:column; align-items:flex-start; gap:1rem; }
-    .field{ flex-direction:column; }
-    .foot-in{ grid-template-columns:1fr; gap:2rem; }
-    .hero-cta .btn{ width:100%; justify-content:center; }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
   }
-  @media (max-width: 720px){ * { animation: none !important; transition: none !important; } }
-  @media (prefers-reduced-motion: reduce){
-    html{ scroll-behavior:auto; }
-    *,*::before,*::after{ animation:none !important; transition:none !important; }
+  @keyframes slideInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal { opacity: 0; animation: fadeInUp var(--duration-slow) var(--easing) forwards; }
+  .reveal-fade { opacity: 0; animation: fadeIn var(--duration-slow) var(--easing) forwards; }
+  .reveal-slide { opacity: 0; animation: slideInUp var(--duration-normal) var(--easing) forwards; }
+  .stagger-1 { animation-delay: 60ms; }
+  .stagger-2 { animation-delay: 120ms; }
+  .stagger-3 { animation-delay: 180ms; }
+  .stagger-4 { animation-delay: 240ms; }
+  .stagger-5 { animation-delay: 300ms; }
+  .stagger-6 { animation-delay: 360ms; }
+  .stagger-7 { animation-delay: 420ms; }
+  .stagger-8 { animation-delay: 480ms; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal, .reveal-fade, .reveal-slide,
+    .stagger-1, .stagger-2, .stagger-3, .stagger-4,
+    .stagger-5, .stagger-6, .stagger-7, .stagger-8 {
+      animation: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  /* Layout Helpers */
+  .container { max-width: var(--max-width); margin-inline: auto; padding-inline: var(--pad); }
+  .section { padding-block: var(--space-xl); }
+  .section-sm { padding-block: var(--space-lg); }
+
+  .section-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-md);
+    margin-bottom: var(--space-lg);
+    flex-wrap: wrap;
+  }
+
+  .section-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 600;
+    font-size: 0.875rem;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+    border-bottom: 2px solid transparent;
+    padding-bottom: 0.125rem;
+    transition: color var(--duration-fast) var(--easing), border-color var(--duration-fast) var(--easing);
+  }
+  .section-link:hover { color: var(--accent); border-color: var(--accent); }
+  .section-link svg { width: 16px; height: 16px; transition: transform var(--duration-fast) var(--easing); }
+  .section-link:hover svg { transform: translateX(4px); }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    letter-spacing: 0.01em;
+    padding: 1rem 1.75rem;
+    border-radius: var(--radius-md);
+    transition: background var(--duration-fast) var(--easing),
+                color var(--duration-fast) var(--easing),
+                transform var(--duration-fast) var(--easing),
+                box-shadow var(--duration-fast) var(--easing),
+                border-color var(--duration-fast) var(--easing);
+  }
+  .btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+  .btn-primary {
+    background: var(--ink);
+    color: var(--paper);
+    box-shadow: 0 4px 20px -4px var(--shadow-strong);
+  }
+  .btn-primary:hover { background: var(--accent); color: var(--ink); transform: translateY(-2px); box-shadow: 0 8px 28px -6px var(--shadow-strong); }
+  .btn-secondary {
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--line);
+  }
+  .btn-secondary:hover { background: var(--accent); color: var(--paper); border-color: var(--ink); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--ink);
+  }
+  .btn-ghost:hover { background: var(--ink); color: var(--paper); }
+  .btn-accent {
+    background: var(--accent);
+    color: var(--ink);
+    box-shadow: 0 4px 20px -4px rgba(200,150,46,.4);
+  }
+  .btn-accent:hover { background: var(--accent-2); transform: translateY(-2px); box-shadow: 0 8px 28px -6px rgba(200,150,46,.5); }
+
+  /* Cards */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: transform var(--duration-normal) var(--easing),
+                box-shadow var(--duration-normal) var(--easing),
+                border-color var(--duration-normal) var(--easing);
+  }
+  .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 48px -12px var(--shadow-strong);
+    border-color: var(--line-2);
+  }
+  .card-interactive { text-decoration: none; }
+
+  /* Grids */
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+  .grid-1 { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+
+  /* Badge */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.625rem;
+    border-radius: 999px;
+    line-height: 1;
+  }
+  .badge-gold { background: var(--accent); color: var(--ink); }
+  .badge-ink { background: var(--ink); color: var(--accent); }
+  .badge-teal { background: #2D6B5E; color: var(--paper); }
+  .badge-terracotta { background: #B85D2E; color: var(--paper); }
+
+  /* Rating stars */
+  .stars { display: inline-flex; gap: 2px; color: var(--accent); }
+  .stars svg { width: 14px; height: 14px; }
+  .stars .off { opacity: 0.25; }
+
+  /* Icon button */
+  .icon-btn {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-md);
+    color: var(--ink);
+    transition: background var(--duration-fast) var(--easing);
+  }
+  .icon-btn:hover { background: var(--surface-2); }
+  .icon-btn svg { width: 22px; height: 22px; }
+
+  /* ======================= COMPONENTS ======================= */
+
+  /* Announcement Bar */
+  .announce {
+    background: var(--ink);
+    color: var(--paper);
+    text-align: center;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.625rem var(--pad);
+  }
+  .announce .sep { opacity: 0.4; padding: 0 0.75rem; }
+  .announce .dispatch { opacity: 0.8; }
+
+  /* Header */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    height: 72px;
+  }
+  .header-inner {
+    max-width: var(--max-width);
+    margin-inline: auto;
+    padding-inline: var(--pad);
+    height: 100%;
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-shrink: 0;
+  }
+  .logo svg { width: 32px; height: 32px; color: var(--accent); }
+  .logo .word { font-family: var(--font-display); font-size: 1.375rem; line-height: 1; letter-spacing: -0.01em; }
+  .logo .word small {
+    display: block;
+    font-family: var(--font-body);
+    font-size: 0.5625rem;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-top: 0.25em;
+  }
+
+  .site-nav { display: flex; gap: 2rem; margin-inline: auto; }
+  .site-nav a {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--ink-2);
+    padding: 0.375rem 0;
+    border-bottom: 2px solid transparent;
+    transition: color var(--duration-fast) var(--easing), border-color var(--duration-fast) var(--easing);
+  }
+  .site-nav a:hover { color: var(--ink); border-color: var(--accent); }
+
+  .header-utils { display: flex; align-items: center; gap: 0.5rem; margin-left: auto; flex-shrink: 0; }
+  .cart { position: relative; }
+  .cart-count {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 9px;
+    background: var(--accent);
+    color: var(--ink);
+    font-size: 0.625rem;
+    font-weight: 800;
+    line-height: 18px;
+    text-align: center;
+  }
+
+  /* Hero */
+  .hero {
+    background: var(--ink);
+    color: var(--paper);
+    overflow: hidden;
+  }
+  .hero-inner {
+    max-width: var(--max-width);
+    margin-inline: auto;
+    padding: clamp(4rem, 8vw, 7rem) var(--pad);
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: center;
+  }
+  .hero h1 { max-width: 16ch; letter-spacing: -0.025em; }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero .lede {
+    margin-top: 1.5rem;
+    max-width: 55ch;
+    color: rgba(250,247,242,.7);
+    font-size: 1.0625rem;
+    line-height: 1.7;
+  }
+  .hero-cta { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin-top: 2.25rem; }
+  .hero-note {
+    font-size: 0.8125rem;
+    color: rgba(250,247,242,.5);
+    max-width: 28ch;
+  }
+  .hero-visual { position: relative; }
+  .hero-visual svg { width: 100%; height: auto; }
+  .steam path {
+    animation: steam 4s ease-in-out infinite;
+    transform-origin: center;
+  }
+  .steam path:nth-child(2) { animation-delay: 1.3s; }
+  .steam path:nth-child(3) { animation-delay: 2.6s; }
+  @keyframes steam {
+    0%, 100% { transform: translateY(0); opacity: 0.5; }
+    50% { transform: translateY(-10px); opacity: 0.15; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .steam path { animation: none !important; opacity: 0.4; }
+  }
+
+  /* Trust Strip */
+  .trust {
+    background: var(--ink);
+    color: var(--paper);
+    border-top: 1px solid rgba(250,247,242,.08);
+    padding-block: var(--space-md);
+  }
+  .trust-list {
+    max-width: var(--max-width);
+    margin-inline: auto;
+    padding-inline: var(--pad);
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+  .trust-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+  }
+  .trust-item + .trust-item { border-left: 1px solid rgba(250,247,242,.08); }
+  .trust-item svg { width: 28px; height: 28px; color: var(--accent); flex-shrink: 0; margin-top: 2px; }
+  .trust-item b { display: block; font-size: 0.9375rem; font-weight: 700; font-family: var(--font-body); }
+  .trust-item span { display: block; font-size: 0.8125rem; color: rgba(250,247,242,.55); margin-top: 0.25rem; line-height: 1.5; }
+
+  /* Collections */
+  .collections { background: var(--paper); }
+  .collection-card {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 2px 8px var(--shadow);
+  }
+  .collection-card .fig { padding: 1.75rem 1.5rem 0.5rem; }
+  .collection-card .fig svg { width: 100%; height: auto; filter: drop-shadow(0 12px 24px rgba(26,22,18,.15)); transition: transform var(--duration-normal) var(--easing); }
+  .collection-card:hover .fig svg { transform: translateY(-4px) scale(1.02); }
+  .collection-card .meta { padding: 1rem 1.5rem 1.5rem; margin-top: auto; }
+  .collection-card h3 { font-size: 1.25rem; line-height: 1.2; }
+  .collection-card .count {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-top: 0.5rem;
+  }
+  .collection-card .go {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    margin-top: 0.875rem;
+    color: var(--ink-2);
+    transition: color var(--duration-fast) var(--easing);
+  }
+  .collection-card .go svg { width: 14px; height: 14px; transition: transform var(--duration-fast) var(--easing); }
+  .collection-card:hover .go { color: var(--accent); }
+  .collection-card:hover .go svg { transform: translateX(3px); }
+
+  .coll-gold { background: linear-gradient(135deg, var(--accent) 0%, #E8C47A 100%); color: var(--ink); }
+  .coll-teal { background: linear-gradient(135deg, #2D6B5E 0%, #3A8F7A 100%); color: var(--paper); }
+  .coll-cream { background: var(--surface-2); color: var(--ink); }
+  .coll-terracotta { background: linear-gradient(135deg, #B85D2E 0%, #D47A3E 100%); color: var(--paper); }
+
+  /* Products / Bestsellers */
+  .bestsellers { background: var(--surface-2); }
+  .product-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .product-card .fig {
+    position: relative;
+    background: var(--surface-2);
+    padding: 2rem 1.5rem 1.5rem;
+    display: grid;
+    place-items: center;
+  }
+  .product-card .badge { position: absolute; top: 1rem; left: 1rem; z-index: 1; }
+  .product-card .fig svg { width: min(60%, 160px); height: auto; filter: drop-shadow(0 16px 24px rgba(26,22,18,.15)); transition: transform var(--duration-normal) var(--easing); }
+  .product-card:hover .fig svg { transform: translateY(-6px); }
+  .product-card .body { padding: 1.25rem 1.5rem 1.5rem; display: flex; flex-direction: column; gap: 0.625rem; flex: 1; }
+  .product-card h3 { font-size: 1.1875rem; line-height: 1.25; }
+  .product-card h3 a:hover { color: var(--accent); }
+  .product-card .desc { font-size: 0.875rem; color: var(--ink-2); line-height: 1.6; }
+  .rating { display: flex; align-items: center; gap: 0.5rem; font-size: 0.8125rem; font-weight: 600; color: var(--ink-2); }
+  .price { font-weight: 700; font-size: 1.0625rem; margin-top: auto; }
+  .price s { font-weight: 500; font-size: 0.875rem; color: var(--ink-3); margin-left: 0.5rem; }
+  .add-btn {
+    margin: 0 1.5rem 1.5rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: transparent;
+    border: 1.5px solid var(--ink);
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 0.875rem;
+    padding: 0.75rem 1.25rem;
+    border-radius: var(--radius-md);
+    transition: background var(--duration-fast) var(--easing), color var(--duration-fast) var(--easing), border-color var(--duration-fast) var(--easing);
+  }
+  .add-btn svg { width: 15px; height: 15px; }
+  .add-btn:hover { background: var(--accent); border-color: var(--accent); color: var(--ink); }
+
+  /* Editorial / Story */
+  .story { background: var(--ink); color: var(--paper); }
+  .story-inner { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 5vw, 5rem); align-items: center; }
+  .story h2 { max-width: 22ch; letter-spacing: -0.015em; }
+  .story p { margin-top: 1.25rem; color: rgba(250,247,242,.65); max-width: 58ch; font-size: 1rem; line-height: 1.75; }
+  .story p strong { color: var(--paper); font-weight: 700; }
+  .story .garden-code {
+    margin-top: 1.75rem;
+    padding: 1.125rem 1.5rem;
+    border: 1px dashed rgba(250,247,242,.25);
+    border-radius: var(--radius-md);
+    font-size: 0.875rem;
+    color: rgba(250,247,242,.85);
+    background: rgba(250,247,242,.03);
+  }
+  .story .garden-code b { color: var(--accent); font-weight: 700; letter-spacing: 0.03em; }
+  .btn-ghost-light {
+    margin-top: 2rem;
+    background: transparent;
+    color: var(--paper);
+    border: 1.5px solid var(--paper);
+    box-shadow: none;
+  }
+  .btn-ghost-light:hover { background: var(--paper); color: var(--ink); transform: translateY(-2px); }
+  .story .scene svg { width: 100%; height: auto; border-radius: var(--radius-lg); }
+
+  /* Reviews */
+  .reviews { background: var(--paper); }
+  .review-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 1.75rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    box-shadow: 0 2px 8px var(--shadow);
+  }
+  .review-card .stars { margin-bottom: 0.25rem; }
+  .review-card .stars svg { width: 16px; height: 16px; }
+  .review-card blockquote { font-size: 0.9375rem; color: var(--ink); line-height: 1.7; font-style: normal; }
+  .review-card footer { margin-top: auto; font-size: 0.8125rem; color: var(--ink-3); line-height: 1.6; }
+  .review-card footer b { display: block; color: var(--ink); font-weight: 700; font-size: 0.875rem; margin-bottom: 0.125rem; }
+  .review-card footer .vb { color: #2D6B5E; font-weight: 700; }
+
+  /* Newsletter */
+  .newsletter { background: #1A2F24; color: var(--paper); }
+  .newsletter-inner { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+  .newsletter h2 { font-size: clamp(1.625rem, 3vw, 2.25rem); line-height: 1.2; }
+  .newsletter p { margin-top: 1rem; color: rgba(250,247,242,.6); max-width: 48ch; font-size: 0.9375rem; }
+  .newsletter form { display: flex; flex-direction: column; gap: 0.75rem; }
+  .newsletter label { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: rgba(250,247,242,.7); }
+  .field { display: flex; gap: 0.75rem; }
+  .field input {
+    flex: 1;
+    min-width: 0;
+    font-size: 0.9375rem;
+    padding: 1rem 1.25rem;
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(250,247,242,.2);
+    background: rgba(250,247,242,.05);
+    color: var(--paper);
+  }
+  .field input::placeholder { color: rgba(250,247,242,.35); }
+  .field input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-color: var(--accent); }
+  .newsletter .fine { font-size: 0.75rem; color: rgba(250,247,242,.4); }
+
+  /* Footer */
+  .site-footer { background: var(--ink); color: var(--paper); border-top: 1px solid rgba(250,247,242,.08); }
+  .footer-inner {
+    max-width: var(--max-width);
+    margin-inline: auto;
+    padding: clamp(3rem, 6vw, 5rem) var(--pad) 0;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 3rem;
+  }
+  .foot-brand .logo .word { font-size: 1.25rem; }
+  .foot-brand p { margin-top: 1.25rem; font-size: 0.875rem; color: rgba(250,247,242,.55); max-width: 36ch; line-height: 1.7; }
+  .foot-brand address { margin-top: 1.25rem; font-style: normal; font-size: 0.8125rem; color: rgba(250,247,242,.55); line-height: 1.8; }
+  .foot-col h3 {
+    font-family: var(--font-body);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.25rem;
+  }
+  .foot-col ul { list-style: none; display: grid; gap: 0.625rem; }
+  .foot-col a { font-size: 0.875rem; color: rgba(250,247,242,.65); transition: color var(--duration-fast) var(--easing); }
+  .foot-col a:hover { color: var(--accent); }
+  .footer-bar {
+    max-width: var(--max-width);
+    margin: 2.5rem auto 0;
+    padding: 1.25rem var(--pad) 1.5rem;
+    border-top: 1px solid rgba(250,247,242,.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+    font-size: 0.75rem;
+    color: rgba(250,247,242,.4);
+  }
+  .pays { display: flex; gap: 0.5rem; list-style: none; }
+  .pays li {
+    border: 1px solid rgba(250,247,242,.15);
+    border-radius: var(--radius-sm);
+    padding: 0.1875rem 0.625rem;
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: rgba(250,247,242,.55);
+  }
+
+  /* ======================= RESPONSIVE ======================= */
+  @media (max-width: 1024px) {
+    .site-nav { display: none; }
+    .hero-inner { grid-template-columns: 1fr; gap: 3rem; text-align: center; }
+    .hero .copy { max-width: 40rem; margin-inline: auto; }
+    .hero-cta { justify-content: center; }
+    .hero-visual { max-width: 36rem; margin-inline: auto; }
+    .trust-list { grid-template-columns: 1fr; gap: 0.5rem; }
+    .trust-item { padding: 0.875rem 0.5rem; }
+    .trust-item + .trust-item { border-left: 0; border-top: 1px solid rgba(250,247,242,.08); }
+    .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    .grid-3 { grid-template-columns: repeat(2, 1fr); }
+    .story-inner, .newsletter-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .story .copy { text-align: center; }
+    .story p { margin-inline: auto; }
+    .footer-inner { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+  }
+
+  @media (max-width: 640px) {
+    .announce .dispatch, .announce .sep { display: none; }
+    .hero-inner { padding-block: clamp(3rem, 10vw, 4.5rem); }
+    .hero h1 { max-width: none; }
+    .hero .lede { max-width: none; }
+    .hero-note { max-width: none; }
+    .hero-cta .btn { width: 100%; }
+    .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+    .section-head { flex-direction: column; align-items: flex-start; gap: 1rem; }
+    .field { flex-direction: column; }
+    .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
+    .footer-bar { flex-direction: column; align-items: flex-start; text-align: left; }
+    .pays { width: 100%; flex-wrap: wrap; }
+  }
+
+  @media (max-width: 480px) {
+    :root { --pad: 1rem; }
+    .btn { padding: 0.875rem 1.25rem; font-size: 0.875rem; }
+    .collection-card .fig, .product-card .fig { padding: 1.5rem 1rem 0.5rem; }
+    .collection-card .meta, .product-card .body { padding: 1rem 1rem 1.25rem; }
+    .add-btn { margin: 0 1rem 1rem; padding: 0.625rem 1rem; }
   }
 </style>
 </head>
 <body>
 
-<!-- star symbol -->
+<!-- Star Symbol -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="ic-star" viewBox="0 0 24 24">
     <path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z" fill="currentColor"/>
   </symbol>
 </svg>
 
-<div class="announce">
-  Free shipping over â‚¹499<span class="sep">Â·</span><span class="dispatch">Dispatched within 24 hours from Guwahati</span>
+<!-- Announcement Bar -->
+<div class="announce" role="status" aria-live="polite">
+  Free shipping over ₹499<span class="sep" aria-hidden="true">·</span><span class="dispatch">Dispatched within 24 hours from Guwahati</span>
 </div>
 
-<header class="site-head">
-  <div class="head-in">
-    <a class="logo" href="#" aria-label="Sonai Chai Co. â€” home">
+<!-- Header -->
+<header class="site-header" role="banner">
+  <div class="header-inner">
+    <a class="logo" href="#" aria-label="Sonai Chai Co. — home">
       <svg viewBox="0 0 32 32" aria-hidden="true">
         <path d="M6 26C6 13 15 5 27 5c0 12-8 21-21 21z" fill="currentColor"/>
-        <path d="M9 23C13 17 18 12 24 8" stroke="#221C15" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+        <path d="M9 23C13 17 18 12 24 8" stroke="#1A1612" stroke-width="1.6" fill="none" stroke-linecap="round"/>
       </svg>
       <span class="word">Sonai<small>Chai Co.</small></span>
     </a>
-    <nav class="site-nav" aria-label="Primary">
+    <nav class="site-nav" aria-label="Primary navigation">
       <a href="#collections">Shop</a>
       <a href="#collections">Collections</a>
       <a href="#story">Our Story</a>
       <a href="#reviews">Reviews</a>
     </nav>
-    <div class="head-utils">
+    <div class="header-utils">
       <button class="icon-btn" type="button" aria-label="Search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
           <circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/>
@@ -400,63 +716,63 @@
 <main>
 
   <!-- HERO -->
-  <section class="hero section-entrance" aria-labelledby="hero-h">
-    <div class="hero-in">
+  <section class="hero" aria-labelledby="hero-heading">
+    <div class="hero-inner">
       <div class="copy">
-        <h1 id="hero-h">Assam tea with its <em>garden on the label.</em></h1>
-        <p class="lede">Single-estate leaves from the Dihing valley, hand-plucked, rolled and dried at our own factory â€” then tested twice by independent labs for purity and pesticide load. What reaches your kettle is exactly what the garden grew.</p>
-        <div class="hero-cta">
-          <a class="btn" href="#best">
+        <h1 id="hero-heading" class="reveal">Assam tea with its <em>garden on the label.</em></h1>
+        <p class="lede reveal stagger-1">Single-estate leaves from the Dihing valley, hand-plucked, rolled and dried at our own factory — then tested twice by independent labs for purity and pesticide load. What reaches your kettle is exactly what the garden grew.</p>
+        <div class="hero-cta reveal stagger-2">
+          <a class="btn btn-accent" href="#bestsellers">
             Shop bestsellers
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
           </a>
-          <p class="hero-note">Tins from â‚¹299. Free shipping over â‚¹499. Love it or it's on us.</p>
+          <p class="hero-note">Tins from ₹299. Free shipping over ₹499. Love it or it's on us.</p>
         </div>
       </div>
-      <div class="hero-visual">
+      <div class="hero-visual reveal stagger-3">
         <svg viewBox="0 0 520 460" aria-hidden="true">
           <!-- ground shadow -->
-          <ellipse cx="270" cy="408" rx="205" ry="20" fill="#1A1510"/>
+          <ellipse cx="270" cy="408" rx="205" ry="20" fill="#120E0B"/>
           <!-- botanical sprig, right -->
-          <g stroke="#4E6B52" stroke-width="2.5" fill="none" stroke-linecap="round">
+          <g stroke="#3D5A45" stroke-width="2.5" fill="none" stroke-linecap="round">
             <path d="M436 398C424 330 430 262 458 208"/>
-            <path d="M441 340c-16-4-26-16-28-32 16 2 27 14 28 32z" fill="#3E5A43" stroke="none"/>
-            <path d="M436 288c16-6 24-18 24-34-16 4-25 16-24 34z" fill="#3E5A43" stroke="none"/>
-            <path d="M444 240c-14-6-22-17-22-32 14 4 22 16 22 32z" fill="#4E6B52" stroke="none"/>
+            <path d="M441 340c-16-4-26-16-28-32 16 2 27 14 28 32z" fill="#34523C" stroke="none"/>
+            <path d="M436 288c16-6 24-18 24-34-16 4-25 16-24 34z" fill="#34523C" stroke="none"/>
+            <path d="M444 240c-14-6-22-17-22-32 14 4 22 16 22 32z" fill="#3D5A45" stroke="none"/>
           </g>
           <!-- botanical sprig, left -->
-          <g stroke="#4E6B52" stroke-width="2.5" fill="none" stroke-linecap="round">
+          <g stroke="#3D5A45" stroke-width="2.5" fill="none" stroke-linecap="round">
             <path d="M84 400C74 344 80 292 104 250"/>
-            <path d="M82 352c-14-4-22-14-24-28 14 2 23 12 24 28z" fill="#3E5A43" stroke="none"/>
-            <path d="M88 306c13-5 20-15 20-28-13 3-20 13-20 28z" fill="#3E5A43" stroke="none"/>
+            <path d="M82 352c-14-4-22-14-24-28 14 2 23 12 24 28z" fill="#34523C" stroke="none"/>
+            <path d="M88 306c13-5 20-15 20-28-13 3-20 13-20 28z" fill="#34523C" stroke="none"/>
           </g>
           <!-- teapot -->
           <g>
-            <path d="M148 258C112 262 96 292 100 318" stroke="#33291F" stroke-width="15" fill="none" stroke-linecap="round"/>
-            <path d="M300 262c30 4 44 26 40 52" stroke="#33291F" stroke-width="13" fill="none" stroke-linecap="round"/>
-            <ellipse cx="222" cy="322" rx="92" ry="72" fill="#33291F"/>
-            <rect x="196" y="230" width="52" height="26" rx="8" fill="#33291F"/>
-            <circle cx="222" cy="224" r="9" fill="#E0A62B"/>
-            <path d="M136 300c14 34 48 52 86 54" stroke="#E0A62B" stroke-width="5" fill="none" stroke-linecap="round" opacity=".9"/>
-            <path d="M170 268c-14 10-22 26-23 42" stroke="#4A3B2C" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <path d="M148 258C112 262 96 292 100 318" stroke="#261E16" stroke-width="15" fill="none" stroke-linecap="round"/>
+            <path d="M300 262c30 4 44 26 40 52" stroke="#261E16" stroke-width="13" fill="none" stroke-linecap="round"/>
+            <ellipse cx="222" cy="322" rx="92" ry="72" fill="#261E16"/>
+            <rect x="196" y="230" width="52" height="26" rx="8" fill="#261E16"/>
+            <circle cx="222" cy="224" r="9" fill="#C8962E"/>
+            <path d="M136 300c14 34 48 52 86 54" stroke="#C8962E" stroke-width="5" fill="none" stroke-linecap="round" opacity=".9"/>
+            <path d="M170 268c-14 10-22 26-23 42" stroke="#3A2F22" stroke-width="6" fill="none" stroke-linecap="round"/>
           </g>
           <!-- glass cup -->
           <g>
-            <path d="M330 300h104l-10 74a16 16 0 0 1-16 14h-52a16 16 0 0 1-16-14l-10-74z" fill="rgba(245,237,220,.08)" stroke="rgba(245,237,220,.5)" stroke-width="3"/>
-            <path d="M336 322h92l-7 50a14 14 0 0 1-14 12h-50a14 14 0 0 1-14-12l-7-50z" fill="#B4581E"/>
-            <ellipse cx="382" cy="323" rx="45" ry="6" fill="#D97B2F"/>
-            <path d="M434 316c22 2 26 30 4 40" stroke="rgba(245,237,220,.5)" stroke-width="3" fill="none"/>
+            <path d="M330 300h104l-10 74a16 16 0 0 1-16 14h-52a16 16 0 0 1-16-14l-10-74z" fill="rgba(250,247,242,.08)" stroke="rgba(250,247,242,.5)" stroke-width="3"/>
+            <path d="M336 322h92l-7 50a14 14 0 0 1-14 12h-50a14 14 0 0 1-14-12l-7-50z" fill="#A04E1A"/>
+            <ellipse cx="382" cy="323" rx="45" ry="6" fill="#C46E2A"/>
+            <path d="M434 316c22 2 26 30 4 40" stroke="rgba(250,247,242,.5)" stroke-width="3" fill="none"/>
           </g>
           <!-- steam -->
-          <g class="steam" stroke="rgba(245,237,220,.6)" stroke-width="4" fill="none" stroke-linecap="round">
+          <g class="steam" stroke="rgba(250,247,242,.6)" stroke-width="4" fill="none" stroke-linecap="round">
             <path d="M362 288c-8-14 8-22 0-38"/>
             <path d="M384 282c-8-14 8-22 0-38"/>
             <path d="M406 288c-8-14 8-22 0-38"/>
           </g>
           <!-- loose leaves -->
-          <g fill="#4E6B52">
+          <g fill="#3D5A45">
             <path d="M150 402c10-12 26-12 34 0-10 10-24 10-34 0z"/>
-            <path d="M196 414c8-10 22-10 29 0-9 9-21 9-29 0z" fill="#3E5A43"/>
+            <path d="M196 414c8-10 22-10 29 0-9 9-21 9-29 0z" fill="#34523C"/>
             <path d="M300 416c9-11 24-11 31 0-9 9-22 9-31 0z"/>
           </g>
         </svg>
@@ -466,20 +782,20 @@
 
   <!-- TRUST STRIP -->
   <section class="trust" aria-label="Why people trust Sonai">
-    <ul>
-      <li style="--i:0">
+    <ul class="trust-list">
+      <li class="trust-item reveal">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M10 3v6L4.8 18a2 2 0 0 0 1.8 3h10.8a2 2 0 0 0 1.8-3L14 9V3"/><path d="M8.5 3h7"/><path d="M7.5 15h9"/>
         </svg>
         <div><b>Lab-tested, twice</b><span>Pesticide &amp; purity reports on every batch</span></div>
       </li>
-      <li style="--i:1">
+      <li class="trust-item reveal stagger-1">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 3l7 3v5c0 4.5-3 8.2-7 9.5C8 19.2 5 15.5 5 11V6l7-3z"/><path d="M9 11.5l2 2 4-4.5"/>
         </svg>
         <div><b>4.8 / 5 across 12,214 reviews</b><span>Verified buyers, good and bad</span></div>
       </li>
-      <li style="--i:2">
+      <li class="trust-item reveal stagger-2">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v4h4"/>
         </svg>
@@ -489,47 +805,46 @@
   </section>
 
   <!-- COLLECTIONS -->
-  <section class="section collections section-entrance" id="collections" aria-labelledby="coll-h">
-    <div class="shell">
-      <div class="sec-head">
-        <h2 id="coll-h">Four ways in. All of it single-garden.</h2>
-        <a class="sec-link" href="#">
+  <section class="section collections" id="collections" aria-labelledby="coll-heading">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="coll-heading" class="reveal">Four ways in. All of it single-garden.</h2>
+        <a class="section-link reveal-fade" href="#">
           Browse all 23 teas
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
         </a>
       </div>
-      <div class="coll-grid">
-
-        <a class="coll c-gold" href="#" aria-label="Shop Classic Black â€” 9 items, from â‚¹299" style="--index:0">
+      <div class="grid-4">
+        <a class="collection-card coll-gold card-interactive reveal stagger-1" href="#" aria-label="Shop Classic Black — 9 items, from ₹299">
           <div class="fig">
             <svg viewBox="0 0 200 170" aria-hidden="true">
-              <rect x="66" y="26" width="68" height="20" rx="8" fill="#2A2118"/>
-              <rect x="60" y="42" width="80" height="106" rx="10" fill="#2A2118"/>
-              <rect x="60" y="58" width="80" height="7" fill="#E0A62B" opacity=".85"/>
-              <rect x="72" y="78" width="56" height="46" rx="6" fill="#F5EDDC"/>
-              <path d="M92 108c0-12 8-20 20-21-1 12-9 20-20 21z" fill="#1E3B2A"/>
-              <text x="100" y="120" text-anchor="middle" font-family="Archivo, sans-serif"
+              <rect x="66" y="26" width="68" height="20" rx="8" fill="#1A1612"/>
+              <rect x="60" y="42" width="80" height="106" rx="10" fill="#1A1612"/>
+              <rect x="60" y="58" width="80" height="7" fill="#C8962E" opacity=".85"/>
+              <rect x="72" y="78" width="56" height="46" rx="6" fill="#FAF7F2"/>
+              <path d="M92 108c0-12 8-20 20-21-1 12-9 20-20 21z" fill="#2D6B5E"/>
+              <text x="100" y="120" text-anchor="middle" font-family="Archivo, sans-serif" font-size="8" font-weight="700" fill="#1A1612" letter-spacing="1">CTC · 250 g</text>
               <rect x="66" y="50" width="8" height="92" rx="4" fill="#FFFFFF" opacity=".08"/>
             </svg>
           </div>
           <div class="meta">
             <h3>Classic Black</h3>
-            <span class="count">9 teas Â· from â‚¹299</span>
+            <span class="count">9 teas · from ₹299</span>
             <span class="go">Shop the range
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
             </span>
           </div>
         </a>
 
-        <a class="coll c-deep" href="#" aria-label="Shop Herbal and Wellness â€” 7 items, from â‚¹329" style="--index:1">
+        <a class="collection-card coll-teal card-interactive reveal stagger-2" href="#" aria-label="Shop Herbal and Wellness — 7 items, from ₹329">
           <div class="fig">
             <svg viewBox="0 0 200 170" aria-hidden="true">
-              <rect x="70" y="30" width="60" height="18" rx="7" fill="#F5EDDC"/>
-              <rect x="64" y="44" width="72" height="102" rx="10" fill="#2E5540"/>
-              <circle cx="100" cy="86" r="17" fill="none" stroke="#F5EDDC" stroke-width="2"/>
-              <path d="M92 94c0-9 6-15 15-16-1 9-7 15-15 16z" fill="#F5EDDC"/>
-              <text x="100" y="122" text-anchor="middle" font-family="Archivo, sans-serif"
-              <g stroke="#F5EDDC" stroke-width="2" fill="none" stroke-linecap="round">
+              <rect x="70" y="30" width="60" height="18" rx="7" fill="#FAF7F2"/>
+              <rect x="64" y="44" width="72" height="102" rx="10" fill="#2D6B5E"/>
+              <circle cx="100" cy="86" r="17" fill="none" stroke="#FAF7F2" stroke-width="2"/>
+              <path d="M92 94c0-9 6-15 15-16-1 9-7 15-15 16z" fill="#FAF7F2"/>
+              <text x="100" y="122" text-anchor="middle" font-family="Archivo, sans-serif" font-size="8" font-weight="700" fill="#FAF7F2" letter-spacing="2">HERBAL</text>
+              <g stroke="#FAF7F2" stroke-width="2" fill="none" stroke-linecap="round">
                 <path d="M156 132c10-8 14-20 10-32"/>
                 <path d="M150 146c14 2 26-4 32-16"/>
               </g>
@@ -538,86 +853,84 @@
           </div>
           <div class="meta">
             <h3>Herbal &amp; Wellness</h3>
-            <span class="count">7 blends Â· from â‚¹329</span>
+            <span class="count">7 blends · from ₹329</span>
             <span class="go">Shop the range
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
             </span>
           </div>
         </a>
 
-        <a class="coll c-mist" href="#" aria-label="Shop Delicate Whites and Greens â€” 4 items, from â‚¹449" style="--index:2">
+        <a class="collection-card coll-cream card-interactive reveal stagger-3" href="#" aria-label="Shop Delicate Whites and Greens — 4 items, from ₹449">
           <div class="fig">
             <svg viewBox="0 0 200 170" aria-hidden="true">
-              <rect x="74" y="22" width="52" height="16" rx="7" fill="#8B937F"/>
-              <rect x="68" y="34" width="64" height="114" rx="10" fill="#F7F3E8" stroke="#C9C2AE" stroke-width="1.5"/>
-              <g stroke="#1E3B2A" stroke-width="2" fill="none" stroke-linecap="round">
+              <rect x="74" y="22" width="52" height="16" rx="7" fill="#7D7569"/>
+              <rect x="68" y="34" width="64" height="114" rx="10" fill="#FAF7F2" stroke="#E0D9CC" stroke-width="1.5"/>
+              <g stroke="#2D6B5E" stroke-width="2" fill="none" stroke-linecap="round">
                 <path d="M100 118c-2-22 4-40 18-52"/>
-                <path d="M98 96c-10-2-16-9-17-19 10 1 16 8 17 19z" fill="#1E3B2A" stroke="none"/>
-                <path d="M104 74c9-4 14-11 14-21-9 2-14 10-14 21z" fill="#1E3B2A" stroke="none"/>
+                <path d="M98 96c-10-2-16-9-17-19 10 1 16 8 17 19z" fill="#2D6B5E" stroke="none"/>
+                <path d="M104 74c9-4 14-11 14-21-9 2-14 10-14 21z" fill="#2D6B5E" stroke="none"/>
               </g>
-              <text x="100" y="138" text-anchor="middle" font-family="Archivo, sans-serif"
+              <text x="100" y="138" text-anchor="middle" font-family="Archivo, sans-serif" font-size="8" font-weight="700" fill="#4A443A" letter-spacing="2">WHITE · GREEN</text>
             </svg>
           </div>
           <div class="meta">
             <h3>Delicate Whites &amp; Greens</h3>
-            <span class="count">4 teas Â· from â‚¹449</span>
+            <span class="count">4 teas · from ₹449</span>
             <span class="go">Shop the range
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
             </span>
           </div>
         </a>
 
-        <a class="coll c-clay" href="#" aria-label="Shop Masala and Chai Kits â€” 3 items, from â‚¹349">
+        <a class="collection-card coll-terracotta card-interactive reveal stagger-4" href="#" aria-label="Shop Masala and Chai Kits — 3 items, from ₹349">
           <div class="fig">
             <svg viewBox="0 0 200 170" aria-hidden="true">
-              <path d="M64 66h72l-8 62a14 14 0 0 1-14 12H86a14 14 0 0 1-14-12l-8-62z" fill="#B95D2E"/>
-              <ellipse cx="100" cy="66" rx="36" ry="9" fill="#8F4520"/>
-              <ellipse cx="100" cy="64" rx="36" ry="9" fill="#C96A38"/>
-              <path d="M70 96c20 8 40 8 60 0" stroke="#8F4520" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-              <g stroke="#F5EDDC" stroke-width="3" fill="none" stroke-linecap="round" opacity=".85">
+              <path d="M64 66h72l-8 62a14 14 0 0 1-14 12H86a14 14 0 0 1-14-12l-8-62z" fill="#B85D2E"/>
+              <ellipse cx="100" cy="66" rx="36" ry="9" fill="#9A4A20"/>
+              <ellipse cx="100" cy="64" rx="36" ry="9" fill="#C46E2A"/>
+              <path d="M70 96c20 8 40 8 60 0" stroke="#9A4A20" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+              <g stroke="#FAF7F2" stroke-width="3" fill="none" stroke-linecap="round" opacity=".85">
                 <path d="M88 48c-5-8 5-13 0-22"/>
                 <path d="M110 48c-5-8 5-13 0-22"/>
               </g>
-              <ellipse cx="152" cy="136" rx="9" ry="13" fill="#7A8450" transform="rotate(18 152 136)"/>
-              <rect x="40" y="128" width="34" height="9" rx="4.5" fill="#8F4520" transform="rotate(-12 57 132)"/>
+              <ellipse cx="152" cy="136" rx="9" ry="13" fill="#6B7548" transform="rotate(18 152 136)"/>
+              <rect x="40" y="128" width="34" height="9" rx="4.5" fill="#9A4A20" transform="rotate(-12 57 132)"/>
             </svg>
           </div>
           <div class="meta">
             <h3>Masala &amp; Chai Kits</h3>
-            <span class="count">3 kits Â· from â‚¹349</span>
+            <span class="count">3 kits · from ₹349</span>
             <span class="go">Shop the range
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
             </span>
           </div>
         </a>
-
       </div>
     </div>
   </section>
 
   <!-- BESTSELLERS -->
-  <section class="section best" id="best" aria-labelledby="best-h">
-    <div class="shell">
-      <div class="sec-head">
-        <h2 id="best-h">The tins that keep coming back</h2>
-        <a class="sec-link" href="#">
+  <section class="section bestsellers" id="bestsellers" aria-labelledby="best-heading">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="best-heading" class="reveal">The tins that keep coming back</h2>
+        <a class="section-link reveal-fade" href="#">
           See all bestsellers
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
         </a>
       </div>
-      <div class="prod-grid">
-
-        <article class="prod">
+      <div class="grid-4">
+        <article class="product-card card reveal stagger-1">
           <div class="fig">
-            <span class="badge best">Best seller</span>
+            <span class="badge badge-ink">Best seller</span>
             <svg viewBox="0 0 160 190" aria-hidden="true">
-              <rect x="46" y="18" width="68" height="20" rx="8" fill="#E0A62B"/>
-              <rect x="40" y="34" width="80" height="140" rx="10" fill="#2A2118"/>
-              <rect x="40" y="52" width="80" height="6" fill="#E0A62B" opacity=".85"/>
-              <rect x="52" y="76" width="56" height="62" rx="6" fill="#F5EDDC"/>
-              <path d="M72 116c0-14 9-23 23-24-1 14-10 23-23 24z" fill="#1E3B2A"/>
-              <text x="80" y="130" text-anchor="middle" font-family="Archivo, sans-serif"
-              <text x="80" y="164" text-anchor="middle" font-family="Archivo, sans-serif"
+              <rect x="46" y="18" width="68" height="20" rx="8" fill="#C8962E"/>
+              <rect x="40" y="34" width="80" height="140" rx="10" fill="#1A1612"/>
+              <rect x="40" y="52" width="80" height="6" fill="#C8962E" opacity=".85"/>
+              <rect x="52" y="76" width="56" height="62" rx="6" fill="#FAF7F2"/>
+              <path d="M72 116c0-14 9-23 23-24-1 14-10 23-23 24z" fill="#2D6B5E"/>
+              <text x="80" y="130" text-anchor="middle" font-family="Archivo, sans-serif" font-size="8.5" font-weight="700" fill="#1A1612" letter-spacing="1">CLASSIC ASSAM</text>
+              <text x="80" y="164" text-anchor="middle" font-family="Archivo, sans-serif" font-size="8" font-weight="600" fill="#7D7569" letter-spacing="2">CTC · 250 g</text>
               <rect x="46" y="42" width="8" height="120" rx="4" fill="#FFFFFF" opacity=".08"/>
             </svg>
           </div>
@@ -630,29 +943,29 @@
               4.9 (2,140)
             </div>
             <p class="desc">Malty, strong, built for milk. The second flush that made the garden.</p>
-            <p class="price">â‚¹349 <s>â‚¹399</s></p>
+            <p class="price">₹349 <s>₹399</s></p>
           </div>
-          <button class="add" type="button">
+          <button class="add-btn" type="button">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
             Add to cart
           </button>
         </article>
 
-        <article class="prod">
+        <article class="product-card card reveal stagger-2">
           <div class="fig">
-            <span class="badge new">New harvest</span>
+            <span class="badge badge-gold">New harvest</span>
             <svg viewBox="0 0 160 190" aria-hidden="true">
-              <rect x="46" y="18" width="68" height="20" rx="8" fill="#1E3B2A"/>
-              <rect x="40" y="34" width="80" height="140" rx="10" fill="#F0E6CE"/>
-              <rect x="40" y="52" width="80" height="6" fill="#B95D2E" opacity=".9"/>
-              <rect x="52" y="76" width="56" height="62" rx="6" fill="#2A2118"/>
-              <g stroke="#E0A62B" stroke-width="2" fill="none" stroke-linecap="round">
+              <rect x="46" y="18" width="68" height="20" rx="8" fill="#2D6B5E"/>
+              <rect x="40" y="34" width="80" height="140" rx="10" fill="#E8E2D4"/>
+              <rect x="40" y="52" width="80" height="6" fill="#B85D2E" opacity=".9"/>
+              <rect x="52" y="76" width="56" height="62" rx="6" fill="#1A1612"/>
+              <g stroke="#C8962E" stroke-width="2" fill="none" stroke-linecap="round">
                 <path d="M72 118c8-6 10-14 6-22"/>
                 <path d="M88 120c10-2 16-9 16-19"/>
               </g>
-              <path d="M74 104c4-6 10-8 16-6-3 7-9 9-16 6z" fill="#F5EDDC"/>
-              <text x="80" y="132" text-anchor="middle" font-family="Archivo, sans-serif"
-              <text x="80" y="164" text-anchor="middle" font-family="Archivo, sans-serif"
+              <path d="M74 104c4-6 10-8 16-6-3 7-9 9-16 6z" fill="#FAF7F2"/>
+              <text x="80" y="132" text-anchor="middle" font-family="Archivo, sans-serif" font-size="8" font-weight="700" fill="#FAF7F2" letter-spacing="1">KULHAD MASALA</text>
+              <text x="80" y="164" text-anchor="middle" font-family="Archivo, sans-serif" font-size="8" font-weight="600" fill="#5A5142" letter-spacing="2">LOOSE LEAF · 250 g</text>
               <rect x="46" y="42" width="8" height="120" rx="4" fill="#FFFFFF" opacity=".35"/>
             </svg>
           </div>
@@ -665,27 +978,27 @@
               4.8 (1,317)
             </div>
             <p class="desc">Ginger, cardamom and clove ground in small batches over our CTC base.</p>
-            <p class="price">â‚¹379</p>
+            <p class="price">₹379</p>
           </div>
-          <button class="add" type="button">
+          <button class="add-btn" type="button">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
             Add to cart
           </button>
         </article>
 
-        <article class="prod">
+        <article class="product-card card reveal stagger-3">
           <div class="fig">
             <svg viewBox="0 0 160 190" aria-hidden="true">
-              <rect x="46" y="18" width="68" height="20" rx="8" fill="#2A2118"/>
+              <rect x="46" y="18" width="68" height="20" rx="8" fill="#1A1612"/>
               <rect x="40" y="34" width="80" height="140" rx="10" fill="#3A4436"/>
-              <rect x="40" y="52" width="80" height="6" fill="#E0A62B" opacity=".7"/>
-              <rect x="52" y="76" width="56" height="62" rx="6" fill="#E9E4D2"/>
-              <g stroke="#1E3B2A" stroke-width="2" fill="none" stroke-linecap="round">
+              <rect x="40" y="52" width="80" height="6" fill="#C8962E" opacity=".7"/>
+              <rect x="52" y="76" width="56" height="62" rx="6" fill="#E8E2D4"/>
+              <g stroke="#2D6B5E" stroke-width="2" fill="none" stroke-linecap="round">
                 <path d="M80 122c-2-14 2-26 12-34"/>
-                <path d="M79 106c-7-1-11-6-12-13 7 1 11 6 12 13z" fill="#1E3B2A" stroke="none"/>
+                <path d="M79 106c-7-1-11-6-12-13 7 1 11 6 12 13z" fill="#2D6B5E" stroke="none"/>
               </g>
-              <text x="80" y="132" text-anchor="middle" font-family="Archivo, sans-serif"
-              <text x="80" y="164" text-anchor="middle" font-family="Archivo, sans-serif"
+              <text x="80" y="132" text-anchor="middle" font-family="Archivo, sans-serif" font-size="7.5" font-weight="700" fill="#1A1612" letter-spacing="1">NIGHT CAP</text>
+              <text x="80" y="164" text-anchor="middle" font-family="Archivo, sans-serif" font-size="8" font-weight="600" fill="#7D7569" letter-spacing="2">HERBAL · 100 g</text>
               <rect x="46" y="42" width="8" height="120" rx="4" fill="#FFFFFF" opacity=".08"/>
             </svg>
           </div>
@@ -698,30 +1011,30 @@
               4.7 (986)
             </div>
             <p class="desc">Caffeine-free fennel, ajwain and cardamom. The 9 pm cup, sorted.</p>
-            <p class="price">â‚¹299</p>
+            <p class="price">₹299</p>
           </div>
-          <button class="add" type="button">
+          <button class="add-btn" type="button">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
             Add to cart
           </button>
         </article>
 
-        <article class="prod">
+        <article class="product-card card reveal stagger-4">
           <div class="fig">
-            <span class="badge low">Low stock</span>
+            <span class="badge badge-terracotta">Low stock</span>
             <svg viewBox="0 0 160 190" aria-hidden="true">
-              <rect x="46" y="18" width="68" height="20" rx="8" fill="#B95D2E"/>
+              <rect x="46" y="18" width="68" height="20" rx="8" fill="#B85D2E"/>
               <rect x="40" y="34" width="80" height="140" rx="10" fill="#7A3B1C"/>
-              <rect x="40" y="52" width="80" height="6" fill="#E0A62B" opacity=".8"/>
-              <rect x="52" y="76" width="56" height="62" rx="6" fill="#F5EDDC"/>
-              <path d="M70 118c2-13 11-20 24-20-2 13-11 20-24 20z" fill="#B95D2E"/>
-              <text x="80" y="132" text-anchor="middle" font-family="Archivo, sans-serif"
-              <text x="80" y="164" text-anchor="middle" font-family="Archivo, sans-serif"
+              <rect x="40" y="52" width="80" height="6" fill="#C8962E" opacity=".8"/>
+              <rect x="52" y="76" width="56" height="62" rx="6" fill="#FAF7F2"/>
+              <path d="M70 118c2-13 11-20 24-20-2 13-11 20-24 20z" fill="#B85D2E"/>
+              <text x="80" y="132" text-anchor="middle" font-family="Archivo, sans-serif" font-size="7.5" font-weight="700" fill="#1A1612" letter-spacing="1">FIRST FLUSH '26</text>
+              <text x="80" y="164" text-anchor="middle" font-family="Archivo, sans-serif" font-size="8" font-weight="600" fill="#E8CDB8" letter-spacing="2">ORTHODOX · 100 g</text>
               <rect x="46" y="42" width="8" height="120" rx="4" fill="#FFFFFF" opacity=".1"/>
             </svg>
           </div>
           <div class="body">
-            <h3><a href="#">Darjeeling First Flush â€™26</a></h3>
+            <h3><a href="#">Darjeeling First Flush '26</a></h3>
             <div class="rating">
               <span class="stars" role="img" aria-label="Rated 4.8 out of 5">
                 <svg aria-hidden="true"><use href="#ic-star"/></svg><svg aria-hidden="true"><use href="#ic-star"/></svg><svg aria-hidden="true"><use href="#ic-star"/></svg><svg aria-hidden="true"><use href="#ic-star"/></svg><svg aria-hidden="true"><use href="#ic-star"/></svg>
@@ -729,51 +1042,50 @@
               4.8 (2,405)
             </div>
             <p class="desc">Light, floral, gone by June. This year's plating is already 80% sold.</p>
-            <p class="price">â‚¹549</p>
+            <p class="price">₹549</p>
           </div>
-          <button class="add" type="button">
+          <button class="add-btn" type="button">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
             Add to cart
           </button>
         </article>
-
       </div>
     </div>
   </section>
 
-  <!-- EDITORIAL -->
-  <section class="section story" id="story" aria-labelledby="story-h">
-    <div class="shell story-in">
+  <!-- EDITORIAL / STORY -->
+  <section class="section story" id="story" aria-labelledby="story-heading">
+    <div class="container story-inner">
       <div>
-        <h2 id="story-h">From the Dihing valley to your kettle, in ten days.</h2>
-        <p>The Dihing river runs black-brown through the Lakhimpur district of upper Assam, and it deposits the same silt every year that makes our leaves taste of malt and honey. <strong>Second flush arrives with the first hot wind of March</strong> â€” two soft leaves and the bud, hand-plucked before nine in the morning while the dew is still on the row.</p>
-        <p>Every walker on the garden is on our rolls: Sunita plucks the eastern plot, Boro has picked the same forty rows for eleven seasons. The leaf is withered, rolled and fired at our own factory two kilometres from the row â€” never in a broker's godown. <strong>Plucked Monday, in your pouch by the following Monday.</strong> No middlemen, no "natural flavours", no stock sitting in a warehouse for a year.</p>
-        <p class="gcode">Every pouch carries a <b>garden code</b> â€” scan it and read the week it was plucked and the name of the person who picked it.</p>
-        <a class="btn ghost" href="#">
+        <h2 id="story-heading" class="reveal">From the Dihing valley to your kettle, in ten days.</h2>
+        <p class="reveal stagger-1">The Dihing river runs black-brown through the Lakhimpur district of upper Assam, and it deposits the same silt every year that makes our leaves taste of malt and honey. <strong>Second flush arrives with the first hot wind of March</strong> — two soft leaves and the bud, hand-plucked before nine in the morning while the dew is still on the row.</p>
+        <p class="reveal stagger-2">Every walker on the garden is on our rolls: Sunita plucks the eastern plot, Boro has picked the same forty rows for eleven seasons. The leaf is withered, rolled and fired at our own factory two kilometres from the row — never in a broker's godown. <strong>Plucked Monday, in your pouch by the following Monday.</strong> No middlemen, no "natural flavours", no stock sitting in a warehouse for a year.</p>
+        <p class="garden-code reveal stagger-3">Every pouch carries a <b>garden code</b> — scan it and read the week it was plucked and the name of the person who picked it.</p>
+        <a class="btn btn-ghost-light reveal stagger-4" href="#">
           Read the origin journal
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
         </a>
       </div>
-      <div class="scene">
+      <div class="scene reveal stagger-5">
         <svg viewBox="0 0 560 440" role="img" aria-label="Illustration of misty tea hills with contoured plucking rows and a picker on the ridge">
-          <rect width="560" height="440" fill="#24462F"/>
-          <circle cx="428" cy="96" r="44" fill="#E0A62B"/>
-          <circle cx="428" cy="96" r="60" fill="#E0A62B" opacity=".18"/>
-          <path d="M0 210c90-52 190-60 280-30 100 34 190 22 280-16v276H0z" fill="#2E5540"/>
-          <path d="M0 290c110-44 220-36 310-8 90 28 170 24 250-8v166H0z" fill="#3A6549"/>
-          <path d="M0 372c120-34 250-28 340-6 80 20 150 18 220-4v78H0z" fill="#47775A"/>
-          <g stroke="#24462F" stroke-width="3" fill="none" stroke-linecap="round" opacity=".55">
+          <rect width="560" height="440" fill="#1E3A2B"/>
+          <circle cx="428" cy="96" r="44" fill="#C8962E"/>
+          <circle cx="428" cy="96" r="60" fill="#C8962E" opacity=".18"/>
+          <path d="M0 210c90-52 190-60 280-30 100 34 190 22 280-16v276H0z" fill="#2D6B5E"/>
+          <path d="M0 290c110-44 220-36 310-8 90 28 170 24 250-8v166H0z" fill="#3A8F7A"/>
+          <path d="M0 372c120-34 250-28 340-6 80 20 150 18 220-4v78H0z" fill="#47A885"/>
+          <g stroke="#1E3A2F" stroke-width="3" fill="none" stroke-linecap="round" opacity=".55">
             <path d="M20 300c90-30 190-26 270-4"/>
             <path d="M40 322c90-28 190-24 270-2"/>
             <path d="M60 344c90-26 190-22 268 0"/>
             <path d="M330 380c70-16 150-14 210 2"/>
             <path d="M340 402c70-14 140-12 200 4"/>
           </g>
-          <g stroke="#F5EDDC" stroke-width="10" fill="none" stroke-linecap="round" opacity=".14">
+          <g stroke="#FAF7F2" stroke-width="10" fill="none" stroke-linecap="round" opacity=".14">
             <path d="M-20 236c120-26 240-20 340 6"/>
             <path d="M240 306c110-20 220-16 340 8"/>
           </g>
-          <g fill="#1A3322">
+          <g fill="#14281E">
             <circle cx="150" cy="284" r="9"/>
             <path d="M141 312c0-12 4-20 9-20s9 8 9 20l-4 14h-10z"/>
             <path d="M158 296c8-2 12 2 12 8l-3 10h-8z"/>
@@ -784,66 +1096,64 @@
   </section>
 
   <!-- REVIEWS -->
-  <section class="section reviews" id="reviews" aria-labelledby="rev-h">
-    <div class="shell">
-      <div class="sec-head">
-        <h2 id="rev-h">12,214 people have opinions. A few of them:</h2>
-        <a class="sec-link" href="#">
+  <section class="section reviews" id="reviews" aria-labelledby="rev-heading">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="rev-heading" class="reveal">12,214 people have opinions. A few of them:</h2>
+        <a class="section-link reveal-fade" href="#">
           Read all reviews
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
         </a>
       </div>
-      <div class="rev-grid">
-
-        <article class="rev">
+      <div class="grid-3">
+        <article class="review-card card reveal stagger-1">
           <span class="stars" role="img" aria-label="Rated 5 out of 5">
             <svg aria-hidden="true"><use href="#ic-star"/></svg><svg aria-hidden="true"><use href="#ic-star"/></svg><svg aria-hidden="true"><use href="#ic-star"/></svg><svg aria-hidden="true"><use href="#ic-star"/></svg><svg aria-hidden="true"><use href="#ic-star"/></svg>
           </span>
           <blockquote>"I grew up on teabags and didn't believe the hype about loose leaf until the Classic Assam. It's just... chai. Proper chai. My 6 pm kettle has not been the same since."</blockquote>
           <footer>
             <b>Aishwarya R.</b>
-            Pune Â· <span class="vb">Verified buyer</span> Â· Classic Assam CTC
+            Pune · <span class="vb">Verified buyer</span> · Classic Assam CTC
           </footer>
         </article>
 
-        <article class="rev">
+        <article class="review-card card reveal stagger-2">
           <span class="stars" role="img" aria-label="Rated 5 out of 5">
             <svg aria-hidden="true"><use href="#ic-star"/></svg><svg aria-hidden="true"><use href="#ic-star"/></svg><svg aria-hidden="true"><use href="#ic-star"/></svg><svg aria-hidden="true"><use href="#ic-star"/></svg><svg aria-hidden="true"><use href="#ic-star"/></svg>
           </span>
-          <blockquote>"Ordered the Kulhad Masala on a Tuesday, it was at my mother's house in Siliguri by Friday â€” and the pouch told me which week it was plucked. Nobody does that. Obsessed is an understatement."</blockquote>
+          <blockquote>"Ordered the Kulhad Masala on a Tuesday, it was at my mother's house in Siliguri by Friday — and the pouch told me which week it was plucked. Nobody does that. Obsessed is an understatement."</blockquote>
           <footer>
             <b>Imran S.</b>
-            Bengaluru Â· <span class="vb">Verified buyer</span> Â· Kulhad Masala
+            Bengaluru · <span class="vb">Verified buyer</span> · Kulhad Masala
           </footer>
         </article>
 
-        <article class="rev">
+        <article class="review-card card reveal stagger-3">
           <span class="stars" role="img" aria-label="Rated 4 out of 5">
             <svg aria-hidden="true"><use href="#ic-star"/></svg><svg aria-hidden="true"><use href="#ic-star"/></svg><svg aria-hidden="true"><use href="#ic-star"/></svg><svg aria-hidden="true"><use href="#ic-star"/></svg><svg class="off" aria-hidden="true"><use href="#ic-star"/></svg>
           </span>
           <blockquote>"The Night Cap is the only thing that gets me off my phone by 10.40 pm. Docking one star only because I keep finishing the tin before the monthly refill ships."</blockquote>
           <footer>
             <b>Deepa K.</b>
-            Guwahati Â· <span class="vb">Verified buyer</span> Â· Cardamom Night Cap
+            Guwahati · <span class="vb">Verified buyer</span> · Cardamom Night Cap
           </footer>
         </article>
-
       </div>
     </div>
   </section>
 
   <!-- NEWSLETTER -->
-  <section class="section news" aria-labelledby="news-h">
-    <div class="shell news-in">
+  <section class="section newsletter" aria-labelledby="news-heading">
+    <div class="container newsletter-inner">
       <div>
-        <h2 id="news-h">Ten percent off your first tin.</h2>
-        <p>Join the list for the Sunday leaf â€” one brewing guide, one new harvest, nothing else. Subscribers get 10% off their first order and first look at single-week lots before they sell out.</p>
+        <h2 id="news-heading" class="reveal">Ten percent off your first tin.</h2>
+        <p class="reveal stagger-1">Join the list for the Sunday leaf — one brewing guide, one new harvest, nothing else. Subscribers get 10% off their first order and first look at single-week lots before they sell out.</p>
       </div>
-      <form action="#" method="post">
+      <form action="#" method="post" class="reveal stagger-2">
         <label for="email">Email address</label>
         <div class="field">
           <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
-          <button class="btn" type="submit">Get 10% off</button>
+          <button class="btn btn-primary" type="submit">Get 10% off</button>
         </div>
         <p class="fine">One email a week. Unsubscribe in one click. We never sell or share your address.</p>
       </form>
@@ -853,20 +1163,20 @@
 </main>
 
 <!-- FOOTER -->
-<footer class="site-foot">
-  <div class="foot-in">
+<footer class="site-footer" role="contentinfo">
+  <div class="footer-inner">
     <div class="foot-brand">
-      <a class="logo" href="#" aria-label="Sonai Chai Co. â€” home">
+      <a class="logo" href="#" aria-label="Sonai Chai Co. — home">
         <svg viewBox="0 0 32 32" aria-hidden="true">
           <path d="M6 26C6 13 15 5 27 5c0 12-8 21-21 21z" fill="currentColor"/>
-          <path d="M9 23C13 17 18 12 24 8" stroke="#221C15" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+          <path d="M9 23C13 17 18 12 24 8" stroke="#1A1612" stroke-width="1.6" fill="none" stroke-linecap="round"/>
         </svg>
         <span class="word">Sonai<small>Chai Co.</small></span>
       </a>
       <p>Single-estate tea from the Dihing valley, Assam. Packed fresh in Guwahati, lab-tested every batch since 2019.</p>
       <address>
         Sonai Chai Co., Walking Club Rd, Guwahati, Assam 781001<br>
-        <a href="mailto:hello@sonaicha.in">hello@sonaicha.in</a> Â· +91 361 456 0190<br>
+        <a href="mailto:hello@sonaicha.in">hello@sonaicha.in</a> · +91 361 456 0190<br>
         GSTIN 18AAECS1234F1Z5
       </address>
     </div>
@@ -877,7 +1187,7 @@
         <li><a href="#collections">Herbal &amp; Wellness</a></li>
         <li><a href="#collections">Whites &amp; Greens</a></li>
         <li><a href="#collections">Masala &amp; Kits</a></li>
-        <li><a href="#best">Gift sets</a></li>
+        <li><a href="#bestsellers">Gift sets</a></li>
       </ul>
     </nav>
     <nav class="foot-col" aria-label="Company">
@@ -885,7 +1195,7 @@
       <ul>
         <li><a href="#story">Our story</a></li>
         <li><a href="#">Lab reports</a></li>
-        <li><a href="#">Wholesale &amp; cafÃ©s</a></li>
+        <li><a href="#">Wholesale &amp; cafés</a></li>
         <li><a href="#">Journal</a></li>
       </ul>
     </nav>
@@ -899,13 +1209,27 @@
       </ul>
     </nav>
   </div>
-  <div class="foot-bar">
-    <p>Â© 2026 Sonai Chai Co. All rights reserved. Â· Prices inclusive of taxes.</p>
+  <div class="footer-bar">
+    <p>© 2026 Sonai Chai Co. All rights reserved. · Prices inclusive of taxes.</p>
     <ul class="pays" aria-label="Accepted payment methods">
       <li>UPI</li><li>VISA</li><li>Mastercard</li><li>RuPay</li><li>AMEX</li>
     </ul>
   </div>
 </footer>
-
+<script>
+  // Fallback: ensure animated elements become visible even if CSS animation fails
+  const animatedSelectors = ['.reveal', '.reveal-fade', '.reveal-slide'];
+  setTimeout(() => {
+    animatedSelectors.forEach(sel => {
+      document.querySelectorAll(sel).forEach(el => {
+        if (getComputedStyle(el).opacity === '0') {
+          el.style.animation = 'none';
+          el.style.opacity = '1';
+          el.style.transform = 'none';
+        }
+      });
+    });
+  }, 2000);
+</script>
 </body>
 </html>

@@ -567,5 +567,20 @@
     <p>&copy; 2025 Portfolio. Instrument Serif + Archivo. Concept work for CRO portfolio.</p>
   </div>
 </footer>
+<script>
+  // Fallback: ensure animated elements become visible even if CSS animation fails
+  const animatedSelectors = ['.animate-in', '.animate-in-fast'];
+  setTimeout(() => {
+    animatedSelectors.forEach(sel => {
+      document.querySelectorAll(sel).forEach(el => {
+        if (getComputedStyle(el).opacity === '0') {
+          el.style.animation = 'none';
+          el.style.opacity = '1';
+          el.style.transform = 'none';
+        }
+      });
+    });
+  }, 2000);
+</script>
 </body>
 </html>

@@ -9,10 +9,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  /* Mobile optimization: disable complex animations on small screens */
-  @media (max-width: 720px) { * { animation: none !important; transition: none !important; } }
-  </style>
-<style>
   :root {
     --paper: #FAFAF7;
     --ink: #0A0A09;
@@ -600,6 +596,20 @@
     </div>
   </div>
 </footer>
-
+<script>
+  // Fallback: ensure animated elements become visible even if CSS animation fails
+  const animatedSelectors = ['.piece', '.note h2', '.note p', '.work h2', '.cta', '.foot-links a'];
+  setTimeout(() => {
+    animatedSelectors.forEach(sel => {
+      document.querySelectorAll(sel).forEach(el => {
+        if (getComputedStyle(el).opacity === '0') {
+          el.style.animation = 'none';
+          el.style.opacity = '1';
+          el.style.transform = 'none';
+        }
+      });
+    });
+  }, 2000);
+</script>
 </body>
 </html>

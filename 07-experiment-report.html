@@ -6,12 +6,6 @@
 <title>EXP-2025-0142 — PDP bundle placement — Experiment Report</title>
 <meta name="description" content="Results of the PDP bundle-above-the-fold A/B test for Northbound Grooming Co. Variant B won. +8.4% add-to-cart, 96.2% confidence. Decision: ship.">
 <style>
-  /* Mobile optimization: disable staggered animations on small screens */
-  @media (max-width: 720px) {
-    .piece { animation: none !important; opacity: 1 !important; transform: none !important; }
-  }
-  </style>
-<style>
   :root {
     --paper: #FAFAF7;
     --ink: #0A0A09;
@@ -585,6 +579,24 @@
     </div>
   </div>
 </footer>
-
+<script>
+  // Fallback: ensure animated elements become visible even if CSS animation fails
+  const animatedSelectors = [
+    '.animate-in', '.stagger-1', '.stagger-2', '.stagger-3', '.stagger-4', '.stagger-5',
+    '.stagger-6', '.stagger-7', '.stagger-8', '.stagger-9', '.stagger-10',
+    '.stagger-11', '.stagger-12', '.stagger-13', '.stagger-14', '.stagger-15'
+  ];
+  setTimeout(() => {
+    animatedSelectors.forEach(sel => {
+      document.queryquerSelectorAll(sel).forEach(el => {
+        if (getComputedStyle(el).opacity === '0') {
+          el.style.animation = 'none';
+          el.style.opacity = '1';
+          el.style.transform = 'none';
+        }
+      });
+    });
+  }, 2000);
+</script>
 </body>
 </html>

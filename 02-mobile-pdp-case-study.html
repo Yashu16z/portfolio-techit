@@ -4,18 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
 <title>Mobile PDP — CRO Case Study</title>
-<style>
-  /* Mobile optimization: disable complex animations on small screens */
-  @media (max-width: 720px) { * { animation: none !important; transition: none !important; } }
-  </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
-/* Mobile optimization: disable staggered animations on small screens */
-@media (max-width: 720px) {
-  .piece { animation: none !important; opacity: 1 !important; transform: none !important; }
-}
-
 <style>
   :root {
     --paper: #FAFAF7;
@@ -753,7 +744,17 @@
     });
   }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
 
-  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  const fadeElements = document.querySelectorAll('.fade-in');
+  fadeElements.forEach(el => observer.observe(el));
+
+  // Fallback: ensure all elements become visible even if IntersectionObserver fails
+  setTimeout(() => {
+    fadeElements.forEach(el => {
+      if (!el.classList.contains('animated')) {
+        el.classList.add('animated');
+      }
+    });
+  }, 2000);
 </script>
 </body>
 </html>

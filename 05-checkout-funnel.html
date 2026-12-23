@@ -4,12 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
 <title>Checkout Funnel Optimization — Shyle Case Study</title>
-<style>
-  /* Mobile optimization: disable staggered animations on small screens */
-  @media (max-width: 720px) {
-    .piece { animation: none !important; opacity: 1 !important; transform: none !important; }
-  }
-  </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -725,6 +719,24 @@ button:focus-visible,
 </style>
 </head>
 <body>
+<script>
+  // Fallback: ensure animated elements become visible even if CSS animation fails
+  const animatedSelectors = [
+    '.header', '.funnel-stage', '.checkout-frame', '.express-pay',
+    '.form-section', '.summary-card', '.annotations', '.annotation', '.results-strip'
+  ];
+  setTimeout(() => {
+    animatedSelectors.forEach(sel => {
+      document.querySelectorAll(sel).forEach(el => {
+        if (getComputedStyle(el).opacity === '0') {
+          el.style.animation = 'none';
+          el.style.opacity = '1';
+          el.style.transform = 'none';
+        }
+      });
+    });
+  }, 2000);
+</script>
 
 <div class="page">
 
