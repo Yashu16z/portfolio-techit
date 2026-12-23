@@ -1,68 +1,72 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Sonai Chai Co. — single-estate Assam tea, hand-plucked and third-party lab tested. Free shipping over ₹499.">
-<title>Sonai Chai Co. — Single-estate Assam tea, lab-checked twice</title>
+<meta name="description" content="Sonai Chai Co. â€” single-estate Assam tea, hand-plucked and third-party lab tested. Free shipping over â‚¹499.">
+<title>Sonai Chai Co. â€” Single-estate Assam tea, lab-checked twice</title>
 <style>
   /* Mobile optimization: disable complex animations on small screens */
   @media (max-width: 720px) { * { animation: none !important; transition: none !important; } }
   </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ink:#221C15;            /* warm charcoal */
-    --ink-2:#57503F;          /* body on light grounds */
-    --deep:#1E3B2A;           /* tea-garden green */
-    --deep-2:#16301F;
-    --gold:#E0A62B;           /* turmeric gold */
-    --gold-2:#C08A1D;         /* gold for icons/fills */
-    --gold-ink:#6B4A08;       /* gold-family text on light grounds */
-    --saffron:#E8930C;
-    --saffron-2:#C97A03;
-    --cream:#F5EDDC;
-    --mist:#E7EAE1;           /* monsoon-gray card ground */
-    --mist-2:#DBDFD3;
-    --clay:#B95D2E;
-    --line:#D6D0BF;
-    --line-dark:rgba(245,237,220,.18);
-    --disp:"Young Serif", Georgia, serif;
-    --body:"Figtree", "Segoe UI", sans-serif;
+    /* Modern Gallery Chrome Design System */
+    --paper:#FAFAF7;            /* light paper background */
+    --ink:#0A0A09;              /* dark ink - primary text */
+    --accent:#C41E3A;           /* accent - highlights */
+    --accent-alt:#D8F24B;       /* accent alternate */
+    --muted:#6B5B5B;            /* muted text */
+    --neutral-light:#F2F2F2;    /* neutral light */
+    --neutral-medium:#737373;   /* neutral medium */
+    --neutral-dark:#333333;     /* neutral dark */
+    /* Typography - Instrument Serif for headings, Archivo for body */
+    --heading-font:"Instrument Serif", Georgia, serif;
+    --body-font:"Archivo", "Segoe UI", sans-serif;
+    /* Layout and spacing */
     --pad: clamp(1.25rem, 4vw, 2.5rem);
+    --radius: 12px;
+    --radius-lg: 20px;
+    --radius-xl: 32px;
+    /* Animation timing */
+    --duration-normal: 0.3s;
+    --duration-slow: 0.6s;
+    --easing: cubic-bezier(0.16, 1, 0.3, 1);
   }
   *,*::before,*::after{ box-sizing:border-box; margin:0; padding:0; }
   html{ color-scheme: light; scroll-behavior:smooth; }
   body{
-    font-family:var(--body); font-size:1rem; line-height:1.6;
-    color:var(--ink); background:var(--cream);
+    font-family:var(--body-font); font-size:1rem; line-height:1.6;
+    color:var(--ink); background:var(--paper);
     -webkit-font-smoothing:antialiased;
   }
   img,svg{ display:block; }
   a{ color:inherit; }
-  h1,h2,h3{ font-family:var(--disp); font-weight:400; text-wrap:balance; }
-  ::selection{ background:var(--gold); color:var(--ink); }
-  :focus-visible{ outline:2px solid var(--gold-2); outline-offset:3px; border-radius:2px; }
+  h1,h2,h3{ font-family:var(--heading-font); font-weight:400; text-wrap:balance; }
+  ::selection{ background:var(--accent); color:var(--paper); }
+  :focus-visible{ outline:2px solid var(--accent); outline-offset:3px; border-radius:var(--radius); }
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; transition:none !important; }
+  }
   body::-webkit-scrollbar{ width:12px; }
-  body::-webkit-scrollbar-track{ background:var(--cream); }
-  body::-webkit-scrollbar-thumb{ background:#B9AF97; border-radius:8px; border:3px solid var(--cream); }
+  body::-webkit-scrollbar-track{ background:var(--paper); }
+  body::-webkit-scrollbar-thumb{ background:var(--neutral-medium); border-radius:8px; border:3px solid var(--paper); }
 
-  /* ---------- entrance animations ----------
+  /* ---------- entrance animations ---------- */
   @keyframes fadeUp{ from{ opacity:0; transform:translateY(24px); } to{ opacity:1; transform:translateY(0); } }
   @keyframes fadeIn{ from{ opacity:0; } to{ opacity:1; } }
   .section-entrance{ animation: fadeUp 0.7s cubic-bezier(0.16,1,0.3,1) forwards; opacity:0; }
-  .stagger-40{ animation: fadeUp 0.6s cubic-bezier(0.16,1,0.3,1) forwards; opacity:0; animation-delay: calc(var(--i) * 40ms); }
-  .stagger-80{ animation: fadeUp 0.7s cubic-bezier(0.16,1,0.3,1) forwards; opacity:0; animation-delay: calc(var(--i) * 80ms); }
-  .trust li{ animation: fadeUp 0.5s cubic-bezier(0.16,1,0.3,1) forwards; opacity:0; animation-delay: calc(var(--i) * 80ms); }
-  @media (prefers-reduced-motion: reduce){
-    .section-entrance, .stagger-40, .stagger-80, .trust li{ animation:none !important; opacity:1 !important; }
-  }
+  .stagger-100{ animation: fadeUp 0.6s cubic-bezier(0.16,1,0.3,1) forwards; opacity:0; animation-delay: 100ms; }
+  .stagger-200{ animation: fadeUp 0.7s cubic-bezier(0.16,1,0.3,1) forwards; opacity:0; animation-delay: 200ms; }
+  .stagger-300{ animation: fadeUp 0.8s cubic-bezier(0.16,1,0.3,1) forwards; opacity:0; animation-delay: 300ms; }
+  .trust li{ animation: fadeUp 0.5s cubic-bezier(0.16,1,0.3,1) forwards; opacity:0; animation-delay: calc(var(--i) * 100ms); }
 
   /* ---------- announcement ---------- */
   .announce{
-    background:var(--deep-2); color:var(--cream);
+    background:var(--ink); color:var(--paper);
     text-align:center; font-size:.78rem; font-weight:600;
     letter-spacing:.09em; text-transform:uppercase; padding:.55rem var(--pad);
   }
@@ -71,42 +75,44 @@
 
   /* ---------- header ---------- */
   .site-head{
-    background:var(--ink); color:var(--cream);
-    border-bottom:1px solid var(--line-dark);
+    background:var(--paper); color:var(--ink);
+    border-bottom:1px solid rgba(250,250,247,.2);
   }
   .head-in{
     max-width:1240px; margin-inline:auto; padding:.95rem var(--pad);
     display:flex; align-items:center; gap:2.2rem;
   }
   .logo{ display:flex; align-items:center; gap:.65rem; text-decoration:none; }
-  .logo svg{ width:30px; height:30px; color:var(--gold); }
-  .logo .word{ font-family:var(--disp); font-size:1.45rem; line-height:1; letter-spacing:.01em; }
-  .logo .word small{ display:block; font-family:var(--body); font-size:.58rem; font-weight:700; letter-spacing:.34em; text-transform:uppercase; color:var(--gold); margin-top:.3em; }
+  .logo svg{ width:30px; height:30px; color:var(--accent); }
+  .logo .word{ font-family:var(--heading-font); font-size:1.45rem; line-height:1; letter-spacing:.01em; }
+  .logo .word small{ display:block; font-family:var(--body-font); font-size:.58rem; font-weight:700; letter-spacing:.34em; text-transform:uppercase; color:var(--accent); margin-top:.3em; }
   .site-nav{ display:flex; gap:1.7rem; margin-inline:auto; }
   .site-nav a{
     text-decoration:none; font-size:.92rem; font-weight:600; opacity:.85;
     padding:.35rem 0; border-bottom:2px solid transparent;
-    transition:opacity .18s ease, border-color .18s ease;
+    transition:color .18s ease, border-color .18s ease;
   }
-  .site-nav a:hover{ opacity:1; border-color:var(--gold); }
+  .site-nav a:hover{ color:var(--accent); border-color:var(--accent); }
   .head-utils{ display:flex; align-items:center; gap:.6rem; margin-left:auto; }
   .icon-btn{
-    display:grid; place-items:center; width:42px; height:42px; border-radius:10px;
-    background:none; border:0; color:var(--cream); cursor:pointer;
-    transition:background .18s ease;
+    display:grid; place-items:center; width:42px; height:42px; border-radius:var(--radius);
+    background:none; border:1px solid var(--neutral-medium); color:var(--ink);
+    cursor:pointer;
+    transition:border-color .18s ease, color .18s ease, box-shadow .18s ease;
   }
-  .icon-btn:hover{ background:rgba(245,237,220,.1); }
+  .icon-btn:hover{ border-color:var(--accent); color:var(--accent); box-shadow:0 0 0 2px rgba(196,30,58,.2); }
+  .icon-btn:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
   .icon-btn svg{ width:21px; height:21px; }
   .cart{ position:relative; }
   .cart-count{
     position:absolute; top:2px; right:0;
     min-width:17px; height:17px; padding:0 4px; border-radius:9px;
-    background:var(--gold); color:var(--ink);
+    background:var(--accent); color:var(--paper);
     font-size:.66rem; font-weight:800; line-height:17px; text-align:center;
   }
 
   /* ---------- hero ---------- */
-  .hero{ background:var(--ink); color:var(--cream); overflow:hidden; }
+  .hero{ background:var(--paper); color:var(--ink); overflow:hidden; }
   .hero-in{
     max-width:1240px; margin-inline:auto; padding:clamp(3rem,7vw,5.5rem) var(--pad) clamp(3.5rem,7vw,5.5rem);
     display:grid; grid-template-columns:1.05fr .95fr; gap:clamp(2rem,5vw,4.5rem); align-items:center;
@@ -114,23 +120,24 @@
   .hero h1{
     font-size:clamp(2.5rem, 4.6vw, 3.6rem); line-height:1.07; letter-spacing:-.015em;
     max-width:15ch;
+    color:var(--ink);
   }
-  .hero h1 em{ font-style:normal; color:var(--gold); }
+  .hero h1 em{ font-style:normal; color:var(--accent); }
   .hero .lede{
-    margin-top:1.4rem; max-width:52ch; color:#CBC3B2; font-size:1.06rem;
+    margin-top:1.4rem; max-width:52ch; color:var(--muted); font-size:1.06rem;
   }
   .hero-cta{ display:flex; align-items:center; gap:1.4rem; flex-wrap:wrap; margin-top:2.2rem; }
   .btn{
     display:inline-flex; align-items:center; gap:.6rem;
-    background:var(--saffron); color:var(--ink); text-decoration:none;
+    background:var(--accent); color:var(--paper); text-decoration:none;
     font-weight:800; font-size:1rem; letter-spacing:.01em;
-    padding:.95rem 1.7rem; border-radius:10px; border:0; cursor:pointer;
-    box-shadow:0 10px 24px -10px rgba(232,147,12,.55);
+    padding:.95rem 1.7rem; border-radius:var(--radius); border:0; cursor:pointer;
+    box-shadow:0 4px 12px -4px rgba(196,30,58,.25);
     transition:background .18s ease, transform .18s ease, box-shadow .18s ease;
   }
-  .btn:hover{ background:var(--saffron-2); transform:translateY(-1px); box-shadow:0 14px 28px -10px rgba(232,147,12,.6); }
+  .btn:hover{ background:var(--accent-alt); transform:translateY(-2px); box-shadow:0 6px 16px -4px rgba(216,242,75,.35); }
   .btn svg{ width:17px; height:17px; }
-  .hero-note{ font-size:.85rem; color:#B4AB97; max-width:26ch; }
+  .hero-note{ font-size:.85rem; color:var(--muted); max-width:26ch; }
   .hero-visual{ position:relative; }
   .hero-visual svg{ width:100%; height:auto; }
   .steam path{ animation:steam 3.6s ease-in-out infinite; }
@@ -142,17 +149,17 @@
   }
 
   /* ---------- trust strip ---------- */
-  .trust{ background:var(--ink); color:var(--cream); border-top:1px solid var(--line-dark); }
+  .trust{ background:var(--ink); color:var(--paper); border-top:1px solid rgba(250,250,247,.2); }
   .trust ul{
     list-style:none; max-width:1240px; margin-inline:auto; padding:.4rem var(--pad) 1.6rem;
     display:grid; grid-template-columns:repeat(3,1fr);
   }
   .trust li{ display:flex; align-items:center; gap:.9rem; padding:1rem 1.4rem; }
-  .trust li + li{ border-left:1px solid var(--line-dark); }
+  .trust li + li{ border-left:1px solid rgba(250,250,247,.2); }
   .trust li:first-child{ padding-left:.2rem; }
-  .trust svg{ width:27px; height:27px; color:var(--gold); flex:none; }
-  .trust b{ display:block; font-size:.95rem; font-weight:700; }
-  .trust span{ display:block; font-size:.83rem; color:#B4AB97; margin-top:.1rem; }
+  .trust svg{ width:27px; height:27px; color:var(--accent-alt); flex:none; }
+  .trust b{ display:block; font-size:.95rem; font-weight:700; color:var(--paper); }
+  .trust span{ display:block; font-size:.83rem; color:rgba(250,250,247,.7); margin-top:.1rem; }
 
   /* ---------- shared section chrome ---------- */
   .section{ padding:clamp(3.5rem,7vw,5.5rem) var(--pad); }
@@ -161,159 +168,158 @@
     display:flex; align-items:flex-end; justify-content:space-between; gap:2rem;
     margin-bottom:clamp(2rem,4vw,3rem);
   }
-  .sec-head h2{ font-size:clamp(1.85rem,3vw,2.5rem); line-height:1.12; letter-spacing:-.01em; max-width:22ch; }
+  .sec-head h2{ font-size:clamp(1.85rem,3vw,2.5rem); line-height:1.12; letter-spacing:-.01em; max-width:22ch; color:var(--ink); }
   .sec-link{
     display:inline-flex; align-items:center; gap:.45rem; flex:none;
     font-weight:700; font-size:.93rem; text-decoration:none;
-    border-bottom:2px solid var(--gold); padding-bottom:.2rem;
-    transition:color .18s ease;
+    border-bottom:2px solid var(--accent); padding-bottom:.2rem;
+    color:var(--ink);
+    transition:color .18s ease, border-color .18s ease;
   }
   .sec-link svg{ width:15px; height:15px; transition:transform .18s ease; }
-  .sec-link:hover{ color:var(--gold-ink); }
+  .sec-link:hover{ color:var(--accent-alt); }
   .sec-link:hover svg{ transform:translateX(3px); }
 
   /* ---------- collections ---------- */
-  .collections{ background:var(--cream); }
+  .collections{ background:var(--paper); }
   .coll-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:1.1rem; }
   .coll{
-    border-radius:16px; overflow:hidden; text-decoration:none;
-    box-shadow:0 1px 2px rgba(34,28,21,.06);
+    border-radius:var(--radius-lg); overflow:hidden; text-decoration:none;
     transition:transform .22s ease, box-shadow .22s ease;
     display:flex; flex-direction:column;
-    animation: slideUpFade 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    animation-delay: calc(var(--index) * 40ms);
+    animation: fadeUp var(--duration-normal) var(--easing) forwards;
     opacity: 0;
     transform: translateY(20px);
   }
-  @keyframes slideUpFade{ to{ opacity:1; transform:translateY(0); } }
-  .coll:hover{ transform:translateY(-4px); box-shadow:0 18px 34px -18px rgba(34,28,21,.35); }
+  @keyframes fadeUp{ from{ opacity:0; transform:translateY(24px); } to{ opacity:1; transform:translateY(0); } }
+  .coll:hover{ transform:translateY(-4px); box-shadow:0 12px 20px -12px rgba(10,10,9,.2); }
   .coll .fig{ padding:1.6rem 1.4rem .4rem; }
-  .coll .fig svg{ width:100%; height:auto; filter:drop-shadow(0 10px 14px rgba(20,16,10,.18)); transition:transform .22s ease; }
+  .coll .fig svg{ width:100%; height:auto; filter:drop-shadow(0 8px 12px rgba(10,10,9,.15)); transition:transform .22s ease; }
   .coll:hover .fig svg{ transform:translateY(-3px) scale(1.02); }
   .coll .meta{ padding:.9rem 1.4rem 1.35rem; margin-top:auto; }
-  .coll h3{ font-size:1.28rem; line-height:1.2; }
-  .coll .count{ display:block; font-size:.8rem; font-weight:600; letter-spacing:.05em; text-transform:uppercase; margin-top:.45rem; opacity:.75; }
+  .coll h3{ font-size:1.28rem; line-height:1.2; color:var(--ink); }
+  .coll .count{ display:block; font-size:.8rem; font-weight:600; letter-spacing:.05em; text-transform:uppercase; margin-top:.45rem; opacity:.75; color:var(--muted); }
   .coll .go{ display:inline-flex; align-items:center; gap:.4rem; font-size:.88rem; font-weight:700; margin-top:.8rem; }
   .coll .go svg{ width:14px; height:14px; transition:transform .18s ease; }
   .coll:hover .go svg{ transform:translateX(3px); }
-  .c-gold{ background:var(--gold); color:var(--ink); }
-  .c-deep{ background:var(--deep); color:var(--cream); }
-  .c-mist{ background:var(--mist); color:var(--ink); }
-  .c-clay{ background:#EBDCC0; color:var(--ink); }
+  .c-gold{ background:var(--accent); color:var(--paper); }
+  .c-deep{ background:var(--accent-alt); color:var(--paper); }
+  .c-mist{ background:var(--neutral-light); color:var(--ink); }
+  .c-clay{ background:var(--neutral-medium); color:var(--paper); }
 
   /* ---------- bestsellers ---------- */
-  .best{ background:var(--mist); }
+  .best{ background:var(--neutral-light); }
   .prod-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:1.1rem; }
   .prod{
-    background:#FBF7EC; border:1px solid var(--line); border-radius:16px;
+    background:var(--paper); border:1px solid rgba(10,10,9,.1); border-radius:var(--radius-lg);
     display:flex; flex-direction:column; overflow:hidden;
     transition:transform .22s ease, box-shadow .22s ease;
   }
-  .prod:hover{ transform:translateY(-4px); box-shadow:0 18px 34px -18px rgba(34,28,21,.3); }
+  .prod:hover{ transform:translateY(-4px); box-shadow:0 12px 20px -12px rgba(10,10,9,.2); }
   .prod .badge{
     position:absolute; top:.9rem; left:.9rem; z-index:1;
     font-size:.68rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase;
-    padding:.3rem .6rem; border-radius:999px;
+    padding:.3rem .6rem; border-radius:var(--radius);
   }
-  .badge.best{ background:var(--ink); color:var(--gold); }
-  .badge.new{ background:var(--deep); color:var(--cream); }
-  .badge.low{ background:#8F4520; color:var(--cream); }
-  .prod .fig{ position:relative; background:var(--mist-2); padding:1.7rem 1rem 1.2rem; display:grid; place-items:center; }
-  .prod .fig svg{ width:min(58%,150px); height:auto; filter:drop-shadow(0 12px 12px rgba(20,16,10,.22)); transition:transform .22s ease; }
+  .badge.best{ background:var(--accent); color:var(--paper); }
+  .badge.new{ background:var(--accent-alt); color:var(--paper); }
+  .badge.low{ background:var(--muted); color:var(--paper); }
+  .prod .fig{ position:relative; background:var(--neutral-light); padding:1.7rem 1rem 1.2rem; display:grid; place-items:center; }
+  .prod .fig svg{ width:min(58%,150px); height:auto; filter:drop-shadow(0 8px 12px rgba(10,10,9,.15)); transition:transform .22s ease; }
   .prod:hover .fig svg{ transform:translateY(-4px); }
   .prod .body{ padding:1.1rem 1.2rem 1.25rem; display:flex; flex-direction:column; gap:.5rem; flex:1; }
-  .prod h3{ font-size:1.22rem; line-height:1.2; }
+  .prod h3{ font-size:1.22rem; line-height:1.2; color:var(--ink); }
   .prod h3 a{ text-decoration:none; }
-  .prod h3 a:hover{ color:var(--gold-ink); }
-  .prod .desc{ font-size:.87rem; color:var(--ink-2); }
-  .rating{ display:flex; align-items:center; gap:.45rem; font-size:.82rem; font-weight:600; color:var(--ink-2); }
-  .stars{ display:inline-flex; gap:1px; color:var(--gold-2); }
+  .prod h3 a:hover{ color:var(--accent-alt); }
+  .prod .desc{ font-size:.87rem; color:var(--muted); }
+  .rating{ display:flex; align-items:center; gap:.45rem; font-size:.82rem; font-weight:600; color:var(--muted); }
+  .stars{ display:inline-flex; gap:1px; color:var(--accent); }
   .stars svg{ width:13px; height:13px; }
   .stars .off{ opacity:.32; }
-  .price{ font-weight:800; font-size:1.05rem; margin-top:auto; }
-  .price s{ font-weight:500; font-size:.85rem; color:var(--ink-2); margin-left:.45rem; }
+  .price{ font-weight:800; font-size:1.05rem; margin-top:auto; color:var(--accent); }
+  .price s{ font-weight:500; font-size:.85rem; color:var(--muted); margin-left:.45rem; }
   .add{
     margin:0 1.2rem 1.25rem; display:inline-flex; align-items:center; justify-content:center; gap:.5rem;
-    background:transparent; border:1.5px solid var(--ink); color:var(--ink);
-    font-family:var(--body); font-weight:800; font-size:.9rem;
-    padding:.7rem 1rem; border-radius:10px; cursor:pointer;
+    background:transparent; border:1px solid var(--ink); color:var(--ink);
+    font-family:var(--body-font); font-weight:800; font-size:.9rem;
+    padding:.7rem 1rem; border-radius:var(--radius); cursor:pointer;
     transition:background .18s ease, color .18s ease, border-color .18s ease;
   }
   .add svg{ width:14px; height:14px; }
-  .add:hover{ background:var(--saffron); border-color:var(--saffron); color:var(--ink); }
+  .add:hover{ background:var(--accent); border-color:var(--accent); color:var(--paper); }
 
   /* ---------- editorial ---------- */
-  .story{ background:var(--deep); color:var(--cream); }
+  .story{ background:var(--accent); color:var(--paper); }
   .story-in{ display:grid; grid-template-columns:1fr 1fr; gap:clamp(2.5rem,5vw,4.5rem); align-items:center; }
-  .story h2{ font-size:clamp(1.9rem,3.1vw,2.6rem); line-height:1.12; letter-spacing:-.01em; max-width:20ch; }
-  .story p{ margin-top:1.15rem; color:#D8D2C0; max-width:56ch; font-size:.99rem; }
-  .story p strong{ color:var(--cream); font-weight:700; }
+  .story h2{ font-size:clamp(1.9rem,3.1vw,2.6rem); line-height:1.12; letter-spacing:-.01em; max-width:20ch; color:var(--paper); }
+  .story p{ margin-top:1.15rem; color:rgba(250,250,247,.8); max-width:56ch; font-size:.99rem; }
+  .story p strong{ color:var(--paper); font-weight:700; }
   .story .gcode{
-    margin-top:1.6rem; padding:1rem 1.2rem; border:1px dashed rgba(245,237,220,.35); border-radius:12px;
-    font-size:.88rem; color:var(--cream);
+    margin-top:1.6rem; padding:1rem 1.2rem; border:1px dashed rgba(250,250,247,.3); border-radius:var(--radius-lg);
+    font-size:.88rem; color:rgba(250,250,247,.7);
   }
-  .story .gcode b{ color:var(--gold); font-weight:800; letter-spacing:.04em; }
+  .story .gcode b{ color:var(--accent-alt); font-weight:800; letter-spacing:.04em; }
   .btn.ghost{
-    margin-top:1.9rem; background:transparent; color:var(--cream);
-    border:1.5px solid var(--cream); box-shadow:none;
+    margin-top:1.9rem; background:transparent; color:var(--paper);
+    border:1px solid rgba(250,250,247,.3); box-shadow:none;
   }
-  .btn.ghost:hover{ background:var(--cream); color:var(--ink); transform:translateY(-1px); }
-  .story .scene svg{ width:100%; height:auto; border-radius:16px; }
+  .btn.ghost:hover{ background:rgba(250,250,247,.1); color:var(--ink); transform:translateY(-1px); }
+  .story .scene svg{ width:100%; height:auto; border-radius:var(--radius-xl); }
 
   /* ---------- reviews ---------- */
-  .reviews{ background:var(--cream); }
+  .reviews{ background:var(--paper); }
   .rev-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:1.1rem; }
   .rev{
-    background:#FBF7EC; border:1px solid var(--line); border-radius:16px;
+    background:var(--neutral-light); border:1px solid rgba(10,10,9,.1); border-radius:var(--radius-lg);
     padding:1.6rem 1.5rem 1.5rem; display:flex; flex-direction:column; gap:.9rem;
-    box-shadow:0 1px 2px rgba(34,28,21,.05);
+    box-shadow:0 1px 2px rgba(10,10,9,.05);
   }
   .rev .stars svg{ width:15px; height:15px; }
   .rev blockquote{ font-size:.95rem; color:var(--ink); }
-  .rev footer{ margin-top:auto; font-size:.84rem; color:var(--ink-2); }
+  .rev footer{ margin-top:auto; font-size:.84rem; color:var(--muted); }
   .rev footer b{ display:block; color:var(--ink); font-weight:700; font-size:.9rem; }
-  .rev footer .vb{ color:var(--deep); font-weight:700; }
+  .rev footer .vb{ color:var(--accent-alt); font-weight:700; }
 
   /* ---------- newsletter ---------- */
-  .news{ background:var(--deep-2); color:var(--cream); }
+  .news{ background:var(--accent); color:var(--paper); }
   .news-in{ display:grid; grid-template-columns:1.1fr .9fr; gap:clamp(2rem,5vw,4rem); align-items:center; }
-  .news h2{ font-size:clamp(1.7rem,2.7vw,2.25rem); line-height:1.15; }
-  .news p{ margin-top:.9rem; color:#C9C2AF; font-size:.94rem; max-width:46ch; }
+  .news h2{ font-size:clamp(1.7rem,2.7vw,2.25rem); line-height:1.15; color:var(--paper); }
+  .news p{ margin-top:.9rem; color:rgba(250,250,247,.8); font-size:.94rem; max-width:46ch; }
   .news form{ display:flex; flex-direction:column; gap:.7rem; }
-  .news label{ font-size:.85rem; font-weight:700; letter-spacing:.03em; }
+  .news label{ font-size:.85rem; font-weight:700; letter-spacing:.03em; color:var(--paper); }
   .field{ display:flex; gap:.6rem; }
   .field input{
-    flex:1; min-width:0; font-family:var(--body); font-size:.95rem;
-    padding:.9rem 1rem; border-radius:10px; border:1px solid rgba(245,237,220,.3);
-    background:rgba(245,237,220,.07); color:var(--cream);
+    flex:1; min-width:0; font-family:var(--body-font); font-size:.95rem;
+    padding:.9rem 1rem; border-radius:var(--radius); border:1px solid rgba(250,250,247,.3);
+    background:rgba(250,250,247,.07); color:var(--paper);
   }
-  .field input::placeholder{ color:#A79F8B; }
-  .field input:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
-  .news .fine{ font-size:.78rem; color:#A79F8B; }
+  .field input::placeholder{ color:rgba(250,250,247,.6); }
+  .field input:focus-visible{ outline:2px solid var(--accent-alt); outline-offset:2px; }
+  .news .fine{ font-size:.78rem; color:rgba(250,250,247,.6); }
 
   /* ---------- footer ---------- */
-  .site-foot{ background:var(--ink); color:var(--cream); border-top:1px solid var(--line-dark); }
+  .site-foot{ background:var(--ink); color:var(--paper); border-top:1px solid rgba(250,250,247,.2); }
   .foot-in{
     max-width:1240px; margin-inline:auto; padding:clamp(2.8rem,5vw,4rem) var(--pad) 0;
     display:grid; grid-template-columns:1.5fr 1fr 1fr 1fr; gap:2.5rem;
   }
-  .foot-brand .logo .word{ font-size:1.3rem; }
-  .foot-brand p{ margin-top:1.1rem; font-size:.87rem; color:#B4AB97; max-width:34ch; }
-  .foot-brand address{ margin-top:1.1rem; font-style:normal; font-size:.83rem; color:#B4AB97; line-height:1.8; }
-  .foot-col h3{ font-family:var(--body); font-size:.78rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); margin-bottom:1.1rem; }
+  .foot-brand .logo .word{ font-size:1.3rem; color:var(--paper); }
+  .foot-brand p{ margin-top:1.1rem; font-size:.87rem; color:rgba(250,250,247,.6); max-width:34ch; }
+  .foot-brand address{ margin-top:1.1rem; font-style:normal; font-size:.83rem; color:rgba(250,250,247,.6); line-height:1.8; }
+  .foot-col h3{ font-family:var(--body-font); font-size:.78rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); margin-bottom:1.1rem; }
   .foot-col ul{ list-style:none; display:grid; gap:.55rem; }
-  .foot-col a{ text-decoration:none; font-size:.9rem; color:#CBC3B2; transition:color .15s ease; }
-  .foot-col a:hover{ color:var(--gold); }
+  .foot-col a{ text-decoration:none; font-size:.9rem; color:rgba(250,250,247,.6); transition:color .15s ease; }
+  .foot-col a:hover{ color:var(--accent-alt); }
   .foot-bar{
     max-width:1240px; margin:2.8rem auto 0; padding:1.3rem var(--pad) 1.6rem;
-    border-top:1px solid var(--line-dark);
+    border-top:1px solid rgba(250,250,247,.2);
     display:flex; align-items:center; justify-content:space-between; gap:1.2rem; flex-wrap:wrap;
-    font-size:.78rem; color:#A79F8B;
+    font-size:.78rem; color:rgba(250,250,247,.6);
   }
   .pays{ display:flex; gap:.45rem; list-style:none; }
   .pays li{
-    border:1px solid rgba(245,237,220,.25); border-radius:6px;
-    padding:.22rem .55rem; font-size:.68rem; font-weight:700; letter-spacing:.05em; color:#CBC3B2;
+    border:1px solid rgba(245,237,220,.25); border-radius:var(--radius);
+    padding:.22rem .55rem; font-size:.68rem; font-weight:700; letter-spacing:.05em; color:rgba(250,250,247,.6);
   }
 
   /* ---------- responsive ---------- */
@@ -332,13 +338,14 @@
     .announce .dispatch, .announce .sep{ display:none; }
     .trust ul{ grid-template-columns:1fr; padding-bottom:1.2rem; }
     .trust li{ padding:.85rem .2rem; }
-    .trust li + li{ border-left:0; border-top:1px solid var(--line-dark); }
+    .trust li + li{ border-left:0; border-top:1px solid rgba(250,250,247,.2); }
     .coll-grid, .prod-grid{ grid-template-columns:1fr; }
     .sec-head{ flex-direction:column; align-items:flex-start; gap:1rem; }
     .field{ flex-direction:column; }
     .foot-in{ grid-template-columns:1fr; gap:2rem; }
     .hero-cta .btn{ width:100%; justify-content:center; }
   }
+  @media (max-width: 720px){ * { animation: none !important; transition: none !important; } }
   @media (prefers-reduced-motion: reduce){
     html{ scroll-behavior:auto; }
     *,*::before,*::after{ animation:none !important; transition:none !important; }
@@ -355,12 +362,12 @@
 </svg>
 
 <div class="announce">
-  Free shipping over ₹499<span class="sep">·</span><span class="dispatch">Dispatched within 24 hours from Guwahati</span>
+  Free shipping over â‚¹499<span class="sep">Â·</span><span class="dispatch">Dispatched within 24 hours from Guwahati</span>
 </div>
 
 <header class="site-head">
   <div class="head-in">
-    <a class="logo" href="#" aria-label="Sonai Chai Co. — home">
+    <a class="logo" href="#" aria-label="Sonai Chai Co. â€” home">
       <svg viewBox="0 0 32 32" aria-hidden="true">
         <path d="M6 26C6 13 15 5 27 5c0 12-8 21-21 21z" fill="currentColor"/>
         <path d="M9 23C13 17 18 12 24 8" stroke="#221C15" stroke-width="1.6" fill="none" stroke-linecap="round"/>
@@ -397,13 +404,13 @@
     <div class="hero-in">
       <div class="copy">
         <h1 id="hero-h">Assam tea with its <em>garden on the label.</em></h1>
-        <p class="lede">Single-estate leaves from the Dihing valley, hand-plucked, rolled and dried at our own factory — then tested twice by independent labs for purity and pesticide load. What reaches your kettle is exactly what the garden grew.</p>
+        <p class="lede">Single-estate leaves from the Dihing valley, hand-plucked, rolled and dried at our own factory â€” then tested twice by independent labs for purity and pesticide load. What reaches your kettle is exactly what the garden grew.</p>
         <div class="hero-cta">
           <a class="btn" href="#best">
             Shop bestsellers
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
           </a>
-          <p class="hero-note">Tins from ₹299. Free shipping over ₹499. Love it or it's on us.</p>
+          <p class="hero-note">Tins from â‚¹299. Free shipping over â‚¹499. Love it or it's on us.</p>
         </div>
       </div>
       <div class="hero-visual">
@@ -493,7 +500,7 @@
       </div>
       <div class="coll-grid">
 
-        <a class="coll c-gold" href="#" aria-label="Shop Classic Black — 9 items, from ₹299" style="--index:0">
+        <a class="coll c-gold" href="#" aria-label="Shop Classic Black â€” 9 items, from â‚¹299" style="--index:0">
           <div class="fig">
             <svg viewBox="0 0 200 170" aria-hidden="true">
               <rect x="66" y="26" width="68" height="20" rx="8" fill="#2A2118"/>
@@ -501,27 +508,27 @@
               <rect x="60" y="58" width="80" height="7" fill="#E0A62B" opacity=".85"/>
               <rect x="72" y="78" width="56" height="46" rx="6" fill="#F5EDDC"/>
               <path d="M92 108c0-12 8-20 20-21-1 12-9 20-20 21z" fill="#1E3B2A"/>
-              <text x="100" y="120" text-anchor="middle" font-family="Figtree, sans-serif" font-size="8" font-weight="700" fill="#2A2118" letter-spacing="1">CTC · 250 g</text>
+              <text x="100" y="120" text-anchor="middle" font-family="Archivo, sans-serif"
               <rect x="66" y="50" width="8" height="92" rx="4" fill="#FFFFFF" opacity=".08"/>
             </svg>
           </div>
           <div class="meta">
             <h3>Classic Black</h3>
-            <span class="count">9 teas · from ₹299</span>
+            <span class="count">9 teas Â· from â‚¹299</span>
             <span class="go">Shop the range
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
             </span>
           </div>
         </a>
 
-        <a class="coll c-deep" href="#" aria-label="Shop Herbal and Wellness — 7 items, from ₹329" style="--index:1">
+        <a class="coll c-deep" href="#" aria-label="Shop Herbal and Wellness â€” 7 items, from â‚¹329" style="--index:1">
           <div class="fig">
             <svg viewBox="0 0 200 170" aria-hidden="true">
               <rect x="70" y="30" width="60" height="18" rx="7" fill="#F5EDDC"/>
               <rect x="64" y="44" width="72" height="102" rx="10" fill="#2E5540"/>
               <circle cx="100" cy="86" r="17" fill="none" stroke="#F5EDDC" stroke-width="2"/>
               <path d="M92 94c0-9 6-15 15-16-1 9-7 15-15 16z" fill="#F5EDDC"/>
-              <text x="100" y="122" text-anchor="middle" font-family="Figtree, sans-serif" font-size="8" font-weight="700" fill="#F5EDDC" letter-spacing="2">HERBAL</text>
+              <text x="100" y="122" text-anchor="middle" font-family="Archivo, sans-serif"
               <g stroke="#F5EDDC" stroke-width="2" fill="none" stroke-linecap="round">
                 <path d="M156 132c10-8 14-20 10-32"/>
                 <path d="M150 146c14 2 26-4 32-16"/>
@@ -531,14 +538,14 @@
           </div>
           <div class="meta">
             <h3>Herbal &amp; Wellness</h3>
-            <span class="count">7 blends · from ₹329</span>
+            <span class="count">7 blends Â· from â‚¹329</span>
             <span class="go">Shop the range
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
             </span>
           </div>
         </a>
 
-        <a class="coll c-mist" href="#" aria-label="Shop Delicate Whites and Greens — 4 items, from ₹449" style="--index:2">
+        <a class="coll c-mist" href="#" aria-label="Shop Delicate Whites and Greens â€” 4 items, from â‚¹449" style="--index:2">
           <div class="fig">
             <svg viewBox="0 0 200 170" aria-hidden="true">
               <rect x="74" y="22" width="52" height="16" rx="7" fill="#8B937F"/>
@@ -548,19 +555,19 @@
                 <path d="M98 96c-10-2-16-9-17-19 10 1 16 8 17 19z" fill="#1E3B2A" stroke="none"/>
                 <path d="M104 74c9-4 14-11 14-21-9 2-14 10-14 21z" fill="#1E3B2A" stroke="none"/>
               </g>
-              <text x="100" y="138" text-anchor="middle" font-family="Figtree, sans-serif" font-size="8" font-weight="700" fill="#4A5240" letter-spacing="2">WHITE · GREEN</text>
+              <text x="100" y="138" text-anchor="middle" font-family="Archivo, sans-serif"
             </svg>
           </div>
           <div class="meta">
             <h3>Delicate Whites &amp; Greens</h3>
-            <span class="count">4 teas · from ₹449</span>
+            <span class="count">4 teas Â· from â‚¹449</span>
             <span class="go">Shop the range
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
             </span>
           </div>
         </a>
 
-        <a class="coll c-clay" href="#" aria-label="Shop Masala and Chai Kits — 3 items, from ₹349">
+        <a class="coll c-clay" href="#" aria-label="Shop Masala and Chai Kits â€” 3 items, from â‚¹349">
           <div class="fig">
             <svg viewBox="0 0 200 170" aria-hidden="true">
               <path d="M64 66h72l-8 62a14 14 0 0 1-14 12H86a14 14 0 0 1-14-12l-8-62z" fill="#B95D2E"/>
@@ -577,7 +584,7 @@
           </div>
           <div class="meta">
             <h3>Masala &amp; Chai Kits</h3>
-            <span class="count">3 kits · from ₹349</span>
+            <span class="count">3 kits Â· from â‚¹349</span>
             <span class="go">Shop the range
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
             </span>
@@ -609,8 +616,8 @@
               <rect x="40" y="52" width="80" height="6" fill="#E0A62B" opacity=".85"/>
               <rect x="52" y="76" width="56" height="62" rx="6" fill="#F5EDDC"/>
               <path d="M72 116c0-14 9-23 23-24-1 14-10 23-23 24z" fill="#1E3B2A"/>
-              <text x="80" y="130" text-anchor="middle" font-family="Figtree, sans-serif" font-size="8.5" font-weight="700" fill="#2A2118" letter-spacing="1">CLASSIC ASSAM</text>
-              <text x="80" y="164" text-anchor="middle" font-family="Figtree, sans-serif" font-size="8" font-weight="600" fill="#CBC3B2" letter-spacing="2">CTC · 250 g</text>
+              <text x="80" y="130" text-anchor="middle" font-family="Archivo, sans-serif"
+              <text x="80" y="164" text-anchor="middle" font-family="Archivo, sans-serif"
               <rect x="46" y="42" width="8" height="120" rx="4" fill="#FFFFFF" opacity=".08"/>
             </svg>
           </div>
@@ -623,7 +630,7 @@
               4.9 (2,140)
             </div>
             <p class="desc">Malty, strong, built for milk. The second flush that made the garden.</p>
-            <p class="price">₹349 <s>₹399</s></p>
+            <p class="price">â‚¹349 <s>â‚¹399</s></p>
           </div>
           <button class="add" type="button">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
@@ -644,8 +651,8 @@
                 <path d="M88 120c10-2 16-9 16-19"/>
               </g>
               <path d="M74 104c4-6 10-8 16-6-3 7-9 9-16 6z" fill="#F5EDDC"/>
-              <text x="80" y="132" text-anchor="middle" font-family="Figtree, sans-serif" font-size="8" font-weight="700" fill="#F5EDDC" letter-spacing="1">KULHAD MASALA</text>
-              <text x="80" y="164" text-anchor="middle" font-family="Figtree, sans-serif" font-size="8" font-weight="600" fill="#5A5142" letter-spacing="2">LOOSE LEAF · 250 g</text>
+              <text x="80" y="132" text-anchor="middle" font-family="Archivo, sans-serif"
+              <text x="80" y="164" text-anchor="middle" font-family="Archivo, sans-serif"
               <rect x="46" y="42" width="8" height="120" rx="4" fill="#FFFFFF" opacity=".35"/>
             </svg>
           </div>
@@ -658,7 +665,7 @@
               4.8 (1,317)
             </div>
             <p class="desc">Ginger, cardamom and clove ground in small batches over our CTC base.</p>
-            <p class="price">₹379</p>
+            <p class="price">â‚¹379</p>
           </div>
           <button class="add" type="button">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
@@ -677,8 +684,8 @@
                 <path d="M80 122c-2-14 2-26 12-34"/>
                 <path d="M79 106c-7-1-11-6-12-13 7 1 11 6 12 13z" fill="#1E3B2A" stroke="none"/>
               </g>
-              <text x="80" y="132" text-anchor="middle" font-family="Figtree, sans-serif" font-size="7.5" font-weight="700" fill="#2A2118" letter-spacing="1">NIGHT CAP</text>
-              <text x="80" y="164" text-anchor="middle" font-family="Figtree, sans-serif" font-size="8" font-weight="600" fill="#CBC3B2" letter-spacing="2">HERBAL · 100 g</text>
+              <text x="80" y="132" text-anchor="middle" font-family="Archivo, sans-serif"
+              <text x="80" y="164" text-anchor="middle" font-family="Archivo, sans-serif"
               <rect x="46" y="42" width="8" height="120" rx="4" fill="#FFFFFF" opacity=".08"/>
             </svg>
           </div>
@@ -691,7 +698,7 @@
               4.7 (986)
             </div>
             <p class="desc">Caffeine-free fennel, ajwain and cardamom. The 9 pm cup, sorted.</p>
-            <p class="price">₹299</p>
+            <p class="price">â‚¹299</p>
           </div>
           <button class="add" type="button">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
@@ -708,13 +715,13 @@
               <rect x="40" y="52" width="80" height="6" fill="#E0A62B" opacity=".8"/>
               <rect x="52" y="76" width="56" height="62" rx="6" fill="#F5EDDC"/>
               <path d="M70 118c2-13 11-20 24-20-2 13-11 20-24 20z" fill="#B95D2E"/>
-              <text x="80" y="132" text-anchor="middle" font-family="Figtree, sans-serif" font-size="7.5" font-weight="700" fill="#2A2118" letter-spacing="1">FIRST FLUSH '26</text>
-              <text x="80" y="164" text-anchor="middle" font-family="Figtree, sans-serif" font-size="8" font-weight="600" fill="#E8CDB8" letter-spacing="2">ORTHDOO · 100 g</text>
+              <text x="80" y="132" text-anchor="middle" font-family="Archivo, sans-serif"
+              <text x="80" y="164" text-anchor="middle" font-family="Archivo, sans-serif"
               <rect x="46" y="42" width="8" height="120" rx="4" fill="#FFFFFF" opacity=".1"/>
             </svg>
           </div>
           <div class="body">
-            <h3><a href="#">Darjeeling First Flush ’26</a></h3>
+            <h3><a href="#">Darjeeling First Flush â€™26</a></h3>
             <div class="rating">
               <span class="stars" role="img" aria-label="Rated 4.8 out of 5">
                 <svg aria-hidden="true"><use href="#ic-star"/></svg><svg aria-hidden="true"><use href="#ic-star"/></svg><svg aria-hidden="true"><use href="#ic-star"/></svg><svg aria-hidden="true"><use href="#ic-star"/></svg><svg aria-hidden="true"><use href="#ic-star"/></svg>
@@ -722,7 +729,7 @@
               4.8 (2,405)
             </div>
             <p class="desc">Light, floral, gone by June. This year's plating is already 80% sold.</p>
-            <p class="price">₹549</p>
+            <p class="price">â‚¹549</p>
           </div>
           <button class="add" type="button">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
@@ -739,9 +746,9 @@
     <div class="shell story-in">
       <div>
         <h2 id="story-h">From the Dihing valley to your kettle, in ten days.</h2>
-        <p>The Dihing river runs black-brown through the Lakhimpur district of upper Assam, and it deposits the same silt every year that makes our leaves taste of malt and honey. <strong>Second flush arrives with the first hot wind of March</strong> — two soft leaves and the bud, hand-plucked before nine in the morning while the dew is still on the row.</p>
-        <p>Every walker on the garden is on our rolls: Sunita plucks the eastern plot, Boro has picked the same forty rows for eleven seasons. The leaf is withered, rolled and fired at our own factory two kilometres from the row — never in a broker's godown. <strong>Plucked Monday, in your pouch by the following Monday.</strong> No middlemen, no "natural flavours", no stock sitting in a warehouse for a year.</p>
-        <p class="gcode">Every pouch carries a <b>garden code</b> — scan it and read the week it was plucked and the name of the person who picked it.</p>
+        <p>The Dihing river runs black-brown through the Lakhimpur district of upper Assam, and it deposits the same silt every year that makes our leaves taste of malt and honey. <strong>Second flush arrives with the first hot wind of March</strong> â€” two soft leaves and the bud, hand-plucked before nine in the morning while the dew is still on the row.</p>
+        <p>Every walker on the garden is on our rolls: Sunita plucks the eastern plot, Boro has picked the same forty rows for eleven seasons. The leaf is withered, rolled and fired at our own factory two kilometres from the row â€” never in a broker's godown. <strong>Plucked Monday, in your pouch by the following Monday.</strong> No middlemen, no "natural flavours", no stock sitting in a warehouse for a year.</p>
+        <p class="gcode">Every pouch carries a <b>garden code</b> â€” scan it and read the week it was plucked and the name of the person who picked it.</p>
         <a class="btn ghost" href="#">
           Read the origin journal
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
@@ -795,7 +802,7 @@
           <blockquote>"I grew up on teabags and didn't believe the hype about loose leaf until the Classic Assam. It's just... chai. Proper chai. My 6 pm kettle has not been the same since."</blockquote>
           <footer>
             <b>Aishwarya R.</b>
-            Pune · <span class="vb">Verified buyer</span> · Classic Assam CTC
+            Pune Â· <span class="vb">Verified buyer</span> Â· Classic Assam CTC
           </footer>
         </article>
 
@@ -803,10 +810,10 @@
           <span class="stars" role="img" aria-label="Rated 5 out of 5">
             <svg aria-hidden="true"><use href="#ic-star"/></svg><svg aria-hidden="true"><use href="#ic-star"/></svg><svg aria-hidden="true"><use href="#ic-star"/></svg><svg aria-hidden="true"><use href="#ic-star"/></svg><svg aria-hidden="true"><use href="#ic-star"/></svg>
           </span>
-          <blockquote>"Ordered the Kulhad Masala on a Tuesday, it was at my mother's house in Siliguri by Friday — and the pouch told me which week it was plucked. Nobody does that. Obsessed is an understatement."</blockquote>
+          <blockquote>"Ordered the Kulhad Masala on a Tuesday, it was at my mother's house in Siliguri by Friday â€” and the pouch told me which week it was plucked. Nobody does that. Obsessed is an understatement."</blockquote>
           <footer>
             <b>Imran S.</b>
-            Bengaluru · <span class="vb">Verified buyer</span> · Kulhad Masala
+            Bengaluru Â· <span class="vb">Verified buyer</span> Â· Kulhad Masala
           </footer>
         </article>
 
@@ -817,7 +824,7 @@
           <blockquote>"The Night Cap is the only thing that gets me off my phone by 10.40 pm. Docking one star only because I keep finishing the tin before the monthly refill ships."</blockquote>
           <footer>
             <b>Deepa K.</b>
-            Guwahati · <span class="vb">Verified buyer</span> · Cardamom Night Cap
+            Guwahati Â· <span class="vb">Verified buyer</span> Â· Cardamom Night Cap
           </footer>
         </article>
 
@@ -830,7 +837,7 @@
     <div class="shell news-in">
       <div>
         <h2 id="news-h">Ten percent off your first tin.</h2>
-        <p>Join the list for the Sunday leaf — one brewing guide, one new harvest, nothing else. Subscribers get 10% off their first order and first look at single-week lots before they sell out.</p>
+        <p>Join the list for the Sunday leaf â€” one brewing guide, one new harvest, nothing else. Subscribers get 10% off their first order and first look at single-week lots before they sell out.</p>
       </div>
       <form action="#" method="post">
         <label for="email">Email address</label>
@@ -849,7 +856,7 @@
 <footer class="site-foot">
   <div class="foot-in">
     <div class="foot-brand">
-      <a class="logo" href="#" aria-label="Sonai Chai Co. — home">
+      <a class="logo" href="#" aria-label="Sonai Chai Co. â€” home">
         <svg viewBox="0 0 32 32" aria-hidden="true">
           <path d="M6 26C6 13 15 5 27 5c0 12-8 21-21 21z" fill="currentColor"/>
           <path d="M9 23C13 17 18 12 24 8" stroke="#221C15" stroke-width="1.6" fill="none" stroke-linecap="round"/>
@@ -859,7 +866,7 @@
       <p>Single-estate tea from the Dihing valley, Assam. Packed fresh in Guwahati, lab-tested every batch since 2019.</p>
       <address>
         Sonai Chai Co., Walking Club Rd, Guwahati, Assam 781001<br>
-        <a href="mailto:hello@sonaicha.in">hello@sonaicha.in</a> · +91 361 456 0190<br>
+        <a href="mailto:hello@sonaicha.in">hello@sonaicha.in</a> Â· +91 361 456 0190<br>
         GSTIN 18AAECS1234F1Z5
       </address>
     </div>
@@ -878,7 +885,7 @@
       <ul>
         <li><a href="#story">Our story</a></li>
         <li><a href="#">Lab reports</a></li>
-        <li><a href="#">Wholesale &amp; cafés</a></li>
+        <li><a href="#">Wholesale &amp; cafÃ©s</a></li>
         <li><a href="#">Journal</a></li>
       </ul>
     </nav>
@@ -893,7 +900,7 @@
     </nav>
   </div>
   <div class="foot-bar">
-    <p>© 2026 Sonai Chai Co. All rights reserved. · Prices inclusive of taxes.</p>
+    <p>Â© 2026 Sonai Chai Co. All rights reserved. Â· Prices inclusive of taxes.</p>
     <ul class="pays" aria-label="Accepted payment methods">
       <li>UPI</li><li>VISA</li><li>Mastercard</li><li>RuPay</li><li>AMEX</li>
     </ul>

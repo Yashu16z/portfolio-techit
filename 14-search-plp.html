@@ -2,684 +2,1686 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Search: vitamin c serum — Oriza Skin</title>
-<meta name="description" content="Site search results mockup for a fictional Indian D2C skincare brand.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+<title>Search Results PLP — Oriza Skin</title>
+<meta name="description" content="Search results and a product listing with filters, quick-add, and a zero-results state that still sells. Concept work by Yash Srivastava.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   /* Mobile optimization: disable complex animations on small screens */
   @media (max-width: 720px) { * { animation: none !important; transition: none !important; } }
   </style>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --porcelain:#F4F2EC;
-    --card:#FFFFFF;
-    --ink:#161A26;
-    --cobalt:#2440D8;
-    --cobalt-deep:#182F9E;
-    --cobalt-line:rgba(36,64,216,.35);
-    --line:#DDD9CD;
-    --amber:#7A4E00;
-    --amber-bg:#F4E5C2;
-    --star:#8A5A00;
-    --disp:"Archivo",sans-serif;
-    --body:"IBM Plex Sans",sans-serif;
+  :root {
+    --paper: #FAFAF7;
+    --ink: #0A0A09;
+    --accent: #C41E3A;
+    --display: "Instrument Serif", serif;
+    --body: "Archivo", sans-serif;
+
+    /* Typography tokens (VectorLab: 3 weights max, no >600) */
+    --font-regular: 400;
+    --font-medium: 500;
+    --font-semibold: 600;
+    --text-meta: 0.75rem;
+    --text-secondary: 0.875rem;
+    --text-body: 1rem;
+
+    /* Line heights: tight for headings, open for body */
+    --leading-tight: 1.15;
+    --leading-body: 1.55;
+    --leading-meta: 1.4;
+
+    /* Motion tokens (VectorLab: 100/150/200/300ms only) */
+    --motion-100: 100ms;
+    --motion-150: 150ms;
+    --motion-200: 200ms;
+    --motion-300: 300ms;
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
   }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{
-    background:var(--porcelain);
-    color:var(--ink);
-    font:400 15px/1.5 var(--body);
-    -webkit-font-smoothing:antialiased;
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: var(--text-body);
+    font-weight: var(--font-regular);
+    line-height: var(--leading-body);
+    -webkit-font-smoothing: antialiased;
+    opacity: 0;
+    transform: translateY(12px);
+    animation: fadeInUp var(--motion-300) var(--ease-out) 0.15s forwards;
   }
-  ::selection{background:var(--cobalt);color:#fff}
-  a{color:var(--cobalt)}
-  :focus-visible{outline:2px solid var(--cobalt);outline-offset:2px;border-radius:2px}
-  .wrap{max-width:1240px;margin:0 auto;padding:0 24px}
 
-  /* ---------- utility bar ---------- */
+  @keyframes fadeInUp {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
 
-/* Entrance animations for header and filter bar */
-header.site{animation:headerSlide .4s ease-out .1s both}
-aside.filters{animation:filterSlide .4s ease-out .2s both}
+  @media (prefers-reduced-motion: reduce) {
+    body {
+      animation: none;
+      opacity: 1;
+      transform: none;
+    }
+    .piece, .piece .title .arrow, .statement h1, .statement .sub, .note h2, .note p, .work h2, .cta, .foot-links a, .content-wrapper * {
+      animation: none !important;
+      transition: none !important;
+      transform: none !important;
+      opacity: 1 !important;
+    }
+  }
 
-@keyframes headerSlide{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
-@keyframes filterSlide{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-  .util{background:var(--ink);color:#E8E5DA;font-size:12.5px;letter-spacing:.02em}
-  .util .wrap{display:flex;justify-content:space-between;gap:16px;padding-top:7px;padding-bottom:7px}
-  .util p span{color:#fff;font-weight:500}
+  ::selection { background: var(--accent); color: var(--paper); }
+
+  a { color: inherit; }
+
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+    border-radius: 1px;
+  }
+
+  .wrap {
+    max-width: 68rem;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
 
   /* ---------- header ---------- */
-  header.site{background:var(--card);border-bottom:1px solid var(--line)}
-  .head-row{display:flex;align-items:center;gap:28px;padding-top:16px;padding-bottom:16px}
-  .logo{font:700 21px/1 var(--disp);letter-spacing:.04em;color:var(--ink);text-decoration:none;white-space:nowrap}
-  .logo sup{font-size:9px;letter-spacing:.14em;color:var(--cobalt);margin-left:5px;vertical-align:.6em}
-  nav.main{display:flex;gap:22px;margin-right:auto}
-  nav.main a{font-size:14px;font-weight:500;color:var(--ink);text-decoration:none;padding:4px 0}
-  nav.main a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px;text-decoration-color:var(--cobalt)}
-  nav.main a[aria-current="page"]{color:var(--cobalt);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
-  .head-act{display:flex;align-items:center;gap:18px}
-  .head-act a.cart{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--ink);text-decoration:none}
-  .count{background:var(--cobalt);color:#fff;font-size:11px;font-weight:600;min-width:18px;height:18px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;padding:0 5px}
 
-  /* ---------- search bar ---------- */
-  .searchbar{border-top:1px solid var(--line)}
-  .searchbar .wrap{padding-top:18px;padding-bottom:18px}
-  .searchform{display:flex;max-width:780px}
-  .searchform input{
-    flex:1;min-width:0;height:50px;
-    border:1.5px solid var(--ink);border-right:0;border-radius:6px 0 0 6px;
-    background:var(--card);color:var(--ink);
-    font:400 15.5px var(--body);padding:0 16px;
-  }
-  .searchform input::placeholder{color:#5C6070}
-  .searchform input:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px}
-  .searchform button{
-    height:50px;padding:0 26px;border:0;border-radius:0 6px 6px 0;
-    background:var(--cobalt);color:#fff;
-    font:600 14.5px var(--body);letter-spacing:.02em;cursor:pointer;
-  }
-  .searchform button:hover{background:var(--cobalt-deep)}
-  .hint{font-size:12.5px;color:#4E5364;margin-top:10px;max-width:780px}
-
-  /* ---------- results layout ---------- */
-  .results{display:grid;grid-template-columns:236px minmax(0,1fr);gap:40px;padding-top:28px;padding-bottom:64px;align-items:start}
-
-  /* ---------- filter rail ---------- */
-  aside.filters h2{font:600 13px var(--disp);letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px}
-  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
-  .chip{
-    display:inline-flex;align-items:center;gap:8px;
-    background:var(--cobalt);color:#fff;border-radius:999px;
-    font-size:12.5px;font-weight:500;padding:6px 8px 6px 14px;
-  }
-  .chip .x{display:inline-flex;width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,.22);align-items:center;justify-content:center}
-  fieldset.fgroup{border:0;border-top:1px solid var(--line);padding:16px 0 18px;animation:filterGroup .35s ease-out both}
-  fieldset.fgroup:last-of-type{border-bottom:1px solid var(--line)}
-  fieldset.fgroup:nth-of-type(1){animation-delay:.3s}
-  fieldset.fgroup:nth-of-type(2){animation-delay:.34s}
-  fieldset.fgroup:nth-of-type(3){animation-delay:.38s}
-
-@keyframes filterGroup{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
-  fieldset.fgroup legend{font:600 13.5px var(--body);padding:0 0 10px}
-  .fopt{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:14px;cursor:pointer}
-  .fopt input{width:16px;height:16px;accent-color:var(--cobalt);cursor:pointer}
-  .fopt .n{margin-left:auto;font-size:12.5px;color:#4E5364;font-variant-numeric:tabular-nums}
-  .clearlink{display:inline-block;margin-top:16px;font-size:13.5px;font-weight:500;color:var(--cobalt);text-underline-offset:3px}
-
-  /* ---------- toolbar ---------- */
-  .toolbar{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:6px;animation:toolbarFade .3s ease-out .3s both}
-
-@keyframes toolbarFade{from{opacity:0}to{opacity:1}}
-  .toolbar h1{font:600 21px/1.3 var(--disp);letter-spacing:-.01em}
-  .toolbar h1 em{font-style:normal;color:var(--cobalt)}
-  .resultcount{font-size:13.5px;color:#4E5364;margin-top:3px}
-  .sortbox{display:flex;align-items:center;gap:10px;font-size:13.5px;color:#4E5364}
-  .sortbox select{
-    height:40px;border:1.5px solid var(--ink);border-radius:6px;background:var(--card);
-    color:var(--ink);font:500 14px var(--body);padding:0 34px 0 12px;cursor:pointer;
-    appearance:none;-webkit-appearance:none;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%23161A26' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
-    background-repeat:no-repeat;background-position:right 12px center;
+  header.site {
+    padding: 1.75rem 0 0;
   }
 
-  /* ---------- product grid ---------- */
-  .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:18px}
-  .card{
-    background:var(--card);border:1px solid var(--line);border-radius:10px;
-    display:flex;flex-direction:column;
-    transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
-  }
-  .card[hidden]{display:none}
-  .card:hover{transform:translateY(-2px);border-color:var(--cobalt-line);box-shadow:0 14px 28px -18px rgba(22,26,38,.35)}
-  .card.shown{animation:cardin .45s ease-out both}
-  .card.shown:nth-child(1){animation-delay:0ms}
-  .card.shown:nth-child(2){animation-delay:40ms}
-  .card.shown:nth-child(3){animation-delay:80ms}
-  .card.shown:nth-child(4){animation-delay:120ms}
-  .card.shown:nth-child(5){animation-delay:160ms}
-  .card.shown:nth-child(6){animation-delay:200ms}
-  .card.shown:nth-child(7){animation-delay:240ms}
-  .card.shown:nth-child(8){animation-delay:280ms}
-  .card.shown:nth-child(9){animation-delay:320ms}
-  .card.shown:nth-child(10){animation-delay:360ms}
-  .card.shown:nth-child(11){animation-delay:400ms}
-  .card.shown:nth-child(12){animation-delay:440ms}
-  @keyframes cardin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-  @media (prefers-reduced-motion:reduce){
-    html{scroll-behavior:auto}
-    .card{transition:none}
-    .card.shown{animation:none}
-  }
-  .thumb{position:relative;background:var(--porcelain);border-radius:9px 9px 0 0;overflow:hidden}
-  .thumb svg{display:block;width:100%;height:auto}
-  .badge{
-    position:absolute;top:10px;left:10px;
-    font:600 10.5px var(--body);letter-spacing:.09em;text-transform:uppercase;
-    padding:4px 9px;border-radius:4px;
-  }
-  .badge.new{background:var(--cobalt);color:#fff}
-  .badge.low{background:var(--amber-bg);color:var(--amber)}
-  .qadd{
-    position:absolute;left:10px;right:10px;bottom:10px;height:40px;
-    border:0;border-radius:6px;background:var(--cobalt);color:#fff;
-    font:600 13.5px var(--body);letter-spacing:.02em;cursor:pointer;
-    opacity:0;transform:translateY(6px);
-    transition:opacity .16s ease,transform .16s ease,background .16s ease;
-  }
-  .qadd:hover{background:var(--cobalt-deep)}
-  .card:hover .qadd,.card:focus-within .qadd{opacity:1;transform:none}
-  @media (hover:none){.qadd{opacity:1;transform:none}}
-  .card-body{display:flex;flex-direction:column;gap:6px;padding:14px 16px 16px;flex:1}
-  .pname{font:500 16px/1.35 var(--body);color:var(--ink);text-decoration:none}
-  .pname:hover{color:var(--cobalt);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
-  .psub{font-size:13px;color:#4E5364}
-  .prow{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:auto;padding-top:8px}
-  .price{font:600 17px var(--disp);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
-  .strike{font-size:13px;color:#5C6070;text-decoration:line-through;margin-left:6px;font-weight:400}
-  .rating{display:flex;align-items:center;gap:6px;font-size:12.5px;color:#4E5364;white-space:nowrap}
-  .stars{display:inline-flex;gap:1.5px}
-  .stocknote{font-size:12.5px;color:var(--amber);font-weight:500}
-  .stocknote.cobalt{color:var(--cobalt)}
-
-  /* ---------- zero-results inset ---------- */
-  .zero{
-    margin-top:34px;border:1.5px dashed var(--cobalt-line);border-radius:10px;
-    padding:26px 28px 28px;background:rgba(36,64,216,.045);
-    animation:zeroFade .4s ease-out .5s both
+  .masthead {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding-bottom: 1.25rem;
+    border-bottom: 2px solid var(--ink);
   }
 
-@keyframes zeroFade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-  .zero h2{font:600 18px/1.35 var(--disp)}
-  .zero h2 em{font-style:normal;color:var(--cobalt)}
-  .zero > p{font-size:14px;color:#4E5364;margin-top:4px}
-  .zero-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
-  .zcard{
-    display:flex;gap:12px;align-items:center;
-    background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px;
-    text-decoration:none;color:var(--ink);
-    transition:border-color .16s ease,box-shadow .16s ease;
+  .masthead .name {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 1.125rem;
+    letter-spacing: -0.02em;
+    text-decoration: none;
   }
-  .zcard:hover{border-color:var(--cobalt-line);box-shadow:0 10px 22px -16px rgba(22,26,38,.35)}
-  .zthumb{flex:0 0 64px;background:var(--porcelain);border-radius:6px;overflow:hidden}
-  .zthumb svg{display:block;width:100%;height:auto}
-  .zcard strong{display:block;font:500 13.5px/1.3 var(--body)}
-  .zcard span{display:block;font-size:12.5px;color:#4E5364;margin-top:2px}
-  .zcard .zgo{display:block;font-size:12.5px;font-weight:600;color:var(--cobalt);margin-top:4px}
 
-  /* ---------- load more ---------- */
-  .more{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:40px}
-  .lm-btn{
-    display:inline-block;height:48px;line-height:45px;padding:0 34px;
-    border:1.5px solid var(--ink);border-radius:6px;
-    background:transparent;color:var(--ink);text-align:center;
-    font:600 14.5px/45px var(--body);cursor:pointer;user-select:none;
-    transition:background .16s ease,color .16s ease,border-color .16s ease;
+  .masthead .role {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #4A4A45;
   }
-  .lm-btn:hover{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
-  .lm-toggle{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-  .card-more{display:none}
-  .lm-toggle:focus-visible ~ .more .lm-btn{outline:2px solid var(--cobalt);outline-offset:2px}
-  .lm-toggle:checked ~ .grid .card-more{display:flex}
-  .lm-toggle:checked ~ .more .lm-btn{display:none}
-  .lm-toggle:checked ~ .more .lm-done{display:block}
-  .lm-done{display:none;font-size:13px;color:#4E5364}
-  .more p{font-size:13px;color:#4E5364}
+
+  .statement {
+    padding: clamp(3.5rem, 9vw, 7rem) 0 clamp(3rem, 7vw, 5.5rem);
+  }
+
+  .statement h1 {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(2.375rem, 6.4vw, 5rem);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    max-width: 17ch;
+    text-wrap: balance;
+  }
+
+  .statement h1 mark {
+    background: linear-gradient(to top, #D8F24B 0.32em, transparent 0.32em);
+    color: inherit;
+    padding: 0 0.06em;
+  }
+
+  .statement .sub {
+    margin-top: 2rem;
+    max-width: 52ch;
+    font-size: 1.0625rem;
+    color: #4A4A45;
+  }
+
+  /* ---------- index ---------- */
+
+  .work {
+    border-top: 2px solid var(--ink);
+    padding: clamp(2.5rem, 6vw, 4rem) 0 clamp(3.5rem, 8vw, 6rem);
+  }
+
+  .work h2 {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    letter-spacing: -0.03em;
+    margin-bottom: 2.25rem;
+  }
+
+  .index-list {
+    list-style: none;
+  }
+
+  .index-list li + li { border-top: 1px solid #C9C9C2; }
+
+  .piece {
+    display: grid;
+    grid-template-columns: 3.5rem 1fr auto;
+    grid-template-areas:
+      "num title tag"
+      "num desc  tag";
+    column-gap: 1.5rem;
+    align-items: baseline;
+    padding: 1.5rem 0.75rem;
+    margin: 0 -0.75rem;
+    text-decoration: none;
+    transition: background-color var(--motion-150) ease-out, transform var(--motion-150) ease-out, opacity var(--motion-150) ease-out;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp var(--motion-300) var(--ease-out) forwards;
+  }
+
+  .piece:nth-child(1) { animation-delay: 0.15s; }
+  .piece:nth-child(2) { animation-delay: 0.20s; }
+  .piece:nth-child(3) { animation-delay: 0.25s; }
+  .piece:nth-child(4) { animation-delay: 0.30s; }
+  .piece:nth-child(5) { animation-delay: 0.35s; }
+  .piece:nth-child(6) { animation-delay: 0.40s; }
+  .piece:nth-child(7) { animation-delay: 0.45s; }
+  .piece:nth-child(8) { animation-delay: 0.50s; }
+  .piece:nth-child(9) { animation-delay: 0.55s; }
+  .piece:nth-child(10) { animation-delay: 0.60s; }
+  .piece:nth-child(11) { animation-delay: 0.65s; }
+  .piece:nth-child(12) { animation-delay: 0.70s; }
+  .piece:nth-child(13) { animation-delay: 0.75s; }
+  .piece:nth-child(14) { animation-delay: 0.80s; }
+  .piece:nth-child(15) { animation-delay: 0.85s; }
+  .piece:nth-child(16) { animation-delay: 0.90s; }
+
+  .piece:hover { background: #ECECE6; }
+  .piece:hover { transform: translateY(-2px); }
+
+  .piece .num {
+    grid-area: num;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 0.9375rem;
+    color: #4A4A45;
+    font-variant-numeric: tabular-nums;
+    align-self: start;
+    padding-top: 0.3em;
+  }
+
+  .piece .title {
+    grid-area: title;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+
+  .piece .title .arrow {
+    width: 1.1em;
+    height: 0.7em;
+    flex: none;
+    transform: translateX(-0.4em);
+    opacity: 0;
+    transition: transform var(--motion-150) ease-out, opacity var(--motion-150) ease-out;
+  }
+
+  .piece:hover .title .arrow,
+  .piece:focus-visible .title .arrow {
+    transform: translateX(0);
+    opacity: 1;
+  }
+
+  .piece .desc {
+    grid-area: desc;
+    max-width: 58ch;
+    margin-top: 0.35rem;
+    color: #4A4A45;
+    font-size: 0.9375rem;
+  }
+
+  .piece .tag {
+    grid-area: tag;
+    align-self: center;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    padding: 0.3em 0.85em;
+    white-space: nowrap;
+  }
+
+  .piece:hover .tag { background: var(--accent); border-color: var(--ink); }
 
   /* ---------- footer ---------- */
-  footer.site{background:var(--ink);color:#C9C6B9;font-size:13.5px}
-  footer.site .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:26px;padding-bottom:26px}
-  footer.site .logo{color:#fff;font-size:17px}
-  footer.site p{max-width:52ch}
+
+  footer.site {
+    border-top: 2px solid var(--ink);
+    padding: 2.5rem 0 3.5rem;
+  }
+
+  .foot-grid {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .foot-grid .cta {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(1.375rem, 3vw, 2rem);
+    letter-spacing: -0.025em;
+    max-width: 22ch;
+    line-height: 1.15;
+  }
+
+  .foot-links {
+    list-style: none;
+    text-align: right;
+    font-size: 0.9375rem;
+  }
+
+  .foot-links li + li { margin-top: 0.4rem; }
+
+  .foot-links a {
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  .foot-links a:hover {
+    background: var(--accent);
+    text-decoration: none;
+  }
+
+  .colophon {
+    margin-top: 3rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid #C9C9C2;
+    font-size: 0.8125rem;
+    color: #4A4A45;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  /* ---------- content wrapper ---------- */
+
+  .content-wrapper {
+    padding: clamp(2rem, 5vw, 3.5rem);
+    background: var(--paper);
+    border-radius: 0 0 16px 16px;
+    box-shadow: -4px 8px 24px rgba(0,0,0,0.04);
+    margin-top: -2rem;
+  }
+
+  /* Search/PLP-specific styles within content-wrapper */
+  .content-wrapper .num {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+  }
+
+  .content-wrapper header {
+    border-bottom: 1px solid #C9C9C2;
+    padding: 2rem 0 1.5rem;
+  }
+
+  .content-wrapper .head-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .content-wrapper h1 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(1.75rem, 4vw, 2.75rem);
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+
+  .content-wrapper .head-sub {
+    color: #4A4A45;
+    margin-top: 1rem;
+    max-width: 58ch;
+    font-size: 1.125rem;
+  }
+
+  .content-wrapper .head-meta {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 0.75rem;
+    color: #6B6B63;
+    text-align: right;
+    line-height: 1.8;
+    white-space: nowrap;
+  }
+
+  .content-wrapper .head-meta strong {
+    color: #4A4A45;
+    font-weight: 500;
+  }
+
+  .content-wrapper .strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid #E5E5DF;
+    margin-top: 1.75rem;
+  }
+
+  .content-wrapper .strip > div {
+    padding: 1rem 1.25rem 0.25rem 0;
+  }
+
+  .content-wrapper .strip > div + div {
+    padding-left: 1.5rem;
+    border-left: 1px solid #E5E5DF;
+  }
+
+  .content-wrapper .strip dt {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #6B6B63;
+    letter-spacing: 0.01em;
+  }
+
+  .content-wrapper .strip dd {
+    margin-top: 0.25rem;
+  }
+
+  .content-wrapper .strip .v {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .content-wrapper .strip .d {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 0.75rem;
+    color: #6B6B63;
+    margin-top: 0.125rem;
+  }
+
+  .content-wrapper .strip .up {
+    color: var(--accent);
+  }
+
+  .content-wrapper .strip .down {
+    color: #C41E3A;
+  }
+
+  .content-wrapper section {
+    padding: 3.25rem 0 0.5rem;
+  }
+
+  .content-wrapper .sec-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.375rem;
+  }
+
+  .content-wrapper h2 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 1.375rem;
+    letter-spacing: -0.02em;
+  }
+
+  .content-wrapper .sec-note {
+    font-size: 0.875rem;
+    color: #6B6B63;
+    max-width: 52ch;
+  }
+
+  .content-wrapper .panel {
+    background: #FFFFFF;
+    border: 1px solid #E5E5DF;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .content-wrapper .grid-scroll {
+    overflow-x: auto;
+  }
+
+  /* Search-specific components */
+  .content-wrapper .search-results {
+    display: grid;
+    grid-template-columns: 236px minmax(0, 1fr);
+    gap: 40px;
+    padding-top: 28px;
+    padding-bottom: 64px;
+    align-items: start;
+  }
+
+  .content-wrapper .filters h2 {
+    font: 600 13px var(--display);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  .content-wrapper .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 22px;
+  }
+
+  .content-wrapper .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 500;
+    padding: 6px 8px 6px 14px;
+  }
+
+  .content-wrapper .chip .x {
+    display: inline-flex;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.22);
+    align-items: center;
+    justify-content: center;
+  }
+
+  .content-wrapper fieldset.fgroup {
+    border: 0;
+    border-top: 1px solid #C9C9C2;
+    padding: 16px 0 18px;
+  }
+
+  .content-wrapper fieldset.fgroup:last-of-type {
+    border-bottom: 1px solid #C9C9C2;
+  }
+
+  .content-wrapper fieldset.fgroup legend {
+    font: 600 13.5px var(--body);
+    padding: 0 0 10px;
+  }
+
+  .content-wrapper .fopt {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 5px 0;
+    font-size: 14px;
+    cursor: pointer;
+  }
+
+  .content-wrapper .fopt input {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+
+  .content-wrapper .fopt .n {
+    margin-left: auto;
+    font-size: 12.5px;
+    color: #6B6B63;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .content-wrapper .clearlink {
+    display: inline-block;
+    margin-top: 16px;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--accent);
+    text-underline-offset: 3px;
+  }
+
+  .content-wrapper .toolbar {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+  }
+
+  .content-wrapper .toolbar h1 {
+    font: 600 21px/1.3 var(--display);
+    letter-spacing: -0.01em;
+  }
+
+  .content-wrapper .toolbar h1 em {
+    font-style: normal;
+    color: var(--accent);
+  }
+
+  .content-wrapper .resultcount {
+    font-size: 13.5px;
+    color: #6B6B63;
+    margin-top: 3px;
+  }
+
+  .content-wrapper .sortbox {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13.5px;
+    color: #6B6B63;
+  }
+
+  .content-wrapper .sortbox select {
+    height: 40px;
+    border: 1.5px solid var(--ink);
+    border-radius: 6px;
+    background: var(--paper);
+    color: var(--ink);
+    font: 500 14px var(--body);
+    padding: 0 34px 0 12px;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%230A0A09' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+  }
+
+  .content-wrapper .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    margin-top: 18px;
+  }
+
+  .content-wrapper .card {
+    background: var(--paper);
+    border: 1px solid #C9C9C2;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  }
+
+  .content-wrapper .card[hidden] { display: none; }
+
+  .content-wrapper .card:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+    box-shadow: 0 14px 28px -18px rgba(10,10,9,.35);
+  }
+
+  .content-wrapper .card.shown {
+    animation: cardin 0.45s ease-out both;
+  }
+
+  .content-wrapper .card.shown:nth-child(1) { animation-delay: 0ms; }
+  .content-wrapper .card.shown:nth-child(2) { animation-delay: 40ms; }
+  .content-wrapper .card.shown:nth-child(3) { animation-delay: 80ms; }
+  .content-wrapper .card.shown:nth-child(4) { animation-delay: 120ms; }
+  .content-wrapper .card.shown:nth-child(5) { animation-delay: 160ms; }
+  .content-wrapper .card.shown:nth-child(6) { animation-delay: 200ms; }
+  .content-wrapper .card.shown:nth-child(7) { animation-delay: 240ms; }
+  .content-wrapper .card.shown:nth-child(8) { animation-delay: 280ms; }
+  .content-wrapper .card.shown:nth-child(9) { animation-delay: 320ms; }
+  .content-wrapper .card.shown:nth-child(10) { animation-delay: 360ms; }
+  .content-wrapper .card.shown:nth-child(11) { animation-delay: 400ms; }
+  .content-wrapper .card.shown:nth-child(12) { animation-delay: 440ms; }
+
+  @keyframes cardin {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .content-wrapper .card { transition: none; }
+    .content-wrapper .card.shown { animation: none; }
+  }
+
+  .content-wrapper .thumb {
+    position: relative;
+    background: #F4F2EC;
+    border-radius: 9px 9px 0 0;
+    overflow: hidden;
+  }
+
+  .content-wrapper .thumb svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .content-wrapper .badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    font: 600 10.5px var(--body);
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    padding: 4px 9px;
+    border-radius: 4px;
+  }
+
+  .content-wrapper .badge.new {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .content-wrapper .badge.low {
+    background: #F4E5C2;
+    color: #7A4E00;
+  }
+
+  .content-wrapper .qadd {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    height: 40px;
+    border: 0;
+    border-radius: 6px;
+    background: var(--ink);
+    color: var(--paper);
+    font: 600 13.5px var(--body);
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.16s ease, transform 0.16s ease, background 0.16s ease;
+  }
+
+  .content-wrapper .qadd:hover {
+    background: var(--accent);
+  }
+
+  .content-wrapper .card:hover .qadd,
+  .content-wrapper .card:focus-within .qadd {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (hover: none) {
+    .content-wrapper .qadd {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .content-wrapper .card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 14px 16px 16px;
+    flex: 1;
+  }
+
+  .content-wrapper .pname {
+    font: 500 16px/1.35 var(--body);
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .content-wrapper .pname:hover {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1.5px;
+  }
+
+  .content-wrapper .psub {
+    font-size: 13px;
+    color: #6B6B63;
+  }
+
+  .content-wrapper .prow {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 8px;
+  }
+
+  .content-wrapper .price {
+    font: 600 17px var(--display);
+    letter-spacing: -0.01em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .content-wrapper .strike {
+    font-size: 13px;
+    color: #6B6B63;
+    text-decoration: line-through;
+    margin-left: 6px;
+    font-weight: 400;
+  }
+
+  .content-wrapper .rating {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    color: #6B6B63;
+    white-space: nowrap;
+  }
+
+  .content-wrapper .stars {
+    display: inline-flex;
+    gap: 1.5px;
+  }
+
+  .content-wrapper .stocknote {
+    font-size: 12.5px;
+    color: #7A4E00;
+    font-weight: 500;
+  }
+
+  .content-wrapper .stocknote.accent {
+    color: var(--accent);
+  }
+
+  /* Zero results */
+  .content-wrapper .zero {
+    margin-top: 34px;
+    border: 1.5px dashed var(--accent);
+    border-radius: 10px;
+    padding: 26px 28px 28px;
+    background: rgba(196,30,58,.045);
+  }
+
+  .content-wrapper .zero h2 {
+    font: 600 18px/1.35 var(--display);
+  }
+
+  .content-wrapper .zero h2 em {
+    font-style: normal;
+    color: var(--accent);
+  }
+
+  .content-wrapper .zero > p {
+    font-size: 14px;
+    color: #6B6B63;
+    margin-top: 4px;
+  }
+
+  .content-wrapper .zero-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 18px;
+  }
+
+  .content-wrapper .zcard {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    background: var(--paper);
+    border: 1px solid #C9C9C2;
+    border-radius: 8px;
+    padding: 10px;
+    text-decoration: none;
+    color: var(--ink);
+    transition: border-color 0.16s ease, box-shadow 0.16s ease;
+  }
+
+  .content-wrapper .zcard:hover {
+    border-color: var(--accent);
+    box-shadow: 0 10px 22px -16px rgba(10,10,9,.35);
+  }
+
+  .content-wrapper .zthumb {
+    flex: 0 0 64px;
+    background: #F4F2EC;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .content-wrapper .zthumb svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .content-wrapper .zcard strong {
+    display: block;
+    font: 500 13.5px/1.3 var(--body);
+  }
+
+  .content-wrapper .zcard span {
+    display: block;
+    font-size: 12.5px;
+    color: #6B6B63;
+    margin-top: 2px;
+  }
+
+  .content-wrapper .zcard .zgo {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--accent);
+    margin-top: 4px;
+  }
+
+  /* Load more */
+  .content-wrapper .more {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-top: 40px;
+  }
+
+  .content-wrapper .lm-btn {
+    display: inline-block;
+    height: 48px;
+    line-height: 45px;
+    padding: 0 34px;
+    border: 1.5px solid var(--ink);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--ink);
+    text-align: center;
+    font: 600 14.5px/45px var(--body);
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+  }
+
+  .content-wrapper .lm-btn:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--paper);
+  }
+
+  .content-wrapper .lm-toggle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .content-wrapper .card-more { display: none; }
+
+  .content-wrapper .lm-toggle:focus-visible ~ .more .lm-btn {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .content-wrapper .lm-toggle:checked ~ .grid .card-more { display: flex; }
+  .content-wrapper .lm-toggle:checked ~ .more .lm-btn { display: none; }
+  .content-wrapper .lm-toggle:checked ~ .more .lm-done { display: block; }
+
+  .content-wrapper .lm-done {
+    display: none;
+    font-size: 13px;
+    color: #6B6B63;
+  }
+
+  .content-wrapper .more p {
+    font-size: 13px;
+    color: #6B6B63;
+  }
+
+  .content-wrapper footer {
+    margin-top: 3.5rem;
+    border-top: 1px solid #C9C9C2;
+    padding: 1.375rem 0 2.5rem;
+    font-size: 0.75rem;
+    color: #6B6B63;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .content-wrapper footer .num {
+    color: #6B6B63;
+  }
+
+  @media (max-width: 1080px) {
+    .content-wrapper .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (max-width: 900px) {
+    .content-wrapper .search-results { grid-template-columns: 1fr; gap: 20px; }
+    .content-wrapper aside.filters {
+      border: 1px solid #C9C9C2;
+      border-radius: 10px;
+      background: var(--paper);
+      padding: 18px;
+    }
+    .content-wrapper aside.filters fieldset.fgroup { border-top: 0; padding: 8px 0 10px; }
+    .content-wrapper aside.filters fieldset.fgroup + fieldset.fgroup { border-top: 1px solid #C9C9C2; }
+    .content-wrapper aside.filters fieldset.fgroup:last-of-type { border-bottom: 0; padding-bottom: 8px; }
+    .content-wrapper .zero-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 720px) {
+    .content-wrapper .grid { grid-template-columns: 1fr; }
+    .content-wrapper .toolbar { flex-direction: column; align-items: flex-start; }
+    .content-wrapper .sortbox select { padding: 0 34px 0 12px; }
+  }
+
+  @media (max-width: 880px) {
+    .content-wrapper .strip { grid-template-columns: 1fr 1fr; }
+    .content-wrapper .strip > div:nth-child(3) { border-left: none; padding-left: 0; }
+    .content-wrapper .strip > div:nth-child(n+3) { border-top: 1px solid #E5E5DF; margin-top: 0.75rem; padding-top: 0.875rem; }
+    .content-wrapper .head-meta { text-align: left; white-space: normal; }
+  }
 
   /* ---------- responsive ---------- */
-  @media (max-width:1080px){
-    .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-    nav.main{display:none}
+
+  @media (max-width: 720px) {
+    .note { grid-template-columns: 1fr; gap: 1rem; }
+
+    .piece {
+      grid-template-columns: 2.5rem 1fr;
+      grid-template-areas:
+        "num title"
+        "num desc"
+        "num tag";
+      row-gap: 0;
+    }
+
+    .piece .tag {
+      justify-self: start;
+      margin-top: 0.9rem;
+      align-self: start;
+    }
+
+    .foot-grid { align-items: flex-start; }
+    .foot-links { text-align: left; }
   }
-  @media (max-width:900px){
-    .results{grid-template-columns:1fr;gap:20px}
-    aside.filters{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:18px}
-    aside.filters fieldset.fgroup{border-top:0;padding:8px 0 10px}
-    aside.filters fieldset.fgroup + fieldset.fgroup{border-top:1px solid var(--line)}
-    aside.filters fieldset.fgroup:last-of-type{border-bottom:0;padding-bottom:8px}
-    .zero-grid{grid-template-columns:1fr}
-  }
-  @media (max-width:620px){
-    .grid{grid-template-columns:1fr}
-    .util .wrap{justify-content:center}
-    .util p:last-child{display:none}
-    .toolbar{flex-direction:column;align-items:flex-start}
-    .searchform button{padding:0 18px}
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .piece, .piece .title .arrow { transition: none; }
   }
 </style>
 </head>
 <body>
 
-<div class="util">
-  <div class="wrap">
-    <p>Free shipping over <span>₹499</span> — COD available on every order</p>
-    <p>Dermatologically tested · Made in India</p>
-  </div>
-</div>
-
 <header class="site">
-  <div class="wrap head-row">
-    <a class="logo" href="#">ORIZA<sup>SKIN</sup></a>
-    <nav class="main" aria-label="Primary">
-      <a href="#">Shop all</a>
-      <a href="#" aria-current="page">Serums</a>
-      <a href="#">Cleansers</a>
-      <a href="#">Moisturisers</a>
-      <a href="#">Sun care</a>
-      <a href="#">Combos</a>
-    </nav>
-    <div class="head-act">
-      <a href="#">Log in</a>
-      <a class="cart" href="#">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1.2 11a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 8Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>
-        Cart <span class="count">2</span>
-      </a>
+  <div class="wrap">
+    <div class="masthead">
+      <a class="name" href="index.html">Yash Srivastava</a>
+      <span class="role">UI/UX designer &middot; portfolio focused on e-commerce and CRO</span>
     </div>
-  </div>
-  <div class="searchbar">
-    <div class="wrap">
-      <form class="searchform" role="search" action="#">
-        <label for="q" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Search Oriza products</label>
-        <input id="q" name="q" type="search" value="vitamin c serum" placeholder="Search serums, sunscreens, routines…">
-        <button type="submit">Search</button>
-      </form>
+    <div class="statement">
+      <h1>The shelf that <mark>sells</mark></h1>
+      <p class="sub">Search results and a product listing with filters, quick-add, and a zero-results state that still sells.</p>
     </div>
   </div>
 </header>
 
-<main class="wrap results">
+<main>
+  <div class="wrap">
 
-  <!-- ======= filter rail ======= -->
-  <aside class="filters" aria-label="Filters">
-    <h2>Filters</h2>
-    <div class="chips">
-      <span class="chip">Concern: Dullness
-        <span class="x" aria-hidden="true"><svg width="9" height="9" viewBox="0 0 10 10"><path d="M1 1l8 8M9 1l-8 8" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></span>
-      </span>
-    </div>
-    <form action="#">
-      <fieldset class="fgroup">
-        <legend>Price</legend>
-        <label class="fopt"><input type="checkbox" name="price"> Under ₹500 <span class="n">4</span></label>
-        <label class="fopt"><input type="checkbox" name="price" checked> ₹500–₹1,000 <span class="n">6</span></label>
-        <label class="fopt"><input type="checkbox" name="price"> Over ₹1,000 <span class="n">13</span></label>
-      </fieldset>
-      <fieldset class="fgroup">
-        <legend>Skin type</legend>
-        <label class="fopt"><input type="checkbox" name="skin"> Normal <span class="n">9</span></label>
-        <label class="fopt"><input type="checkbox" name="skin"> Oily <span class="n">7</span></label>
-        <label class="fopt"><input type="checkbox" name="skin"> Dry <span class="n">5</span></label>
-        <label class="fopt"><input type="checkbox" name="skin"> Sensitive <span class="n">8</span></label>
-      </fieldset>
-      <fieldset class="fgroup">
-        <legend>Availability</legend>
-        <label class="fopt"><input type="checkbox" name="avail" checked> In stock <span class="n">19</span></label>
-        <label class="fopt"><input type="checkbox" name="avail"> New arrivals <span class="n">3</span></label>
-      </fieldset>
-      <a class="clearlink" href="#">Clear all filters</a>
-    </form>
-  </aside>
+    <section class="work" aria-label="Selected work">
+      <h2>Sixteen pieces, one funnel</h2>
+      <ul class="index-list">
 
-  <!-- ======= results ======= -->
-  <section aria-label="Search results">
-    <input type="checkbox" id="lm-toggle" class="lm-toggle" aria-label="Load more results">
-    <div class="toolbar">
-      <div>
-        <h1>Results for <em>“vitamin c serum”</em></h1>
-        <p class="resultcount" role="status">23 results · showing 9</p>
-      </div>
-      <div class="sortbox">
-        <label for="sort">Sort by</label>
-        <select id="sort" name="sort">
-          <option selected>Relevance</option>
-          <option>Price: low to high</option>
-          <option>Price: high to low</option>
-          <option>Rating</option>
-          <option>Newest</option>
-        </select>
-      </div>
-    </div>
+        <li>
+          <a class="piece" href="01-dashboard-insights.html">
+            <span class="num" aria-hidden="true">01</span>
+            <span class="title">Techit Insights
+              <svg class="arrow" viewBox="0 0 20 14" fill="none" aria-hidden="true"><path d="M0 7h20M14 1l6 6-6 6" stroke="currentColor" stroke-width="2"/></svg>
+            </span>
+            <span class="desc">A CRO analytics surface built to answer one question first: which page is losing money right now.</span>
+            <span class="tag">Dashboard</span>
+          </a>
+        </li>
 
-    <div class="grid">
+        <li>
+          <a class="piece" href="02-mobile-pdp-case-study.html">
+            <span class="num" aria-hidden="true">02</span>
+            <span class="title">The thumb decides
+              <svg class="arrow" viewBox="0 0 20 14" fill="none" aria-hidden="true"><path d="M0 7h20M14 1l6 6-6 6" stroke="currentColor" stroke-width="2"/></svg>
+            </span>
+            <span class="desc">A mobile PDP redesign for a D2C skincare brand &mdash; the case where the decision actually happens, one-handed.</span>
+            <span class="tag">Mobile</span>
+          </a>
+        </li>
 
-      <!-- 1 · Glow Theory (Low stock) -->
-      <article class="card">
-        <div class="thumb">
-          <span class="badge low">Low stock</span>
-          <svg viewBox="0 0 300 260" role="img" aria-label="Amber glass dropper bottle with ochre label">
-            <rect width="300" height="260" fill="#F4F2EC"/>
-            <ellipse cx="150" cy="234" rx="64" ry="9" fill="rgba(22,26,38,.10)"/>
-            <rect x="136" y="46" width="28" height="26" rx="4" fill="#161A26"/>
-            <rect x="140" y="70" width="20" height="34" fill="#262A36"/>
-            <path d="M146 104h8v78q0 7-4 7t-4-7z" fill="#E8B25C"/>
-            <rect x="112" y="102" width="76" height="126" rx="16" fill="#B16A1B"/>
-            <rect x="120" y="112" width="8" height="100" rx="4" fill="rgba(255,255,255,.28)"/>
-            <rect x="122" y="138" width="56" height="62" rx="4" fill="#F4EFE3"/>
-            <rect x="130" y="150" width="40" height="5" rx="2.5" fill="#161A26"/>
-            <rect x="136" y="161" width="28" height="4" rx="2" fill="#8A8577"/>
-            <rect x="132" y="175" width="36" height="4" rx="2" fill="#C9C4B4"/>
-          </svg>
-          <button class="qadd" type="button">Quick add</button>
-        </div>
-        <div class="card-body">
-          <a class="pname" href="#">Glow Theory 15% Vitamin C + E Ferulic Serum</a>
-          <p class="psub">30 ml · For dull, uneven skin</p>
-          <div class="prow">
-            <p class="price">₹899 <span class="strike">₹1,150</span></p>
-            <p class="rating"><span class="stars" role="img" aria-label="Rated 4.6 out of 5">
-              <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="#8A5A00"/></svg><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="#8A5A00"/></svg><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="#8A5A00"/></svg><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="#8A5A00"/></svg><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="none" stroke="#8A5A00" stroke-width="1.6"/></svg>
-            </span> 4.6 (2,314)</p>
-          </div>
-          <p class="stocknote">Only 6 left — restocks in 2 weeks</p>
-        </div>
-      </article>
+        <li>
+          <a class="piece" href="03-agency-landing-concept.html">
+            <span class="num" aria-hidden="true">03</span>
+            <span class="title">Agency Landing &mdash; redesign
+              <svg class="arrow" viewBox="0 0 20 14" fill="none" aria-hidden="true"><path d="M0 7h20M14 1l6 6-6 6" stroke="currentColor" stroke-width="2"/></svg>
+            </span>
+            <span class="desc">A speculative landing page rebuild: the offer legible in five seconds, the fluff cut to zero.</span>
+            <span class="tag">Landing</span>
+          </a>
+        </li>
 
-      <!-- 2 · Daily Dew (New) -->
-      <article class="card">
-        <div class="thumb">
-          <span class="badge new">New</span>
-          <svg viewBox="0 0 300 260" role="img" aria-label="Cobalt blue pump bottle">
-            <rect width="300" height="260" fill="#F4F2EC"/>
-            <ellipse cx="150" cy="234" rx="62" ry="9" fill="rgba(22,26,38,.10)"/>
-            <rect x="134" y="44" width="32" height="14" rx="3" fill="#161A26"/>
-            <rect x="158" y="47" width="18" height="7" rx="2" fill="#161A26"/>
-            <rect x="142" y="58" width="16" height="22" fill="#262A36"/>
-            <rect x="110" y="80" width="80" height="148" rx="14" fill="#2440D8"/>
-            <rect x="119" y="92" width="9" height="118" rx="4.5" fill="rgba(255,255,255,.30)"/>
-            <rect x="124" y="122" width="52" height="72" rx="4" fill="#F7F5EE"/>
-            <rect x="132" y="136" width="36" height="5" rx="2.5" fill="#161A26"/>
-            <rect x="138" y="148" width="24" height="4" rx="2" fill="#8A8577"/>
-            <path d="M150 162l2.2 4.8 5.2.6-3.9 3.6 1.1 5.2-4.6-2.7-4.6 2.7 1.1-5.2-3.9-3.6 5.2-.6z" fill="#2440D8"/>
-          </svg>
-          <button class="qadd" type="button">Quick add</button>
-        </div>
-        <div class="card-body">
-          <a class="pname" href="#">Daily Dew 10% Vitamin C Gel Serum</a>
-          <p class="psub">30 ml · For oily, acne-prone skin</p>
-          <div class="prow">
-            <p class="price">₹749</p>
-            <p class="rating"><span class="stars" role="img" aria-label="Rated 4.4 out of 5">
-              <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="#8A5A00"/></svg><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="#8A5A00"/></svg><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="#8A5A00"/></svg><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="#8A5A00"/></svg><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="none" stroke="#8A5A00" stroke-width="1.6"/></svg>
-            </span> 4.4 (187)</p>
-          </div>
-          <p class="stocknote cobalt">Just landed</p>
-        </div>
-      </article>
+        <li>
+          <a class="piece" href="04-design-system-storekit.html">
+            <span class="num" aria-hidden="true">04</span>
+            <span class="title">Storekit
+              <svg class="arrow" viewBox="0 0 20 14" fill="none" aria-hidden="true"><path d="M0 7h20M14 1l6 6-6 6" stroke="currentColor" stroke-width="2"/></svg>
+            </span>
+            <span class="desc">Shopify theme design tokens, so every store decision ships as a variable instead of a debate.</span>
+            <span class="tag">Design System</span>
+          </a>
+        </li>
 
-      <!-- 3 · Radiance Reset -->
-      <article class="card">
-        <div class="thumb">
-          <svg viewBox="0 0 300 260" role="img" aria-label="Frosted white serum bottle with cobalt cap">
-            <rect width="300" height="260" fill="#F4F2EC"/>
-            <ellipse cx="150" cy="234" rx="60" ry="9" fill="rgba(22,26,38,.10)"/>
-            <rect x="128" y="52" width="44" height="30" rx="4" fill="#2440D8"/>
-            <rect x="140" y="82" width="20" height="26" fill="#DAD6C9"/>
-            <rect x="108" y="106" width="84" height="122" rx="18" fill="#FBFAF5" stroke="#DDD9CD"/>
-            <rect x="117" y="118" width="8" height="96" rx="4" fill="rgba(36,64,216,.14)"/>
-            <rect x="124" y="140" width="52" height="58" rx="4" fill="#F4F2EC" stroke="#DDD9CD"/>
-            <rect x="132" y="152" width="36" height="5" rx="2.5" fill="#161A26"/>
-            <rect x="138" y="163" width="24" height="4" rx="2" fill="#8A8577"/>
-            <rect x="134" y="177" width="32" height="4" rx="2" fill="#C9C4B4"/>
-          </svg>
-          <button class="qadd" type="button">Quick add</button>
-        </div>
-        <div class="card-body">
-          <a class="pname" href="#">Radiance Reset 12% Vitamin C Ampoule</a>
-          <p class="psub">15 ml · For pigmentation, dark spots</p>
-          <div class="prow">
-            <p class="price">₹1,250</p>
-            <p class="rating"><span class="stars" role="img" aria-label="Rated 4.8 out of 5">
-              <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="#8A5A00"/></svg><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="#8A5A00"/></svg><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="#8A5A00"/></svg><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="#8A5A00"/></svg><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="#8A5A00"/></svg>
-            </span> 4.8 (5,902)</p>
-          </div>
-        </div>
-      </article>
+        <li>
+          <a class="piece" href="05-checkout-funnel.html">
+            <span class="num" aria-hidden="true">05</span>
+            <span class="title">Leak audit
+              <svg class="arrow" viewBox="0 0 20 14" fill="none" aria-hidden="true"><path d="M0 7h20M14 1l6 6-6 6" stroke="currentColor" stroke-width="2"/></svg>
+            </span>
+            <span class="desc">An annotated teardown of a five-step checkout, marking every field that leaks a buyer.</span>
+            <span class="tag">Funnel</span>
+          </a>
+        </li>
 
-      <!-- 4 · C-Eclipse -->
-      <article class="card">
-        <div class="thumb">
-          <svg viewBox="0 0 300 260" role="img" aria-label="Matte black pump bottle">
-            <rect width="300" height="260" fill="#F4F2EC"/>
-            <ellipse cx="150" cy="234" rx="62" ry="9" fill="rgba(22,26,38,.10)"/>
-            <rect x="136" y="42" width="28" height="16" rx="3" fill="#3A3F4E"/>
-            <rect x="160" y="45" width="16" height="7" rx="2" fill="#3A3F4E"/>
-            <rect x="143" y="58" width="14" height="20" fill="#2A2E3A"/>
-            <rect x="112" y="78" width="76" height="150" rx="12" fill="#1D212B"/>
-            <rect x="120" y="90" width="7" height="122" rx="3.5" fill="rgba(255,255,255,.14)"/>
-            <rect x="126" y="126" width="48" height="66" rx="4" fill="#F4F2EC"/>
-            <rect x="134" y="140" width="32" height="5" rx="2.5" fill="#161A26"/>
-            <rect x="139" y="151" width="22" height="4" rx="2" fill="#8A8577"/>
-            <circle cx="150" cy="172" r="7" fill="none" stroke="#2440D8" stroke-width="2.4"/>
-          </svg>
-          <button class="qadd" type="button">Quick add</button>
-        </div>
-        <div class="card-body">
-          <a class="pname" href="#">C-Eclipse 20% Ascorbic Acid Night Serum</a>
-          <p class="psub">30 ml · For stubborn tanning, texture</p>
-          <div class="prow">
-            <p class="price">₹1,499 <span class="strike">₹1,899</span></p>
-            <p class="rating"><span class="stars" role="img" aria-label="Rated 4.7 out of 5">
-              <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="#8A5A00"/></svg><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="#8A5A00"/></svg><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="#8A5A00"/></svg><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="#8A5A00"/></svg><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="#8A5A00"/></svg>
-            </span> 4.7 (1,120)</p>
-          </div>
-        </div>
-      </article>
+        <li>
+          <a class="piece" href="06-journal-article.html">
+            <span class="num" aria-hidden="true">06</span>
+            <span class="title">The Journal
+              <svg class="arrow" viewBox="0 0 20 14" fill="none" aria-hidden="true"><path d="M0 7h20M14 1l6 6-6 6" stroke="currentColor" stroke-width="2"/></svg>
+            </span>
+            <span class="desc">An editorial layout for CRO content &mdash; because insight nobody finishes converts nobody.</span>
+            <span class="tag">Editorial</span>
+          </a>
+        </li>
 
-      <!-- 5 · First Light (Low stock) -->
-      <article class="card">
-        <div class="thumb">
-          <span class="badge low">Low stock</span>
-          <svg viewBox="0 0 300 260" role="img" aria-label="Ochre airless pump bottle">
-            <rect width="300" height="260" fill="#F4F2EC"/>
-            <ellipse cx="150" cy="234" rx="58" ry="9" fill="rgba(22,26,38,.10)"/>
-            <rect x="132" y="48" width="36" height="20" rx="4" fill="#161A26"/>
-            <rect x="164" y="52" width="12" height="6" rx="2" fill="#161A26"/>
-            <rect x="116" y="68" width="68" height="160" rx="10" fill="#C98A2E"/>
-            <rect x="124" y="80" width="7" height="132" rx="3.5" fill="rgba(255,255,255,.30)"/>
-            <rect x="128" y="118" width="44" height="72" rx="4" fill="#FBF7EC"/>
-            <rect x="135" y="132" width="30" height="5" rx="2.5" fill="#161A26"/>
-            <rect x="140" y="143" width="20" height="4" rx="2" fill="#8A8577"/>
-            <path d="M150 158a10 10 0 0 1 0 20 10 10 0 0 1 0-20zm0-14v6m0 32v6m14-20h-6m-22 0h6" stroke="#C98A2E" stroke-width="2.2" stroke-linecap="round" fill="none"/>
-          </svg>
-          <button class="qadd" type="button">Quick add</button>
-        </div>
-        <div class="card-body">
-          <a class="pname" href="#">First Light Vitamin C + Ferulic Day Serum</a>
-          <p class="psub">30 ml · Morning routine, under sunscreen</p>
-          <div class="prow">
-            <p class="price">₹649</p>
-            <p class="rating"><span class="stars" role="img" aria-label="Rated 4.3 out of 5">
-              <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="#8A5A00"/></svg><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="#8A5A00"/></svg><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="#8A5A00"/></svg><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="#8A5A00"/></svg><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="none" stroke="#8A5A00" stroke-width="1.6"/></svg>
-            </span> 4.3 (642)</p>
-          </div>
-          <p class="stocknote">Only 3 left</p>
-        </div>
-      </article>
+        <li>
+          <a class="piece" href="07-experiment-report.html">
+            <span class="num" aria-hidden="true">07</span>
+            <span class="title">The verdict page
+              <svg class="arrow" viewBox="0 0 20 14" fill="none" aria-hidden="true"><path d="M0 7h20M14 1l6 6-6 6" stroke="currentColor" stroke-width="2"/></svg>
+            </span>
+            <span class="desc">A completed A/B test report: hypothesis, lift, confidence, and a ship decision readable in three seconds.</span>
+            <span class="tag">Experiment</span>
+          </a>
+        </li>
 
-      <!-- 6 · Sudsy C -->
-      <article class="card">
-        <div class="thumb">
-          <svg viewBox="0 0 300 260" role="img" aria-label="Pale yellow foaming cleanser pump bottle">
-            <rect width="300" height="260" fill="#F4F2EC"/>
-            <ellipse cx="150" cy="234" rx="58" ry="9" fill="rgba(22,26,38,.10)"/>
-            <rect x="138" y="40" width="24" height="18" rx="3" fill="#FBFAF5" stroke="#DDD9CD"/>
-            <rect x="158" y="43" width="16" height="6" rx="2" fill="#FBFAF5" stroke="#DDD9CD"/>
-            <rect x="144" y="58" width="12" height="18" fill="#E8E4D6"/>
-            <rect x="118" y="76" width="64" height="152" rx="14" fill="#F1E3B2"/>
-            <rect x="126" y="88" width="7" height="124" rx="3.5" fill="rgba(255,255,255,.55)"/>
-            <rect x="128" y="120" width="44" height="70" rx="4" fill="#FBFAF5"/>
-            <rect x="135" y="134" width="30" height="5" rx="2.5" fill="#161A26"/>
-            <rect x="140" y="145" width="20" height="4" rx="2" fill="#8A8577"/>
-            <circle cx="146" cy="166" r="5" fill="none" stroke="#C98A2E" stroke-width="2"/>
-            <circle cx="156" cy="172" r="3.4" fill="none" stroke="#C98A2E" stroke-width="2"/>
-          </svg>
-          <button class="qadd" type="button">Quick add</button>
-        </div>
-        <div class="card-body">
-          <a class="pname" href="#">Sudsy C Brightening Cleanser</a>
-          <p class="psub">100 ml · Foam, all skin types</p>
-          <div class="prow">
-            <p class="price">₹349</p>
-            <p class="rating"><span class="stars" role="img" aria-label="Rated 4.5 out of 5">
-              <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="#8A5A00"/></svg><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="#8A5A00"/></svg><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="#8A5A00"/></svg><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="#8A5A00"/></svg><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="none" stroke="#8A5A00" stroke-width="1.6"/></svg>
-            </span> 4.5 (3,481)</p>
-          </div>
-        </div>
-      </article>
+        <li>
+          <a class="piece" href="08-quiz-funnel.html">
+            <span class="num" aria-hidden="true">08</span>
+            <span class="title">The trade
+              <svg class="arrow" viewBox="0 0 20 14" fill="none" aria-hidden="true"><path d="M0 7h20M14 1l6 6-6 6" stroke="currentColor" stroke-width="2"/></svg>
+            </span>
+            <span class="desc">A three-step quiz funnel that trades a discount for an email, then makes the answers do work.</span>
+            <span class="tag">Onboarding</span>
+          </a>
+        </li>
 
-      <!-- 7 · Barrier Buddy -->
-      <article class="card">
-        <div class="thumb">
-          <svg viewBox="0 0 300 260" role="img" aria-label="White cream jar with cobalt lid">
-            <rect width="300" height="260" fill="#F4F2EC"/>
-            <ellipse cx="150" cy="230" rx="66" ry="9" fill="rgba(22,26,38,.10)"/>
-            <rect x="104" y="118" width="92" height="26" rx="8" fill="#2440D8"/>
-            <rect x="104" y="126" width="92" height="4" fill="rgba(255,255,255,.25)"/>
-            <rect x="110" y="142" width="80" height="82" rx="14" fill="#FBFAF5" stroke="#DDD9CD"/>
-            <rect x="120" y="156" width="60" height="46" rx="4" fill="#F4F2EC" stroke="#DDD9CD"/>
-            <rect x="128" y="166" width="44" height="5" rx="2.5" fill="#161A26"/>
-            <rect x="136" y="177" width="28" height="4" rx="2" fill="#8A8577"/>
-            <rect x="132" y="189" width="36" height="4" rx="2" fill="#C9C4B4"/>
-          </svg>
-          <button class="qadd" type="button">Quick add</button>
-        </div>
-        <div class="card-body">
-          <a class="pname" href="#">Barrier Buddy Vitamin C Moisturiser</a>
-          <p class="psub">50 g · Locks in your serum</p>
-          <div class="prow">
-            <p class="price">₹599</p>
-            <p class="rating"><span class="stars" role="img" aria-label="Rated 4.6 out of 5">
-              <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="#8A5A00"/></svg><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="#8A5A00"/></svg><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="#8A5A00"/></svg><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="#8A5A00"/></svg><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="none" stroke="#8A5A00" stroke-width="1.6"/></svg>
-            </span> 4.6 (958)</p>
-          </div>
-        </div>
-      </article>
+        <li>
+          <a class="piece" href="09-email-lifecycle.html">
+            <span class="num" aria-hidden="true">09</span>
+            <span class="title">The inbox sequence
+              <svg class="arrow" viewBox="0 0 20 14" fill="none" aria-hidden="true"><path d="M0 7h20M14 1l6 6-6 6" stroke="currentColor" stroke-width="2"/></svg>
+            </span>
+            <span class="desc">Cart, shipping, win-back: one brand voice across the lifecycle, one CTA per email, no begging.</span>
+            <span class="tag">Lifecycle</span>
+          </a>
+        </li>
 
-      <!-- 8 · Noon Shield -->
-      <article class="card">
-        <div class="thumb">
-          <svg viewBox="0 0 300 260" role="img" aria-label="Tall coral sunscreen tube">
-            <rect width="300" height="260" fill="#F4F2EC"/>
-            <ellipse cx="150" cy="234" rx="54" ry="9" fill="rgba(22,26,38,.10)"/>
-            <rect x="132" y="44" width="36" height="22" rx="4" fill="#161A26"/>
-            <path d="M122 66h56l8 148a12 12 0 0 1-12 12h-48a12 12 0 0 1-12-12z" fill="#E8896B"/>
-            <path d="M122 66h14l-6 160h-8a12 12 0 0 1-12-12z" fill="rgba(255,255,255,.28)"/>
-            <rect x="128" y="112" width="44" height="72" rx="4" fill="#FBF6EF"/>
-            <rect x="135" y="126" width="30" height="5" rx="2.5" fill="#161A26"/>
-            <rect x="140" y="137" width="20" height="4" rx="2" fill="#8A8577"/>
-            <circle cx="150" cy="160" r="8" fill="none" stroke="#E8896B" stroke-width="2.4"/>
-            <path d="M150 146v4m0 20v4m14-14h-4m-20 0h-4" stroke="#E8896B" stroke-width="2" stroke-linecap="round"/>
-          </svg>
-          <button class="qadd" type="button">Quick add</button>
-        </div>
-        <div class="card-body">
-          <a class="pname" href="#">Noon Shield SPF 50 Gel Sunscreen</a>
-          <p class="psub">50 g · Pairs with vitamin C, no white cast</p>
-          <div class="prow">
-            <p class="price">₹699</p>
-            <p class="rating"><span class="stars" role="img" aria-label="Rated 4.7 out of 5">
-              <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="#8A5A00"/></svg><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="#8A5A00"/></svg><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="#8A5A00"/></svg><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="#8A5A00"/></svg><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="#8A5A00"/></svg>
-            </span> 4.7 (7,215)</p>
-          </div>
-        </div>
-      </article>
+        <li>
+          <a class="piece" href="10-storefront-homepage.html">
+            <span class="num" aria-hidden="true">10</span>
+            <span class="title">The full canvas
+              <svg class="arrow" viewBox="0 0 20 14" fill="none" aria-hidden="true"><path d="M0 7h20M14 1l6 6-6 6" stroke="currentColor" stroke-width="2"/></svg>
+            </span>
+            <span class="desc">A premium D2C tea storefront homepage where every section has a job and none of them shout.</span>
+            <span class="tag">Storefront</span>
+          </a>
+        </li>
 
-      <!-- 9 · Twelve Drop (revealed by load more) -->
-      <article class="card card-more">
-        <div class="thumb">
-          <svg viewBox="0 0 300 260" role="img" aria-label="Small cobalt dropper vial">
-            <rect width="300" height="260" fill="#F4F2EC"/>
-            <ellipse cx="150" cy="234" rx="50" ry="8" fill="rgba(22,26,38,.10)"/>
-            <rect x="140" y="52" width="20" height="22" rx="3" fill="#161A26"/>
-            <rect x="146" y="74" width="8" height="30" fill="#262A36"/>
-            <path d="M148 104h4v56q0 6-2 6t-2-6z" fill="#9FB0F0"/>
-            <rect x="124" y="102" width="52" height="120" rx="12" fill="#3A55E4"/>
-            <rect x="131" y="112" width="6" height="96" rx="3" fill="rgba(255,255,255,.32)"/>
-            <rect x="134" y="140" width="32" height="52" rx="3" fill="#F4F2EC"/>
-            <rect x="139" y="150" width="22" height="4" rx="2" fill="#161A26"/>
-            <rect x="142" y="160" width="16" height="3" rx="1.5" fill="#8A8577"/>
-            <rect x="140" y="172" width="20" height="3" rx="1.5" fill="#C9C4B4"/>
-          </svg>
-          <button class="qadd" type="button">Quick add</button>
-        </div>
-        <div class="card-body">
-          <a class="pname" href="#">Twelve Drop Vitamin C Boosters</a>
-          <p class="psub">12 × 2 ml · Mix into any moisturiser</p>
-          <div class="prow">
-            <p class="price">₹999</p>
-            <p class="rating"><span class="stars" role="img" aria-label="Rated 4.2 out of 5">
-              <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="#8A5A00"/></svg><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="#8A5A00"/></svg><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="#8A5A00"/></svg><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="#8A5A00"/></svg><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="none" stroke="#8A5A00" stroke-width="1.6"/></svg>
-            </span> 4.2 (76)</p>
-          </div>
-        </div>
-      </article>
+        <li>
+          <a class="piece" href="11-cro-audit-sheet.html">
+            <span class="num" aria-hidden="true">11</span>
+            <span class="title">The audit, delivered
+              <svg class="arrow" viewBox="0 0 20 14" fill="none" aria-hidden="true"><path d="M0 7h20M14 1l6 6-6 6" stroke="currentColor" stroke-width="2"/></svg>
+            </span>
+            <span class="desc">The actual service: a mobile PDP teardown with severity-rated findings and this-week fixes.</span>
+            <span class="tag">Audit</span>
+          </a>
+        </li>
 
-    </div>
+        <li>
+          <a class="piece" href="12-funnel-scroll.html">
+            <span class="num" aria-hidden="true">12</span>
+            <span class="title">The funnel, scroll by scroll
+              <svg class="arrow" viewBox="0 0 20 14" fill="none" aria-hidden="true"><path d="M0 7h20M14 1l6 6-6 6" stroke="currentColor" stroke-width="2"/></svg>
+            </span>
+            <span class="desc">A scroll-driven narrative: the funnel arrives, leaks, gets fixed, and proves it while your hand drives.</span>
+            <span class="tag">Motion</span>
+          </a>
+        </li>
 
-    <!-- ======= zero-results inset ======= -->
-    <section class="zero" aria-labelledby="zero-h">
-      <h2 id="zero-h">No results for <em>“retinol 1%”</em></h2>
-      <p>No exact match at 1% strength. Shoppers who searched for it also bought:</p>
-      <div class="zero-grid">
-        <a class="zcard" href="#">
-          <span class="zthumb" aria-hidden="true">
-            <svg viewBox="0 0 64 64"><rect width="64" height="64" fill="#F4F2EC"/><rect x="24" y="10" width="16" height="8" rx="2" fill="#161A26"/><rect x="28" y="18" width="8" height="8" fill="#262A36"/><rect x="20" y="26" width="24" height="30" rx="5" fill="#B16A1B"/><rect x="24" y="34" width="16" height="14" rx="2" fill="#F4EFE3"/></svg>
-          </span>
-          <span>
-            <strong>Retinal 0.1% Night Serum</strong>
-            <span>₹1,099 · 4.6 (2,314 ratings)</span>
-            <span class="zgo">View product</span>
-          </span>
-        </a>
-        <a class="zcard" href="#">
-          <span class="zthumb" aria-hidden="true">
-            <svg viewBox="0 0 64 64"><rect width="64" height="64" fill="#F4F2EC"/><rect x="22" y="12" width="20" height="6" rx="2" fill="#161A26"/><rect x="18" y="18" width="28" height="38" rx="6" fill="#1D212B"/><rect x="24" y="28" width="16" height="16" rx="2" fill="#F4F2EC"/></svg>
-          </span>
-          <span>
-            <strong>Retinol + Peptide Eye Cream</strong>
-            <span>₹849 · 4.5 (642 ratings)</span>
-            <span class="zgo">View product</span>
-          </span>
-        </a>
-        <a class="zcard" href="#">
-          <span class="zthumb" aria-hidden="true">
-            <svg viewBox="0 0 64 64"><rect width="64" height="64" fill="#F4F2EC"/><rect x="20" y="26" width="24" height="8" rx="3" fill="#2440D8"/><rect x="22" y="34" width="20" height="20" rx="5" fill="#FBFAF5" stroke="#DDD9CD"/><rect x="26" y="40" width="12" height="8" rx="1.5" fill="#F4F2EC" stroke="#DDD9CD"/></svg>
-          </span>
-          <span>
-            <strong>Back-to-Retinol Starter Kit</strong>
-            <span>₹1,599 · 4.4 (958 ratings)</span>
-            <span class="zgo">View product</span>
-          </span>
-        </a>
-      </div>
+        <li>
+          <a class="piece" href="13-retention-cohorts.html">
+            <span class="num" aria-hidden="true">13</span>
+            <span class="title">The repeat business
+              <svg class="arrow" viewBox="0 0 20 14" fill="none" aria-hidden="true"><path d="M0 7h20M14 1l6 6-6 6" stroke="currentColor" stroke-width="2"/></svg>
+            </span>
+            <span class="desc">A retention analyst's Monday surface: cohort grid, repeat-rate trend, LTV by channel, at-risk flags with owners.</span>
+            <span class="tag">Retention</span>
+          </a>
+        </li>
+
+        <li>
+          <a class="piece" href="14-search-plp.html">
+            <span class="num" aria-hidden="true">14</span>
+            <span class="title">The shelf that sells
+              <svg class="arrow" viewBox="0 0 20 14" fill="none" aria-hidden="true"><path d="M0 7h20M14 1l6 6-6 6" stroke="currentColor" stroke-width="2"/></svg>
+            </span>
+            <span class="desc">Search results and a product listing with filters, quick-add, and a zero-results state that still sells.</span>
+            <span class="tag">Search / PLP</span>
+          </a>
+        </li>
+
+        <li>
+          <a class="piece" href="15-app-companion.html">
+            <span class="num" aria-hidden="true">15</span>
+            <span class="title">The pocket routine
+              <svg class="arrow" viewBox="0 0 20 14" fill="none" aria-hidden="true"><path d="M0 7h20M14 1l6 6-6 6" stroke="currentColor" stroke-width="2"/></svg>
+            </span>
+            <span class="desc">A skincare brand's app: home, routine tracker, loyalty wallet. Retention mechanics annotated.</span>
+            <span class="tag">Mobile app</span>
+          </a>
+        </li>
+
+        <li>
+          <a class="piece" href="16-speed-audit.html">
+            <span class="num" aria-hidden="true">16</span>
+            <span class="title">The stopwatch test
+              <svg class="arrow" viewBox="0 0 20 14" fill="none" aria-hidden="true"><path d="M0 7h20M14 1l6 6-6 6" stroke="currentColor" stroke-width="2"/></svg>
+            </span>
+            <span class="desc">A page-speed audit deliverable: vitals, where the weight is, and a fix plan a founder can fund.</span>
+            <span class="tag">Performance</span>
+          </a>
+        </li>
+
+      </ul>
     </section>
 
-    <!-- ======= load more ======= -->
-    <div class="more">
-      <label class="lm-btn" for="lm-toggle">Load more results</label>
-      <p class="lm-done">All 23 results shown</p>
-      <p>Showing 9 of 23 results</p>
-    </div>
-  </section>
-
+  </div>
 </main>
 
 <footer class="site">
   <div class="wrap">
-    <a class="logo" href="#">ORIZA<sup>SKIN</sup></a>
-    <p>Portfolio mockup. Oriza Skin is a fictional brand; all products, prices and reviews are invented for this design exercise.</p>
-    <p>Designed &amp; built by Yash — Shopify CRO study</p>
+    <div class="foot-grid">
+      <p class="cta">Want the third piece walked through, screen by screen? Ask.</p>
+      <ul class="foot-links">
+        <li><a href="mailto:Yashsrivastava1602@gmail.com">Yashsrivastava1602@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/yash-srivastava1602/" rel="noopener">LinkedIn</a></li>
+      </ul>
+    </div>
+    <div class="colophon">
+      <span>&copy; 2026 Yash Srivastava</span>
+      <span>Concept work. Metrics are hypotheses until A/B tested &mdash; which is the point.</span>
+    </div>
   </div>
 </footer>
+
+<div class="content-wrapper">
+  <!-- ============ SEARCH RESULTS PLP ============ -->
+  <header>
+    <div class="wrap">
+      <div class="head-row">
+        <div>
+          <h1>Search Results PLP — <em>vitamin c serum</em></h1>
+          <p class="head-sub">A fictional Indian D2C skincare brand's search experience: faceted filters, quick-add from results, and a zero-results state that still converts.</p>
+        </div>
+        <div class="head-meta" aria-label="Report metadata">
+          <strong>Brand:</strong> Oriza Skin &nbsp;&middot;&nbsp; <strong>Query:</strong> vitamin c serum<br>
+          <strong>Results:</strong> 23 total &nbsp;&middot;&nbsp; <strong>Showing:</strong> 9<br>
+          <strong>Device:</strong> Desktop / Mobile responsive
+        </div>
+      </div>
+
+      <dl class="strip">
+        <div>
+          <dt>Results found</dt>
+          <dd class="v">23</dd>
+          <dd class="d">For query &ldquo;vitamin c serum&rdquo;</dd>
+        </div>
+        <div>
+          <dt>Showing</dt>
+          <dd class="v">9</dd>
+          <dd class="d">Load more reveals 14 more</dd>
+        </div>
+        <div>
+          <dt>Filters active</dt>
+          <dd class="v">1</dd>
+          <dd class="d">Concern: Dullness</dd>
+        </div>
+        <div>
+          <dt>Zero-results tested</dt>
+          <dd class="v">Yes</dd>
+          <dd class="d">Retail-ready fallback</dd>
+        </div>
+      </dl>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <section aria-labelledby="search-h">
+      <div class="sec-head">
+        <h2 id="search-h">Search experience</h2>
+        <p class="sec-note">Full-featured search results page: persistent search bar, faceted sidebar, sortable grid, quick-add, and a helpful zero-results state. All interactions are functional in the prototype.</p>
+      </div>
+
+      <div class="search-results">
+
+        <!-- ======= filter rail ======= -->
+        <aside class="filters" aria-label="Filters">
+          <h2>Filters</h2>
+          <div class="chips">
+            <span class="chip">Concern: Dullness
+              <span class="x" aria-hidden="true"><svg width="9" height="9" viewBox="0 0 10 10"><path d="M1 1l8 8M9 1l-8 8" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+            </span>
+          </div>
+          <form action="#">
+            <fieldset class="fgroup">
+              <legend>Price</legend>
+              <label class="fopt"><input type="checkbox" name="price"> Under &euro;500 <span class="n">4</span></label>
+              <label class="fopt"><input type="checkbox" name="price" checked> &euro;500&ndash;&euro;1,000 <span class="n">6</span></label>
+              <label class="fopt"><input type="checkbox" name="price"> Over &euro;1,000 <span class="n">13</span></label>
+            </fieldset>
+            <fieldset class="fgroup">
+              <legend>Skin type</legend>
+              <label class="fopt"><input type="checkbox" name="skin"> Normal <span class="n">9</span></label>
+              <label class="fopt"><input type="checkbox" name="skin"> Oily <span class="n">7</span></label>
+              <label class="fopt"><input type="checkbox" name="skin"> Dry <span class="n">5</span></label>
+              <label class="fopt"><input type="checkbox" name="skin"> Sensitive <span class="n">8</span></label>
+            </fieldset>
+            <fieldset class="fgroup">
+              <legend>Availability</legend>
+              <label class="fopt"><input type="checkbox" name="avail" checked> In stock <span class="n">19</span></label>
+              <label class="fopt"><input type="checkbox" name="avail"> New arrivals <span class="n">3</span></label>
+            </fieldset>
+            <a class="clearlink" href="#">Clear all filters</a>
+          </form>
+        </aside>
+
+        <!-- ======= results ======= -->
+        <section aria-label="Search results">
+          <input type="checkbox" id="lm-toggle" class="lm-toggle" aria-label="Load more results">
+          <div class="toolbar">
+            <div>
+              <h1>Results for <em>&ldquo;vitamin c serum&rdquo;</em></h1>
+              <p class="resultcount" role="status">23 results &middot; showing 9</p>
+            </div>
+            <div class="sortbox">
+              <label for="sort">Sort by</label>
+              <select id="sort" name="sort">
+                <option selected>Relevance</option>
+                <option>Price: low to high</option>
+                <option>Price: high to low</option>
+                <option>Rating</option>
+                <option>Newest</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid">
+
+            <!-- 1 &middot; Glow Theory (Low stock) -->
+            <article class="card shown">
+              <div class="thumb">
+                <span class="badge low">Low stock</span>
+                <svg viewBox="0 0 300 260" role="img" aria-label="Amber glass dropper bottle with ochre label">
+                  <rect width="300" height="260" fill="#F4F2EC"/>
+                  <ellipse cx="150" cy="234" rx="64" ry="9" fill="rgba(10,10,9,.10)"/>
+                  <rect x="136" y="46" width="28" height="26" rx="4" fill="#0A0A09"/>
+                  <rect x="140" y="70" width="20" height="34" fill="#1A1A19"/>
+                  <path d="M146 104h8v78q0 7-4 7t-4-7z" fill="#C98A2E"/>
+                  <rect x="112" y="102" width="76" height="126" rx="16" fill="#B16A1B"/>
+                  <rect x="120" y="112" width="8" height="100" rx="4" fill="rgba(255,255,255,.28)"/>
+                  <rect x="122" y="138" width="56" height="62" rx="4" fill="#F4EFE3"/>
+                  <rect x="130" y="150" width="40" height="5" rx="2.5" fill="#0A0A09"/>
+                  <rect x="136" y="161" width="28" height="4" rx="2" fill="#8A8577"/>
+                  <rect x="132" y="175" width="36" height="4" rx="2" fill="#C9C4B4"/>
+                </svg>
+                <button class="qadd" type="button">Quick add</button>
+              </div>
+              <div class="card-body">
+                <a class="pname" href="#">Glow Theory 15% Vitamin C + E Ferulic Serum</a>
+                <p class="psub">30 ml &middot; For dull, uneven skin</p>
+                <div class="prow">
+                  <p class="price">&euro;899 <span class="strike">&euro;1,150</span></p>
+                  <p class="rating"><span class="stars" role="img" aria-label="Rated 4.6 out of 5">
+                    <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="#7A4E00"/></svg><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="#7A4E00"/></svg><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="#7A4E00"/></svg><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="#7A4E00"/></svg><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="none" stroke="#7A4E00" stroke-width="1.6"/></svg>
+                  </span> 4.6 (2,314)</p>
+                </div>
+                <p class="stocknote">Only 6 left &mdash; restocks in 2 weeks</p>
+              </div>
+            </article>
+
+            <!-- 2 &middot; Daily Dew (New) -->
+            <article class="card shown">
+              <div class="thumb">
+                <span class="badge new">New</span>
+                <svg viewBox="0 0 300 260" role="img" aria-label="Cobalt blue pump bottle">
+                  <rect width="300" height="260" fill="#F4F2EC"/>
+                  <ellipse cx="150" cy="234" rx="62" ry="9" fill="rgba(10,10,9,.10)"/>
+                  <rect x="134" y="44" width="32" height="14" rx="3" fill="#0A0A09"/>
+                  <rect x="158" y="47" width="18" height="7" rx="2" fill="#0A0A09"/>
+                  <rect x="142" y="58" width="16" height="22" fill="#1A1A19"/>
+                  <rect x="110" y="80" width="80" height="148" rx="14" fill="#C41E3A"/>
+                  <rect x="119" y="92" width="9" height="118" rx="4.5" fill="rgba(255,255,255,.30)"/>
+                  <rect x="124" y="122" width="52" height="72" rx="4" fill="#F7F5EE"/>
+                  <rect x="132" y="136" width="36" height="5" rx="2.5" fill="#0A0A09"/>
+                  <rect x="138" y="148" width="24" height="4" rx="2" fill="#8A8577"/>
+                  <path d="M150 162l2.2 4.8 5.2.6-3.9 3.6 1.1 5.2-4.6-2.7-4.6 2.7 1.1-5.2-3.9-3.6 5.2-.6z" fill="#C41E3A"/>
+                </svg>
+                <button class="qadd" type="button">Quick add</button>
+              </div>
+              <div class="card-body">
+                <a class="pname" href="#">Daily Dew 10% Vitamin C Gel Serum</a>
+                <p class="psub">30 ml &middot; For oily, acne-prone skin</p>
+                <div class="prow">
+                  <p class="price">&euro;749</p>
+                  <p class="rating"><span class="stars" role="img" aria-label="Rated 4.4 out of 5">
+                    <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="#7A4E00"/></svg><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="#7A4E00"/></svg><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="#7A4E00"/></svg><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="#7A4E00"/></svg><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="none" stroke="#7A4E00" stroke-width="1.6"/></svg>
+                  </span> 4.4 (187)</p>
+                </div>
+                <p class="stocknote accent">Just landed</p>
+              </div>
+            </article>
+
+            <!-- 3 &middot; Radiance Reset -->
+            <article class="card shown">
+              <div class="thumb">
+                <svg viewBox="0 0 300 260" role="img" aria-label="Frosted white serum bottle with cobalt cap">
+                  <rect width="300" height="260" fill="#F4F2EC"/>
+                  <ellipse cx="150" cy="234" rx="60" ry="9" fill="rgba(10,10,9,.10)"/>
+                  <rect x="128" y="52" width="44" height="30" rx="4" fill="#C41E3A"/>
+                  <rect x="140" y="82" width="20" height="26" fill="#DAD6C9"/>
+                  <rect x="108" y="106" width="84" height="122" rx="18" fill="#FBFAF5" stroke="#C9C9C2"/>
+                  <rect x="117" y="118" width="8" height="96" rx="4" fill="rgba(196,30,58,.14)"/>
+                  <rect x="124" y="140" width="52" height="58" rx="4" fill="#F4F2EC" stroke="#C9C9C2"/>
+                  <rect x="132" y="152" width="36" height="5" rx="2.5" fill="#0A0A09"/>
+                  <rect x="138" y="163" width="24" height="4" rx="2" fill="#8A8577"/>
+                  <rect x="134" y="177" width="32" height="4" rx="2" fill="#C9C4B4"/>
+                </svg>
+                <button class="qadd" type="button">Quick add</button>
+              </div>
+              <div class="card-body">
+                <a class="pname" href="#">Radiance Reset 12% Vitamin C Ampoule</a>
+                <p class="psub">15 ml &middot; For pigmentation, dark spots</p>
+                <div class="prow">
+                  <p class="price">&euro;1,250</p>
+                  <p class="rating"><span class="stars" role="img" aria-label="Rated 4.8 out of 5">
+                    <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="#7A4E00"/></svg><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="#7A4E00"/></svg><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="#7A4E00"/></svg><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="#7A4E00"/></svg><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="#7A4E00"/></svg>
+                  </span> 4.8 (5,902)</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- 4 &middot; C-Eclipse -->
+            <article class="card shown">
+              <div class="thumb">
+                <svg viewBox="0 0 300 260" role="img" aria-label="Matte black pump bottle">
+                  <rect width="300" height="260" fill="#F4F2EC"/>
+                  <ellipse cx="150" cy="234" rx="62" ry="9" fill="rgba(10,10,9,.10)"/>
+                  <rect x="136" y="42" width="28" height="16" rx="3" fill="#3A3F4E"/>
+                  <rect x="160" y="45" width="16" height="7" rx="2" fill="#3A3F4E"/>
+                  <rect x="143" y="58" width="14" height="20" fill="#2A2E3A"/>
+                  <rect x="112" y="78" width="76" height="150" rx="12" fill="#1D212B"/>
+                  <rect x="120" y="90" width="7" height="122" rx="3.5" fill="rgba(255,255,255,.14)"/>
+                  <rect x="126" y="126" width="48" height="66" rx="4" fill="#F4F2EC"/>
+                  <rect x="134" y="140" width="32" height="5" rx="2.5" fill="#0A0A09"/>
+                  <rect x="139" y="151" width="22" height="4" rx="2" fill="#8A8577"/>
+                  <circle cx="150" cy="172" r="7" fill="none" stroke="#C41E3A" stroke-width="2.4"/>
+                </svg>
+                <button class="qadd" type="button">Quick add</button>
+              </div>
+              <div class="card-body">
+                <a class="pname" href="#">C-Eclipse 20% Ascorbic Acid Night Serum</a>
+                <p class="psub">30 ml &middot; For stubborn tanning, texture</p>
+                <div class="prow">
+                  <p class="price">&euro;1,499 <span class="strike">&euro;1,899</span></p>
+                  <p class="rating"><span class="stars" role="img" aria-label="Rated 4.7 out of 5">
+                    <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="#7A4E00"/></svg><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="#7A4E00"/></svg><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="#7A4E00"/></svg><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="#7A4E00"/></svg><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="#7A4E00"/></svg>
+                  </span> 4.7 (1,120)</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- 5 &middot; First Light (Low stock) -->
+            <article class="card shown">
+              <div class="thumb">
+                <span class="badge low">Low stock</span>
+                <svg viewBox="0 0 300 260" role="img" aria-label="Ochre airless pump bottle">
+                  <rect width="300" height="260" fill="#F4F2EC"/>
+                  <ellipse cx="150" cy="234" rx="58" ry="9" fill="rgba(10,10,9,.10)"/>
+                  <rect x="132" y="48" width="36" height="20" rx="4" fill="#0A0A09"/>
+                  <rect x="164" y="52" width="12" height="6" rx="2" fill="#0A0A09"/>
+                  <rect x="116" y="68" width="68" height="160" rx="10" fill="#C98A2E"/>
+                  <rect x="124" y="80" width="7" height="132" rx="3.5" fill="rgba(255,255,255,.30)"/>
+                  <rect x="128" y="118" width="44" height="72" rx="4" fill="#FBF7EC"/>
+                  <rect x="135" y="132" width="30" height="5" rx="2.5" fill="#0A0A09"/>
+                  <rect x="140" y="143" width="20" height="4" rx="2" fill="#8A8577"/>
+                  <path d="M150 158a10 10 0 0 1 0 20 10 10 0 0 1 0-20zm0-14v6m0 32v6m14-20h-6m-22 0h6" stroke="#C98A2E" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+                </svg>
+                <button class="qadd" type="button">Quick add</button>
+              </div>
+              <div class="card-body">
+                <a class="pname" href="#">First Light Vitamin C + Ferulic Day Serum</a>
+                <p class="psub">30 ml &middot; Morning routine, under sunscreen</p>
+                <div class="prow">
+                  <p class="price">&euro;649</p>
+                  <p class="rating"><span class="stars" role="img" aria-label="Rated 4.3 out of 5">
+                    <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="#7A4E00"/></svg><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="#7A4E00"/></svg><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="#7A4E00"/></svg><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="#7A4E00"/></svg><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="none" stroke="#7A4E00" stroke-width="1.6"/></svg>
+                  </span> 4.3 (642)</p>
+                </div>
+                <p class="stocknote">Only 3 left</p>
+              </div>
+            </article>
+
+            <!-- 6 &middot; Sudsy C -->
+            <article class="card shown">
+              <div class="thumb">
+                <svg viewBox="0 0 300 260" role="img" aria-label="Pale yellow foaming cleanser pump bottle">
+                  <rect width="300" height="260" fill="#F4F2EC"/>
+                  <ellipse cx="150" cy="234" rx="58" ry="9" fill="rgba(10,10,9,.10)"/>
+                  <rect x="138" y="40" width="24" height="18" rx="3" fill="#FBFAF5" stroke="#C9C9C2"/>
+                  <rect x="158" y="43" width="16" height="6" rx="2" fill="#FBFAF5" stroke="#C9C9C2"/>
+                  <rect x="144" y="58" width="12" height="18" fill="#E8E4D6"/>
+                  <rect x="118" y="76" width="64" height="152" rx="14" fill="#F1E3B2"/>
+                  <rect x="126" y="88" width="7" height="124" rx="3.5" fill="rgba(255,255,255,.55)"/>
+                  <rect x="128" y="120" width="44" height="70" rx="4" fill="#FBFAF5"/>
+                  <rect x="135" y="134" width="30" height="5" rx="2.5" fill="#0A0A09"/>
+                  <rect x="140" y="145" width="20" height="4" rx="2" fill="#8A8577"/>
+                  <circle cx="146" cy="166" r="5" fill="none" stroke="#C98A2E" stroke-width="2"/>
+                  <circle cx="156" cy="172" r="3.4" fill="none" stroke="#C98A2E" stroke-width="2"/>
+                </svg>
+                <button class="qadd" type="button">Quick add</button>
+              </div>
+              <div class="card-body">
+                <a class="pname" href="#">Sudsy C Brightening Cleanser</a>
+                <p class="psub">100 ml &middot; Foam, all skin types</p>
+                <div class="prow">
+                  <p class="price">&euro;349</p>
+                  <p class="rating"><span class="stars" role="img" aria-label="Rated 4.5 out of 5">
+                    <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="#7A4E00"/></svg><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="#7A4E00"/></svg><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="#7A4E00"/></svg><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="#7A4E00"/></svg><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="none" stroke="#7A4E00" stroke-width="1.6"/></svg>
+                  </span> 4.5 (3,481)</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- 7 &middot; Barrier Buddy -->
+            <article class="card shown">
+              <div class="thumb">
+                <svg viewBox="0 0 300 260" role="img" aria-label="White cream jar with cobalt lid">
+                  <rect width="300" height="260" fill="#F4F2EC"/>
+                  <ellipse cx="150" cy="230" rx="66" ry="9" fill="rgba(10,10,9,.10)"/>
+                  <rect x="104" y="118" width="92" height="26" rx="8" fill="#C41E3A"/>
+                  <rect x="104" y="126" width="92" height="4" fill="rgba(255,255,255,.25)"/>
+                  <rect x="110" y="142" width="80" height="82" rx="14" fill="#FBFAF5" stroke="#C9C9C2"/>
+                  <rect x="120" y="156" width="60" height="46" rx="4" fill="#F4F2EC" stroke="#C9C9C2"/>
+                  <rect x="128" y="166" width="44" height="5" rx="2.5" fill="#0A0A09"/>
+                  <rect x="136" y="177" width="28" height="4" rx="2" fill="#8A8577"/>
+                  <rect x="132" y="189" width="36" height="4" rx="2" fill="#C9C4B4"/>
+                </svg>
+                <button class="qadd" type="button">Quick add</button>
+              </div>
+              <div class="card-body">
+                <a class="pname" href="#">Barrier Buddy Vitamin C Moisturiser</a>
+                <p class="psub">50 g &middot; Locks in your serum</p>
+                <div class="prow">
+                  <p class="price">&euro;599</p>
+                  <p class="rating"><span class="stars" role="img" aria-label="Rated 4.6 out of 5">
+                    <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="#7A4E00"/></svg><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="#7A4E00"/></svg><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="#7A4E00"/></svg><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="#7A4E00"/></svg><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="none" stroke="#7A4E00" stroke-width="1.6"/></svg>
+                  </span> 4.6 (958)</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- 8 &middot; Noon Shield -->
+            <article class="card shown">
+              <div class="thumb">
+                <svg viewBox="0 0 300 260" role="img" aria-label="Tall coral sunscreen tube">
+                  <rect width="300" height="260" fill="#F4F2EC"/>
+                  <ellipse cx="150" cy="234" rx="54" ry="9" fill="rgba(10,10,9,.10)"/>
+                  <rect x="132" y="44" width="36" height="22" rx="4" fill="#0A0A09"/>
+                  <path d="M122 66h56l8 148a12 12 0 0 1-12 12h-48a12 12 0 0 1-12-12z" fill="#E8896B"/>
+                  <path d="M122 66h14l-6 160h-8a12 12 0 0 1-12-12z" fill="rgba(255,255,255,.28)"/>
+                  <rect x="128" y="112" width="44" height="72" rx="4" fill="#FBF6EF"/>
+                  <rect x="135" y="126" width="30" height="5" rx="2.5" fill="#0A0A09"/>
+                  <rect x="140" y="137" width="20" height="4" rx="2" fill="#8A8577"/>
+                  <circle cx="150" cy="160" r="8" fill="none" stroke="#E8896B" stroke-width="2.4"/>
+                  <path d="M150 146v4m0 20v4m14-14h-4m-20 0h-4" stroke="#E8896B" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <button class="qadd" type="button">Quick add</button>
+              </div>
+              <div class="card-body">
+                <a class="pname" href="#">Noon Shield SPF 50 Gel Sunscreen</a>
+                <p class="psub">50 g &middot; Pairs with vitamin C, no white cast</p>
+                <div class="prow">
+                  <p class="price">&euro;699</p>
+                  <p class="rating"><span class="stars" role="img" aria-label="Rated 4.7 out of 5">
+                    <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="#7A4E00"/></svg><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="#7A4E00"/></svg><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="#7A4E00"/></svg><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="#7A4E00"/></svg><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="#7A4E00"/></svg>
+                  </span> 4.7 (7,215)</p>
+                </div>
+              </div>
+            </article>
+
+            <!-- 9 &middot; Twelve Drop (revealed by load more) -->
+            <article class="card card-more">
+              <div class="thumb">
+                <svg viewBox="0 0 300 260" role="img" aria-label="Small cobalt dropper vial">
+                  <rect width="300" height="260" fill="#F4F2EC"/>
+                  <ellipse cx="150" cy="234" rx="50" ry="8" fill="rgba(10,10,9,.10)"/>
+                  <rect x="140" y="52" width="20" height="22" rx="3" fill="#0A0A09"/>
+                  <rect x="146" y="74" width="8" height="30" fill="#1A1A19"/>
+                  <path d="M148 104h4v56q0 6-2 6t-2-6z" fill="#9FB0F0"/>
+                  <rect x="124" y="102" width="52" height="120" rx="12" fill="#3A55E4"/>
+                  <rect x="131" y="112" width="6" height="96" rx="3" fill="rgba(255,255,255,.32)"/>
+                  <rect x="134" y="140" width="32" height="52" rx="3" fill="#F4F2EC"/>
+                  <rect x="139" y="150" width="22" height="4" rx="2" fill="#0A0A09"/>
+                  <rect x="142" y="160" width="16" height="3" rx="1.5" fill="#8A8577"/>
+                  <rect x="140" y="172" width="20" height="3" rx="1.5" fill="#C9C4B4"/>
+                </svg>
+                <button class="qadd" type="button">Quick add</button>
+              </div>
+              <div class="card-body">
+                <a class="pname" href="#">Twelve Drop Vitamin C Boosters</a>
+                <p class="psub">12 &times; 2 ml &middot; Mix into any moisturiser</p>
+                <div class="prow">
+                  <p class="price">&euro;999</p>
+                  <p class="rating"><span class="stars" role="img" aria-label="Rated 4.2 out of 5">
+                    <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="#7A4E00"/></svg><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="#7A4E00"/></svg><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="#7A4E00"/></svg><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="#7A4E00"/></svg><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.5-6.1 3.5 1.4-6.8L2.2 9.1l6.9-.8z" fill="none" stroke="#7A4E00" stroke-width="1.6"/></svg>
+                  </span> 4.2 (76)</p>
+                </div>
+              </div>
+            </article>
+
+          </div>
+
+          <!-- ======= zero-results inset ======= -->
+          <section class="zero" aria-labelledby="zero-h">
+            <h2 id="zero-h">No results for <em>&ldquo;retinol 1%&rdquo;</em></h2>
+            <p>No exact match at 1% strength. Shoppers who searched for it also bought:</p>
+            <div class="zero-grid">
+              <a class="zcard" href="#">
+                <span class="zthumb" aria-hidden="true">
+                  <svg viewBox="0 0 64 64"><rect width="64" height="64" fill="#F4F2EC"/><rect x="24" y="10" width="16" height="8" rx="2" fill="#0A0A09"/><rect x="28" y="18" width="8" height="8" fill="#1A1A19"/><rect x="20" y="26" width="24" height="30" rx="5" fill="#B16A1B"/><rect x="24" y="34" width="16" height="14" rx="2" fill="#F4EFE3"/></svg>
+                </span>
+                <span>
+                  <strong>Retinal 0.1% Night Serum</strong>
+                  <span>&euro;1,099 &middot; 4.6 (2,314 ratings)</span>
+                  <span class="zgo">View product</span>
+                </span>
+              </a>
+              <a class="zcard" href="#">
+                <span class="zthumb" aria-hidden="true">
+                  <svg viewBox="0 0 64 64"><rect width="64" height="64" fill="#F4F2EC"/><rect x="22" y="12" width="20" height="6" rx="2" fill="#0A0A09"/><rect x="18" y="18" width="28" height="38" rx="6" fill="#1D212B"/><rect x="24" y="28" width="16" height="16" rx="2" fill="#F4F2EC"/></svg>
+                </span>
+                <span>
+                  <strong>Retinol + Peptide Eye Cream</strong>
+                  <span>&euro;849 &middot; 4.5 (642 ratings)</span>
+                  <span class="zgo">View product</span>
+                </span>
+              </a>
+              <a class="zcard" href="#">
+                <span class="zthumb" aria-hidden="true">
+                  <svg viewBox="0 0 64 64"><rect width="64" height="64" fill="#F4F2EC"/><rect x="20" y="26" width="24" height="8" rx="3" fill="#C41E3A"/><rect x="22" y="34" width="20" height="20" rx="5" fill="#FBFAF5" stroke="#C9C9C2"/><rect x="26" y="40" width="12" height="8" rx="1.5" fill="#F4F2EC" stroke="#C9C9C2"/></svg>
+                </span>
+                <span>
+                  <strong>Back-to-Retinol Starter Kit</strong>
+                  <span>&euro;1,599 &middot; 4.4 (958 ratings)</span>
+                  <span class="zgo">View product</span>
+                </span>
+              </a>
+            </div>
+          </section>
+
+          <!-- ======= load more ======= -->
+          <div class="more">
+            <label class="lm-btn" for="lm-toggle">Load more results</label>
+            <p class="lm-done">All 23 results shown</p>
+            <p>Showing 9 of 23 results</p>
+          </div>
+        </section>
+
+      </div>
+    </section>
+
+    <footer>
+      <span>Search PLP &middot; Oriza Skin concept &middot; all products, prices and reviews are invented for this design exercise</span>
+      <span class="num">Designed &amp; built by Yash &mdash; Shopify CRO study</span>
+    </footer>
+
+  </main>
+</div>
 
 </body>
 </html>
