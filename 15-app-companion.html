@@ -186,78 +186,73 @@
     <p>A D2C skincare app companion designed to increase retention: contextual reorders before products run dry, streak tracking, and loyalty wallets.</p>
   </div>
 
-    <div class="app-grid">
-    <!-- Screen 1: Home -->
+      <div class="app-grid">
     <div class="phone-card">
       <div class="screen">
-        <div class="screen-header"><span>Home</span> <span>09:12 AM</span></div>
-        <div>
-          <h3 style="font-size: 1.4rem;">Morning, Ananya<small style="font-size: 0.75rem;">Tuesday routine · 3 steps</small></h3>
-        </div>
-        <div class="widget">
-          <h4 style="font-size: 0.7rem; margin-bottom: 0.4rem;">Today · AM</h4>
-          <div class="task-row">
-            <div class="checkbox done">✓</div>
-            <p style="font-size: 0.85rem;">Cleanse<span style="font-size: 0.7rem;">Gentle gel, 60 sec</span></p>
+        <div class="screen-body">
+          <div class="screen-header"><span>Home</span> <span>09:12 AM</span></div>
+          <h3 style="font-size: 1.4rem; margin-top: 0.4rem;">Morning, Ananya<small style="font-size: 0.75rem;">Tuesday routine · 3 steps</small></h3>
+          <div class="widget" style="margin-top: 0.5rem;">
+            <h4 style="font-size: 0.7rem; margin-bottom: 0.4rem;">Today · AM</h4>
+            <div class="task-row">
+              <div class="checkbox done">✓</div>
+              <p style="font-size: 0.85rem;">Cleanse<span style="font-size: 0.7rem;">Gentle gel, 60 sec</span></p>
+            </div>
+            <div class="task-row">
+              <div class="checkbox"></div>
+              <p style="font-size: 0.85rem;">Vitamin C serum<span style="font-size: 0.7rem;">4 drops, before moisturiser</span></p>
+            </div>
+            <div class="task-row">
+              <div class="checkbox"></div>
+              <p style="font-size: 0.85rem;">SPF 50<span style="font-size: 0.7rem;">Two fingers' worth</span></p>
+            </div>
           </div>
-          <div class="task-row">
-            <div class="checkbox"></div>
-            <p style="font-size: 0.85rem;">Vitamin C serum<span style="font-size: 0.7rem;">4 drops, before moisturiser</span></p>
+          <div class="reorder-box" style="padding: 0.7rem; margin-top: auto;">
+            <p style="font-size: 0.8rem;"><b>Moisturiser runs out Friday.</b> Reorder?</p>
+            <button class="reorder-btn" style="padding: 0.3rem 0.7rem;">Yes</button>
           </div>
-          <div class="task-row">
-            <div class="checkbox"></div>
-            <p style="font-size: 0.85rem;">SPF 50<span style="font-size: 0.7rem;">Two fingers' worth</span></p>
-          </div>
-        </div>
-        <div class="reorder-box" style="padding: 0.7rem;">
-          <p style="font-size: 0.8rem;"><b>Moisturiser runs out Friday.</b> Reorder?</p>
-          <button class="reorder-btn" style="padding: 0.3rem 0.7rem;">Yes</button>
         </div>
       </div>
     </div>
-
-    <!-- Screen 2: Tracker -->
     <div class="phone-card">
       <div class="screen">
-        <div class="screen-header"><span>Routine Tracker</span> <span>Week 6</span></div>
-        <div>
-          <h3 style="font-size: 1.4rem;">11-day streak<small style="font-size: 0.75rem;">Current AM consistency</small></h3>
-        </div>
-        <div class="widget">
-          <h4 style="font-size: 0.7rem; margin-bottom: 0.4rem;">Bottle Forecast</h4>
-          <p style="font-size: 0.8rem; color: var(--ink-muted); margin-bottom: 0.3rem;">Serum level: <b>28% remaining</b></p>
-          <div style="width: 100%; height: 5px; background: var(--border); border-radius: 3px; overflow: hidden;">
-            <div style="width: 28%; height: 100%; background: var(--accent);"></div>
+        <div class="screen-body">
+          <div class="screen-header"><span>Routine Tracker</span> <span>Week 6</span></div>
+          <h3 style="font-size: 1.4rem; margin-top: 0.4rem;">11-day streak<small style="font-size: 0.75rem;">Current AM consistency</small></h3>
+          <div class="widget" style="margin-top: 0.5rem;">
+            <h4 style="font-size: 0.7rem; margin-bottom: 0.4rem;">Bottle Forecast</h4>
+            <p style="font-size: 0.8rem; color: var(--ink-muted); margin-bottom: 0.3rem;">Serum level: <b>28% remaining</b></p>
+            <div style="width: 100%; height: 5px; background: var(--border); border-radius: 3px; overflow: hidden;">
+              <div style="width: 28%; height: 100%; background: var(--accent);"></div>
+            </div>
+            <p style="font-size: 0.7rem; color: var(--ink-muted); margin-top: 0.3rem;">Runs dry ~12 Jan based on your pace.</p>
           </div>
-          <p style="font-size: 0.7rem; color: var(--ink-muted); margin-top: 0.3rem;">Runs dry ~12 Jan based on your pace.</p>
-        </div>
-        <div class="widget">
-          <h4 style="font-size: 0.7rem; margin-bottom: 0.4rem;">Skin Log</h4>
-          <p style="font-size: 0.8rem; color: var(--ink);">21 Dec: Felt drier around cheeks. Cut exfoliant to 2x/week.</p>
+          <div class="widget" style="margin-top: 0.5rem;">
+            <h4 style="font-size: 0.7rem; margin-bottom: 0.4rem;">Skin Log</h4>
+            <p style="font-size: 0.8rem; color: var(--ink);">21 Dec: Felt drier around cheeks. Cut exfoliant to 2x/week.</p>
+          </div>
         </div>
       </div>
     </div>
-
-    <!-- Screen 3: Wallet -->
     <div class="phone-card">
       <div class="screen">
-        <div class="screen-header"><span>Loyalty Wallet</span> <span>Tier: Renew</span></div>
-        <div>
-          <h3 style="font-size: 1.4rem;">1,240 pts<small style="font-size: 0.75rem;">760 pts to Gold Tier</small></h3>
-        </div>
-        <div class="widget">
-          <h4 style="font-size: 0.7rem; margin-bottom: 0.4rem;">Redeem Rewards</h4>
-          <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.3rem 0; font-size: 0.8rem;">
-            <span>Free Vitamin C Serum (30ml)</span>
-            <b style="color: var(--accent); font-family: var(--mono); font-size: 0.7rem;">1,500 pts</b>
+        <div class="screen-body">
+          <div class="screen-header"><span>Loyalty Wallet</span> <span>Tier: Renew</span></div>
+          <h3 style="font-size: 1.4rem; margin-top: 0.4rem;">1,240 pts<small style="font-size: 0.75rem;">760 pts to Gold Tier</small></h3>
+          <div class="widget" style="margin-top: 0.5rem;">
+            <h4 style="font-size: 0.7rem; margin-bottom: 0.4rem;">Redeem Rewards</h4>
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.3rem 0; font-size: 0.8rem;">
+              <span>Free Vitamin C Serum (30ml)</span>
+              <b style="color: var(--accent); font-family: var(--mono); font-size: 0.7rem;">1,500 pts</b>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.3rem 0; border-top: 1px solid var(--border); font-size: 0.8rem;">
+              <span>₹300 off any order</span>
+              <b style="color: var(--accent); font-family: var(--mono); font-size: 0.7rem;">900 pts</b>
+            </div>
           </div>
-          <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.3rem 0; border-top: 1px solid var(--border); font-size: 0.8rem;">
-            <span>₹300 off any order</span>
-            <b style="color: var(--accent); font-family: var(--mono); font-size: 0.7rem;">900 pts</b>
+          <div style="background: var(--accent-tint); border-radius: 12px; padding: 0.8rem; font-size: 0.8rem; line-height: 1.35; margin-top: auto;">
+            <b>Give ₹300, get 400 pts.</b> Friends get ₹300 off their first order instantly.
           </div>
-        </div>
-        <div style="background: var(--accent-tint); border-radius: 12px; padding: 0.8rem; font-size: 0.8rem; line-height: 1.35;">
-          <b>Give ₹300, get 400 pts.</b> Friends get ₹300 off their first order instantly.
         </div>
       </div>
     </div>

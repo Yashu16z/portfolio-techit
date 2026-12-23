@@ -8,7 +8,9 @@
 <style>
   /* Mobile optimization: disable complex animations on small screens */
   @media (max-width: 720px) { * { animation: none !important; transition: none !important; } }
-  </style>
+  .section { padding: clamp(2rem, 4vw, 3.5rem) var(--pad) !important; }
+.hero-in { padding: clamp(2rem, 4vw, 3rem) var(--pad) !important; }
+</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -350,6 +352,8 @@
     html{ scroll-behavior:auto; }
     *,*::before,*::after{ animation:none !important; transition:none !important; }
   }
+.section { padding: clamp(2rem, 4vw, 3.5rem) var(--pad) !important; }
+.hero-in { padding: clamp(2rem, 4vw, 3rem) var(--pad) !important; }
 </style>
 </head>
 <body>
