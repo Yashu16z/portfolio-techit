@@ -8,6 +8,43 @@
 <style>
   @media (max-width: 720px) { * { animation: none !important; transition: none !important; } }
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+  .phone-card {
+    background: #0F1711;
+    border: 1px solid #1C2E21;
+    border-radius: 2.2rem;
+    padding: 10px;
+    box-shadow: 0 20px 40px -15px rgba(0,0,0,0.3);
+  }
+  .screen {
+    background: #FFFFFF;
+    border-radius: 1.6rem;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 520px;
+  }
+  .statusbar {
+    background: #F4F2EC;
+    padding: 10px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: #6B6B63;
+    border-bottom: 1px solid var(--border);
+    flex: none;
+  }
+  .screen-body {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    flex: 1;
+    overflow-y: auto;
+  }
+
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -67,17 +104,8 @@
   }
   @media (max-width: 1024px) { .app-grid { grid-template-columns: 1fr; max-width: 26rem; margin-left: auto; margin-right: auto; } }
 
-  .phone-card {
-    background: #111913;
-    border: 1px solid #223326;
-    border-radius: 2.5rem;
-    padding: 12px;
-    box-shadow: 0 16px 40px -12px rgba(10,10,9,0.25);
-  }
-  .screen {
-    background: #FFFFFF;
-    color: #0A0A09;
-  }
+  
+  
   .screen * {
     color: #0A0A09 !important;
   }
@@ -169,6 +197,43 @@
     border-top: 1px solid var(--border);
     font-size: 0.85rem; color: var(--ink-muted);
   }
+
+  .phone-card {
+    background: #0F1711;
+    border: 1px solid #1C2E21;
+    border-radius: 2.2rem;
+    padding: 10px;
+    box-shadow: 0 20px 40px -15px rgba(0,0,0,0.3);
+  }
+  .screen {
+    background: #FFFFFF;
+    border-radius: 1.6rem;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 520px;
+  }
+  .statusbar {
+    background: #F4F2EC;
+    padding: 10px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: #6B6B63;
+    border-bottom: 1px solid var(--border);
+    flex: none;
+  }
+  .screen-body {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    flex: 1;
+    overflow-y: auto;
+  }
+
 </style>
 </head>
 <body>
@@ -282,6 +347,43 @@
     font-size: var(--text-xs);
     color: var(--muted);
   }
+
+  .phone-card {
+    background: #0F1711;
+    border: 1px solid #1C2E21;
+    border-radius: 2.2rem;
+    padding: 10px;
+    box-shadow: 0 20px 40px -15px rgba(0,0,0,0.3);
+  }
+  .screen {
+    background: #FFFFFF;
+    border-radius: 1.6rem;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 520px;
+  }
+  .statusbar {
+    background: #F4F2EC;
+    padding: 10px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: #6B6B63;
+    border-bottom: 1px solid var(--border);
+    flex: none;
+  }
+  .screen-body {
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    flex: 1;
+    overflow-y: auto;
+  }
+
 </style>
 </head>
 <body>
