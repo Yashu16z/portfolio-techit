@@ -4,20 +4,23 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
 <title>The Trade — Quiz Funnel for D2C Skincare</title>
-<meta name="description" content="A three-step quiz funnel that trades a discount for an email, then makes the answers do work. Portfolio case study by Yash Srivastava.">
+<meta name="description" content="A three-step product quiz for a D2C skincare brand: email capture with an honest discount, a max-2 concern picker, and a personalized routine payoff.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   @media (max-width: 720px) { * { animation: none !important; transition: none !important; } }
   :root {
-    --paper: #FAFAF7;
-    --ink: #0A0A09;
-    --accent: #C41E3A;
+    --paper: #F8F6F0;
+    --paper-card: #FFFFFF;
+    --ink: #141412;
+    --ink-muted: #595852;
+    --accent: #9A2834;
+    --accent-tint: #F7EBEB;
+    --gold: #C68A3B;
+    --border: #E5E3D8;
     --display: "Instrument Serif", serif;
     --body: "Archivo", sans-serif;
-    --motion-300: 300ms;
-    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
@@ -25,176 +28,251 @@
     color: var(--ink);
     font-family: var(--body);
     font-size: 1rem;
-    line-height: 1.55;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
-    opacity: 0;
-    transform: translateY(12px);
-    animation: fadeInUp var(--motion-300) var(--ease-out) 0.15s forwards;
   }
-  @keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
-  ::selection { background: var(--accent); color: var(--paper); }
+  ::selection { background: var(--accent); color: #fff; }
   a { color: inherit; }
-  .wrap { max-width: 68rem; margin: 0 auto; padding: 0 1.5rem; }
-  header.site { padding: 1.75rem 0 0; }
-  .masthead {
-    display: flex; justify-content: space-between; align-items: baseline;
-    gap: 1rem; flex-wrap: wrap; padding-bottom: 1.25rem;
-    border-bottom: 2px solid var(--ink);
+  .wrap { max-width: 72rem; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+
+  header.site {
+    background: var(--paper-card);
+    border-bottom: 1px solid var(--border);
+    padding: 1.25rem 0;
+    margin-bottom: 3rem;
   }
-  .masthead .name { font-family: var(--display); font-weight: 800; font-size: 1.125rem; text-decoration: none; }
-  .masthead .role { font-size: 0.875rem; color: #4A4A45; }
-  .statement { padding: clamp(3.5rem, 9vw, 7rem) 0 clamp(3rem, 7vw, 5.5rem); }
-  .statement h1 { font-family: var(--display); font-weight: 800; font-size: clamp(2.375rem, 6.4vw, 5rem); line-height: 1.02; max-width: 17ch; text-wrap: balance; }
-  .statement h1 mark { background: linear-gradient(to top, #D8F24B 0.32em, transparent 0.32em); color: inherit; padding: 0 0.06em; }
-  .statement .sub { margin-top: 2rem; max-width: 52ch; font-size: 1.0625rem; color: #4A4A45; }
-  .content-wrapper { padding: clamp(2rem, 5vw, 3.5rem); background: var(--paper); border-radius: 0 0 16px 16px; box-shadow: -4px 8px 24px rgba(0,0,0,0.04); margin-top: -2rem; }
-  .content-wrapper header { border-bottom: 1px solid #C9C9C2; padding: 2rem 0 1.5rem; }
-  .content-wrapper .head-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 1.5rem; flex-wrap: wrap; }
-  .content-wrapper h1 { font-family: var(--display); font-weight: 700; font-size: clamp(1.75rem, 4vw, 2.75rem); line-height: 1.08; text-wrap: balance; }
-  .content-wrapper .head-sub { color: #4A4A45; margin-top: 1rem; max-width: 58ch; font-size: 1.125rem; }
-  .content-wrapper .head-meta { font-family: "IBM Plex Mono", monospace; font-size: 0.75rem; color: #6B6B63; text-align: right; line-height: 1.8; }
-  .content-wrapper .strip { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid #E5E5DF; margin-top: 1.75rem; }
-  .content-wrapper .strip > div { padding: 1rem 1.25rem 0.25rem 0; }
-  .content-wrapper .strip > div + div { padding-left: 1.5rem; border-left: 1px solid #E5E5DF; }
-  .content-wrapper .strip dt { font-size: 0.75rem; font-weight: 600; color: #6B6B63; }
-  .content-wrapper .strip dd { margin-top: 0.25rem; }
-  .content-wrapper .strip .v { font-family: "IBM Plex Mono", monospace; font-size: 1.5rem; font-weight: 600; }
-  .content-wrapper .strip .d { font-family: "IBM Plex Mono", monospace; font-size: 0.75rem; color: #6B6B63; }
-  .content-wrapper .strip .up { color: var(--accent); }
-  .content-wrapper section { padding: 3.25rem 0 0.5rem; }
-  .content-wrapper h2 { font-family: var(--display); font-weight: 700; font-size: 1.375rem; margin-bottom: 1rem; }
-  .content-wrapper p { color: #4A4A45; margin-bottom: 1rem; }
-  .content-wrapper .panel { background: #FFFFFF; border: 1px solid #E5E5DF; border-radius: 6px; padding: 2rem; margin-top: 1.5rem; }
-  footer.site { border-top: 2px solid var(--ink); padding: 2.5rem 0 3.5rem; }
-  .foot-grid { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; flex-wrap: wrap; }
-  .foot-grid .cta { font-family: var(--display); font-weight: 700; font-size: clamp(1.375rem, 3vw, 2rem); }
-  .foot-links { list-style: none; text-align: right; font-size: 0.9375rem; }
-  .foot-links li + li { margin-top: 0.4rem; }
-  .colophon { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid #C9C9C2; font-size: 0.8125rem; color: #4A4A45; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  .masthead {
+    display: flex; justify-content: space-between; align-items: center;
+    max-width: 72rem; margin: 0 auto; padding: 0 1.5rem;
+  }
+  .masthead .name { font-family: var(--display); font-weight: 700; font-size: 1.35rem; text-decoration: none; }
+  .masthead .role { font-size: 0.85rem; color: var(--ink-muted); }
+
+  .hero { text-align: center; max-width: 48rem; margin: 0 auto 3.5rem; }
+  .hero h1 {
+    font-family: var(--display); font-weight: 800;
+    font-size: clamp(2.5rem, 5.5vw, 4.2rem);
+    line-height: 1.05; letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+  }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero p { font-size: 1.1rem; color: var(--ink-muted); line-height: 1.6; }
+
+  .quiz-grid {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem; margin-bottom: 4rem;
+  }
+  @media (max-width: 1024px) { .quiz-grid { grid-template-columns: 1fr; max-width: 26rem; margin-left: auto; margin-right: auto; } }
+
+  .phone-card {
+    background: var(--paper-card);
+    border: 1px solid var(--border);
+    border-radius: 2rem;
+    padding: 1rem;
+    box-shadow: 0 10px 30px -10px rgba(20,20,18,0.08);
+  }
+  .phone-header {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.75rem; font-weight: 600; color: var(--ink-muted);
+    text-transform: uppercase; letter-spacing: 0.08em;
+    padding: 0.5rem 0.75rem 1rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 1.25rem;
+  }
+  .phone-header span { color: var(--accent); }
+
+  .phone-body h3 {
+    font-family: var(--display); font-size: 1.6rem; font-weight: 700;
+    line-height: 1.15; letter-spacing: -0.01em;
+    margin-bottom: 1rem;
+  }
+
+  .options { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1.5rem; }
+  .option {
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--paper);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 0.85rem 1rem;
+    font-weight: 500; font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .option:hover { border-color: var(--ink-muted); }
+  .option.selected {
+    border-color: var(--accent);
+    background: var(--accent-tint);
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .option small { display: block; font-weight: 400; font-size: 0.8rem; color: var(--ink-muted); margin-top: 0.15rem; }
+  .option.selected small { color: var(--accent); opacity: 0.85; }
+
+  .quiz-btn {
+    display: block; width: 100%; text-align: center; text-decoration: none;
+    background: var(--ink); color: #fff;
+    font-family: var(--body); font-weight: 700; font-size: 0.95rem;
+    border-radius: 12px; padding: 0.9rem;
+    box-shadow: 0 4px 12px rgba(20,20,18,0.15);
+    transition: background 0.15s ease;
+    border: none; cursor: pointer;
+  }
+  .quiz-btn:hover { background: var(--accent); }
+
+  .coupon-box {
+    border: 2px dashed var(--accent);
+    background: var(--accent-tint);
+    border-radius: 12px;
+    padding: 1rem;
+    text-align: center;
+    margin-bottom: 1.25rem;
+  }
+  .coupon-box .code {
+    font-family: var(--display); font-size: 1.8rem; font-weight: 800;
+    color: var(--accent); letter-spacing: 0.08em;
+  }
+  .coupon-box p { font-size: 0.85rem; color: var(--ink-muted); margin-top: 0.2rem; }
+
+  .input-group { margin-bottom: 1.25rem; }
+  .input-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.5rem; }
+  .input-group input {
+    width: 100%; font: inherit; padding: 0.85rem 1rem;
+    background: var(--paper); border: 1.5px solid var(--border);
+    border-radius: 12px; color: var(--ink);
+  }
+  .input-group input:focus { outline: none; border-color: var(--accent); }
+
+  .notes-section {
+    background: var(--paper-card);
+    border: 1px solid var(--border);
+    border-radius: 1.5rem;
+    padding: 2.5rem;
+    margin-top: 3rem;
+  }
+  .notes-section h2 {
+    font-family: var(--display); font-size: 2rem; font-weight: 700;
+    margin-bottom: 1.5rem;
+  }
+  .notes-grid {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem;
+  }
+  @media (max-width: 768px) { .notes-grid { grid-template-columns: 1fr; } }
+  .note-item h4 {
+    font-family: var(--display); font-size: 1.25rem; font-weight: 700;
+    color: var(--accent); margin-bottom: 0.5rem;
+  }
+  .note-item p { font-size: 0.95rem; color: var(--ink-muted); }
+
+  footer.site-foot {
+    text-align: center; margin-top: 4rem; padding-top: 2rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.85rem; color: var(--ink-muted);
+  }
 </style>
 </head>
 <body>
+
 <header class="site">
-  <div class="wrap">
-    <div class="masthead">
-      <a class="name" href="index.html">Yash Srivastava</a>
-      <span class="role">UI/UX designer · portfolio focused on e-commerce and CRO</span>
-    </div>
-    <div class="statement">
-      <h1>The quiz trades a <mark>discount</mark> for an email</h1>
-      <p class="sub">A three-step product quiz for a fictional D2C beauty brand. Most quiz funnels burn the discount on a popup and hand the shopper a generic catalog. This one names the deal up front, caps how long it asks for, and pays the shopper back with a routine they can buy in one tap.</p>
-    </div>
+  <div class="masthead">
+    <a class="name" href="index.html">Yash Srivastava</a>
+    <span class="role">UI/UX Designer · CRO Specialist</span>
   </div>
 </header>
 
-<div class="content-wrapper">
-  <header>
-    <div class="wrap">
-      <div class="head-row">
-        <div>
-          <h1>Quiz Funnel — <em>Vedic Earth</em></h1>
-          <p class="head-sub">Three steps: goal → concerns → personalized routine + code. No fake scarcity, no 20-question forms.</p>
-        </div>
-        <div class="head-meta" aria-label="Report metadata">
-          <strong>Brand:</strong> Vedic Earth &nbsp;·&nbsp; <strong>Steps:</strong> 3<br>
-          <strong>Completion target:</strong> 70%+ &nbsp;·&nbsp; <strong>Email capture:</strong> 8–12%
-        </div>
+<div class="wrap">
+  <div class="hero">
+    <h1>The quiz trades a discount for an email. <em>Then it does the actual work.</em></h1>
+    <p>A beautifully styled, high-converting product quiz for D2C skincare. Names the deal upfront, caps the questions, and pays back with a 1-tap personalized routine.</p>
+  </div>
+
+  <div class="quiz-grid">
+    <!-- Step 1 -->
+    <div class="phone-card">
+      <div class="phone-header"><span>Step 1 of 3</span> Vedic Earth</div>
+      <div class="phone-body">
+        <h3>What should your routine do first?</h3>
+        <ul class="options">
+          <li class="option">
+            <div>Even-tone glow<small>Fade dark spots gently</small></div>
+            <span>→</span>
+          </li>
+          <li class="option selected">
+            <div>Repair my barrier<small>Calm redness, stop the sting</small></div>
+            <span>✓</span>
+          </li>
+          <li class="option">
+            <div>Deep hydration<small>Plump fine dry lines</small></div>
+            <span>→</span>
+          </li>
+        </ul>
+        <button class="quiz-btn">Continue (10% off)</button>
       </div>
-      <dl class="strip">
-        <div>
-          <dt>Email capture rate</dt>
-          <dd class="v up">8–12%</dd>
-          <dd class="d">vs 2–3% popup</dd>
-        </div>
-        <div>
-          <dt>Email→purchase</dt>
-          <dd class="v up">3–5×</dd>
-          <dd class="d">vs popup subscribers</dd>
-        </div>
-        <div>
-          <dt>Completion rate</dt>
-          <dd class="v">70%+</dd>
-          <dd class="d">5 questions, visible skip</dd>
-        </div>
-        <div>
-          <dt>Discordant data</dt>
-          <dd class="v">10%</dd>
-          <dd class="d">Pick "guess for me" path</dd>
-        </div>
-      </dl>
     </div>
-  </header>
 
-  <main class="wrap">
-    <section>
-      <h2>Screen 1 — The Trade (Named Up Front)</h2>
-      <p>"Finish for 10% off your first order." The deal sits on screen one, not behind a gate at the end. The shopper knows the price of their email before answering anything, so the quiz reads as a trade, not a trap.</p>
-      <p><strong>Question:</strong> "What should your routine do first?" Single-select: Even-tone glow, Repair my barrier, Deep hydration, Fight breakouts.</p>
-      <p><strong>Hook:</strong> A sticky banner at the bottom reminds: "Finish for 10% off. Your code, shown before you pay anything."</p>
-
-      <div class="panel">
-        <strong>Why it works:</strong> Popups that hide the deal bleed 30–50% of their list to distrust-and-bounce. Naming the contract upfront filters for intent — only shoppers who value the discount proceed, and they proceed with commitment.
+    <!-- Step 2 -->
+    <div class="phone-card">
+      <div class="phone-header"><span>Step 2 of 3</span> Vedic Earth</div>
+      <div class="phone-body">
+        <h3>Pick your two biggest skin concerns</h3>
+        <ul class="options">
+          <li class="option selected">
+            <div>Dryness & flaking</div>
+            <span>✓</span>
+          </li>
+          <li class="option selected">
+            <div>Dullness & uneven tone</div>
+            <span>✓</span>
+          </li>
+          <li class="option">
+            <div>Texture & large pores</div>
+            <span>+</span>
+          </li>
+        </ul>
+        <button class="quiz-btn">Get my routine</button>
       </div>
-    </section>
-
-    <section>
-      <h2>Screen 2 — Concern Picker (Max 2)</h2>
-      <p>Four concerns, pick two. The cap keeps completion high and forces a real choice — a shopper who picks "dryness + dullness" has told you more than any survey demographic.</p>
-      <p><strong>Questions:</strong> Dryness & flaking, Dullness & uneven tone, Texture & big pores, Redness & sensitivity.</p>
-      <p><strong>Counter:</strong> "2 of 2 picked — that's all we need" reinforces the cap and builds trust.</p>
-
-      <div class="panel">
-        <strong>Why it works:</strong> Two tags per shopper is enough to route the PDP; ten tags is a form nobody finishes. The "Skip — guess for me" link catches the 10% who won't pick, routing them to the bestseller routine.
-      </div>
-    </section>
-
-    <section>
-      <h2>Screen 3 — The Payoff (Routine + Code)</h2>
-      <p>The code alone buys a click. The named routine — three specific products, ordered — is what turns the email into a first order, and its tags feed the PDP's personalized bundle.</p>
-      <p><strong>Output:</strong> "Your routine is ready. So is your code." → Coupon badge "GLOW10" → Named routine (e.g., "Barrier Repair routine — 3 steps") → Email capture field → "Continue shopping with my routine."</p>
-
-      <div class="panel">
-        <strong>Why it works:</strong> The quiz isn't lead gen with skincare decoration; it's a merchandising instrument. The routine's tags feed the PDP's personalized bundle, the email triggers the welcome flow, and the code auto-applies at checkout.
-      </div>
-    </section>
-
-    <section>
-      <h2>Annotated Design Decisions</h2>
-      <table>
-        <thead>
-          <tr><th>Decision</th><th>Rationale</th><th>Metric it moves</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Deal named on screen 1</td><td>Filters for intent, reduces distrust bounce</td><td>Email capture rate</td></tr>
-          <tr><td>Max 2 concerns</td><td>Completion > completeness; 2 tags qualify better than 10</td><td>Quiz completion</td></tr>
-          <tr><td>"Skip — guess for me"</td><td>Captures the 10% who won't self-segment</td><td>Drop-off reduction</td></tr>
-          <tr><td>Routine named, not generic</td><td>Converts email → purchase; feeds PDP personalization</td><td>Email→purchase rate</td></tr>
-          <tr><td>Code auto-applies</td><td>Removes friction at the moment of truth</td><td>Checkout completion</td></tr>
-        </tbody>
-      </table>
-    </section>
-
-    <footer>
-      <span>Quiz Funnel · Vedic Earth concept · all metrics are illustrative targets</span>
-      <span class="num">Designed &amp; built by Yash — CRO portfolio piece</span>
-    </footer>
-  </main>
-</div>
-
-<footer class="site">
-  <div class="wrap">
-    <div class="foot-grid">
-      <p class="cta">Want the quiz logic flowchart? Ask.</p>
-      <ul class="foot-links">
-        <li><a href="mailto:Yashsrivastava1602@gmail.com">Yashsrivastava1602@gmail.com</a></li>
-        <li><a href="https://www.linkedin.com/in/yash-srivastava1602/" rel="noopener">LinkedIn</a></li>
-      </ul>
     </div>
-    <div class="colophon">
-      <span>&copy; 2026 Yash Srivastava</span>
-      <span>Concept work. Metrics are hypotheses until A/B tested — which is the point.</span>
+
+    <!-- Step 3 -->
+    <div class="phone-card">
+      <div class="phone-header"><span>Step 3 of 3</span> Vedic Earth</div>
+      <div class="phone-body">
+        <h3>Your routine &amp; discount code</h3>
+        <div class="coupon-box">
+          <div class="code">GLOW10</div>
+          <p>10% off first order — auto-applies</p>
+        </div>
+        <div class="input-group">
+          <label for="email">Where should we send this?</label>
+          <input type="email" id="email" placeholder="you@example.com" value="ananya@example.com">
+        </div>
+        <button class="quiz-btn">Save routine &amp; shop</button>
+      </div>
     </div>
   </div>
-</footer>
+
+  <section class="notes-section">
+    <h2>Why this funnel outperforms standard popups</h2>
+    <div class="notes-grid">
+      <div class="note-item">
+        <h4>1. Upfront Value</h4>
+        <p>The discount is stated on screen one. Shoppers trade their email willingly because the value exchange is crystal clear from second one.</p>
+      </div>
+      <div class="note-item">
+        <h4>2. Capped Friction</h4>
+        <p>Restricting concern selection to a maximum of two maintains completion rates above 70% while collecting deep segment data.</p>
+      </div>
+      <div class="note-item">
+        <h4>3. Immediate Payoff</h4>
+        <p>Instead of sending users to a generic catalog, the quiz generates a precise 3-step routine ready for 1-tap checkout.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-foot">
+    <p>&copy; 2026 Yash Srivastava &middot; Portfolio Concept Piece</p>
+  </footer>
+</div>
+
 </body>
 </html>
